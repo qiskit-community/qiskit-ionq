@@ -104,6 +104,12 @@ def _one_job_shots(shots: list[int]) -> int:
     return shots[0]
 
 
+def _seed_option(seed_simulator: int | None) -> dict[str, int]:
+    """``seed_simulator`` as a ``backend.run`` option. When it is unset this
+    sends nothing, so a ``sampler_seed`` set on the backend still applies."""
+    return {} if seed_simulator is None else {"sampler_seed": seed_simulator}
+
+
 class IonQSampler(BackendSamplerV2):
     """:class:`~qiskit.primitives.BackendSamplerV2` returning an :class:`IonQPrimitiveJob`."""
 
@@ -115,12 +121,16 @@ class IonQSampler(BackendSamplerV2):
         coerced_pubs = [SamplerPub.coerce(pub, shots) for pub in pubs]
         self._validate_pubs(coerced_pubs)
         bound = [pub.parameter_values.bind_all(pub.circuit) for pub in coerced_pubs]
+        # A ``sampler_seed`` in ``run_options`` wins over ``seed_simulator``.
+        run_options = {
+            **_seed_option(self.options.seed_simulator),
+            **(self.options.run_options or {}),
+        }
         job = self.backend.run(
             [circuit for circuits in bound for circuit in circuits.ravel()],
             shots=_one_job_shots([pub.shots for pub in coerced_pubs]),
             memory=True,
-            sampler_seed=self.options.seed_simulator,
-            **(self.options.run_options or {}),
+            **run_options,
         )
 
         def postprocess(result: Result) -> PrimitiveResult:
@@ -167,7 +177,7 @@ class IonQEstimator(BackendEstimatorV2):
         for circuit in circuits:
             circuit.metadata = {}
         job = self.backend.run(
-            circuits, shots=shots, sampler_seed=self.options.seed_simulator
+            circuits, shots=shots, **_seed_option(self.options.seed_simulator)
         )
 
         def postprocess(result: Result) -> PrimitiveResult:

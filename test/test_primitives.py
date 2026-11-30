@@ -155,6 +155,53 @@ def test_sampler_reruns_are_independent(any_backend, fake_cloud):
     assert first[0] != first[1]
 
 
+@pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)
+@pytest.mark.parametrize(
+    "options, sent",
+    [
+        ({}, "7"),
+        ({"seed_simulator": 42}, "42"),
+        ({"run_options": {"sampler_seed": 5}}, "5"),
+        ({"seed_simulator": 42, "run_options": {"sampler_seed": 5}}, "5"),
+    ],
+)
+def test_sampler_seed_precedence(any_backend, fake_cloud, options, sent):
+    """``run_options`` beats ``seed_simulator``, which beats the backend's seed."""
+    any_backend.set_options(sampler_seed=7)
+    circ = QuantumCircuit(1, 1)
+    circ.h(0)
+    circ.measure(0, 0)
+    IonQSampler(backend=any_backend, options=options).run([circ], shots=10)
+    assert fake_cloud.submitted[0]["metadata"]["sampler_seed"] == sent
+
+
+@pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)
+@pytest.mark.parametrize("options, sent", [({}, "7"), ({"seed_simulator": 42}, "42")])
+def test_estimator_seed_precedence(any_backend, fake_cloud, options, sent):
+    """``seed_simulator`` beats the backend's seed, which applies when it is unset."""
+    any_backend.set_options(sampler_seed=7)
+    circ = QuantumCircuit(1)
+    circ.h(0)
+    estimator = IonQEstimator(backend=any_backend, options=options)
+    estimator.run([(circ, SparsePauliOp("Z"))], precision=0.1)
+    assert fake_cloud.submitted[0]["metadata"]["sampler_seed"] == sent
+
+
+@pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)
+def test_backend_seed_repeats_sampler_runs(any_backend, fake_cloud):
+    """A seed set on the backend makes unseeded samplers repeat their shots."""
+    any_backend.set_options(sampler_seed=42)
+    circ = QuantumCircuit(1, 1)
+    circ.h(0)
+    circ.measure(0, 0)
+    first, again = (
+        IonQSampler(backend=any_backend).run([circ], shots=100).result()[0]
+        for _ in range(2)
+    )
+    assert first.data.c.get_bitstrings() == again.data.c.get_bitstrings()
+    assert len(fake_cloud.submitted) == 2
+
+
 def test_pubs_must_share_shots(simulator_backend):
     """One IonQ job has one shot count, so pubs that need different ones raise."""
     circ = QuantumCircuit(1, 1)
