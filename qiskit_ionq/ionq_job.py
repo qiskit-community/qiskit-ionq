@@ -602,10 +602,12 @@ class IonQJob(JobV1):
             sharpen: Deprecated; use ``aggregation`` instead. ``sharpen=True``
                 maps to ``aggregation="voting"``.
             aggregation: How the per-variant results of a debiased job are
-                combined. One of ``"average"`` (default), ``"voting"``, or
-                ``"dnl"``, or an :class:`AggregationMethod
-                <qiskit_ionq.constants.AggregationMethod>` member. Has no
-                effect on jobs that ran without debiasing.
+                combined. One of ``"average"``, ``"voting"``, or ``"dnl"``,
+                or an :class:`AggregationMethod
+                <qiskit_ionq.constants.AggregationMethod>` member. Every
+                aggregation drops leaked shots. When unset, the variants are
+                averaged over every shot, leaked ones included. Has no effect
+                on jobs that ran without debiasing.
             timeout: Seconds to wait for the job to reach a final state;
                 ``None`` waits indefinitely.
             wait: Seconds between status polls.
