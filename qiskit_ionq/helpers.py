@@ -477,9 +477,9 @@ def _qasm3_data(circuit: QuantumCircuit) -> str:
 def _resolve_em_config(passed_args: dict, backend) -> dict[str, Any]:
     """Resolve error mitigation config from passed_args and backend defaults.
 
-    Flat kwargs (``debiasing``, ``symmetry_verification``) are the primary way to
-    configure error mitigation. The legacy ``ErrorMitigation`` enum is still
-    accepted via ``error_mitigation=`` with a deprecation warning.
+    The flat ``debiasing`` kwarg is the primary way to configure error
+    mitigation. The legacy ``ErrorMitigation`` enum is still accepted via
+    ``error_mitigation=`` with a deprecation warning.
 
     Returns a dict ready to merge into ``settings["error_mitigation"]``.
     """
@@ -491,20 +491,16 @@ def _resolve_em_config(passed_args: dict, backend) -> dict[str, Any]:
     if isinstance(legacy_enum, ErrorMitigation):
         warnings.warn(
             f"Passing ErrorMitigation.{legacy_enum.name} is deprecated. "
-            "Use the debiasing= and symmetry_verification= kwargs on backend.run() instead.",
+            "Use the debiasing= kwarg on backend.run() instead.",
             DeprecationWarning,
             stacklevel=2,
         )
         em_cfg = dict(legacy_enum.value)
 
-    # Flat kwargs override the legacy enum (None means "not set", so skip)
+    # The flat kwarg overrides the legacy enum (None means "not set", so skip)
     debiasing = passed_args.get("debiasing")
     if debiasing is not None:
         em_cfg["debiasing"] = debiasing
-
-    sym_ver = passed_args.get("symmetry_verification")
-    if sym_ver is not None:
-        em_cfg["symmetry_verification"] = sym_ver
 
     return em_cfg
 
