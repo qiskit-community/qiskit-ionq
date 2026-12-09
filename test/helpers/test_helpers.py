@@ -30,7 +30,12 @@ import re
 from unittest.mock import patch, MagicMock
 import pytest
 from qiskit_ionq.ionq_client import IonQClient
-from qiskit_ionq.helpers import api_backend_id, get_backends, retry
+from qiskit_ionq.helpers import (
+    api_backend_id,
+    get_backends,
+    resolve_credentials,
+    retry,
+)
 
 
 def test_user_agent_header():
@@ -68,6 +73,17 @@ def test_api_backend_id(name, expected):
     assert api_backend_id(name) == expected
 
 
+@pytest.mark.parametrize("from_env", [True, False])
+def test_resolve_credentials_strips_trailing_slash(monkeypatch, from_env):
+    """A trailing slash on the url, given or from the environment, is dropped."""
+    url = "https://example.com/v0.4/"
+    monkeypatch.setattr("qiskit_ionq.helpers.dotenv_values", lambda: {})
+    monkeypatch.delenv("QISKIT_IONQ_API_URL", raising=False)
+    monkeypatch.setenv("IONQ_API_URL", url if from_env else "https://other.example")
+    creds = resolve_credentials("token", None if from_env else url)
+    assert creds["url"] == "https://example.com/v0.4"
+
+
 def test_get_backends_success():
     """get_backends returns the /backends catalog keyed by API id."""
     catalog = [
@@ -98,6 +114,18 @@ def test_get_backends_success():
         assert actual_url == expected_url
         assert set(result) == {"simulator", "qpu.aria-1", "qpu.tempo-1"}
         assert result["qpu.tempo-1"]["qubits"] == 100
+
+
+@pytest.mark.parametrize(
+    "token, headers", [("key", {"Authorization": "apiKey key"}), (None, None)]
+)
+def test_get_backends_auth(monkeypatch, token, headers):
+    """get_backends sends the API key when one resolves, and no auth otherwise."""
+    creds = {"token": token, "url": ""}
+    monkeypatch.setattr("qiskit_ionq.helpers.resolve_credentials", lambda *_: creds)
+    with patch("requests.get") as mock_get:
+        get_backends()
+    assert mock_get.call_args.kwargs["headers"] == headers
 
 
 def test_get_backends_raises():

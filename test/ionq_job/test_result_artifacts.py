@@ -27,6 +27,7 @@
 """Result artifact selection preserves cloud processing and Qiskit bit order."""
 
 import warnings
+from collections import Counter
 
 import pytest
 from qiskit.exceptions import QiskitError
@@ -250,7 +251,9 @@ def test_default_simulator_sampling(simulator_backend, requests_mock):
     ).result()
     assert actual.get_counts() == expected.get_counts()
     assert actual.get_probabilities() == expected.get_probabilities()
-    assert actual.data(0).get("memory") is None
+    # Memory generated from the counts has a random order, so compare tallies.
+    assert Counter(actual.get_memory()) == actual.get_counts()
+    assert "leaked" not in actual.data(0)
 
 
 def test_v2_memory_maps_bits_and_flags_leakage(mock_backend, requests_mock):
@@ -384,7 +387,7 @@ def _batch_with_unretrievable_child(requests_mock, client, aggregation=None):
 
 @pytest.mark.parametrize("memory", [False, True])
 def test_batch_unretrieved_child_keeps_counts(mock_backend, requests_mock, memory):
-    """A child that cannot be retrieved costs only its own memory, not the batch."""
+    """A child that cannot be retrieved loses only its own shots, not the batch."""
     client = mock_backend.client
     parent, _ = _batch_with_unretrievable_child(requests_mock, client)
     requests_mock.get(client.make_path("jobs", parent["id"]), json=parent)
@@ -402,7 +405,8 @@ def test_batch_unretrieved_child_keeps_counts(mock_backend, requests_mock, memor
     assert warned is memory
     if memory:
         assert result.get_memory(0) == ["01"]
-        assert result.data(1).get("memory") is None
+        # Memory generated from the counts has a random order, so compare tallies.
+        assert Counter(result.get_memory(1)) == result.get_counts(1)
 
 
 def test_batch_unretrieved_child_fails_aggregation(mock_backend, requests_mock):
@@ -438,7 +442,7 @@ def test_artifact_failure_is_not_fallback(mock_backend, requests_mock):
 
 
 def test_v2_memory_fetch_failure_warns(mock_backend, requests_mock):
-    """Optional memory failure leaves counts available, matching legacy behavior."""
+    """A failed shots fetch warns and falls back to the counts for memory."""
     response = dummy_job_response("memory-forbidden", shots=10)
     client = mock_backend.client
     _distribution(requests_mock, client, response, {"10": 1.0})
@@ -453,7 +457,8 @@ def test_v2_memory_fetch_failure_warns(mock_backend, requests_mock):
     with pytest.warns(UserWarning, match="Failed to fetch per-shot memory"):
         result = job.result()
     assert result.get_counts() == {"01": 10}
-    assert result.data(0).get("memory") is None
+    # Memory generated from the counts has a random order, so compare tallies.
+    assert Counter(result.get_memory()) == result.get_counts()
 
 
 def test_invalid_shots_raise(mock_backend, requests_mock):

@@ -199,27 +199,23 @@ def _build_memory(
     raw_shots: list[int | str],
     n_qubits: int,
     clbits: list[int] | None,
-    memory_slots: int | None = None,
 ) -> list[str]:
-    """Convert IonQ shot outcomes into Qiskit memory bitstrings.
+    """Convert IonQ shot outcomes into Qiskit memory.
 
     The IonQ v0.4 ``CircuitJobResult.shots.url`` endpoint serves an ordered
     list of decimal-encoded outcome integers (same convention as histogram
     keys); this function applies the ``clbits`` mapping and returns one
-    MSB-left bitstring per shot.
+    hex string per shot (Qiskit's level-2 memory format).
     """
     if clbits is None:
         clbits = list(range(n_qubits))
-    out_width = (
-        int(memory_slots) if memory_slots is not None else (len(clbits) or n_qubits)
-    )
 
     def remap_raw_shot(val: int | str) -> str:
         raw = bin(int(val))[2:].rjust(n_qubits, "0")[::-1]
         mapped = "".join(
             raw[b] if b is not None and 0 <= b < n_qubits else "0" for b in clbits
         )[::-1]
-        return mapped.rjust(out_width, "0")
+        return hex(int(mapped, 2))
 
     return [remap_raw_shot(s) for s in raw_shots]
 
@@ -296,8 +292,9 @@ class _UnretrievedChild:
     """A child of a multi-circuit job that could not be retrieved.
 
     The batch's default distributions then come from the parent's legacy
-    endpoint and this circuit's memory is ``None``. A requested aggregation
-    re-raises ``error``, since the legacy endpoint ignores ``aggregation``.
+    endpoint and this child's memory is generated from its counts. A requested
+    aggregation re-raises ``error``, since the legacy endpoint ignores
+    ``aggregation``.
 
     Attributes:
         job_id: The child job.
@@ -306,6 +303,17 @@ class _UnretrievedChild:
 
     job_id: str
     error: exceptions.IonQAPIError
+
+
+def _memory_from_counts(counts: dict[str, int], shots: int, rng) -> list[str]:
+    """Memory for a circuit with no per-shot data: its counts in random order,
+    rescaled by largest remainder to exactly ``shots`` (mitigated counts may
+    not sum to it)."""
+    scaled = np.array(list(counts.values())) * shots / sum(counts.values())
+    per_key = np.floor(scaled).astype(int)
+    per_key[np.argsort(per_key - scaled)[: shots - per_key.sum()]] += 1
+    memory = np.repeat([hex(int(k, 2)) for k in counts], per_key)
+    return rng.permutation(memory).tolist()
 
 
 class IonQJob(JobV1):
@@ -916,7 +924,7 @@ class IonQJob(JobV1):
         except exceptions.IonQAPIError as err:
             warnings.warn(
                 f"Failed to fetch per-shot memory for {location.job_id} ({err!r}); "
-                "memory will be None.",
+                "memory is generated from the counts.",
                 UserWarning,
             )
             return None
@@ -995,7 +1003,7 @@ class IonQJob(JobV1):
                 if bits is not None and bit < len(bits) and int(bits[bit]):
                     value |= 1 << index
             key = format(value, f"0{width}b") if width else "0"
-            memory.append(key)
+            memory.append(hex(value))
             counts[key] = counts.get(key, 0) + 1
 
         total = len(shots)
@@ -1059,8 +1067,8 @@ class IonQJob(JobV1):
 
                 Probability values may be ``int`` (for example, exact ``0`` or
                 ``1`` from a noiseless simulator) or ``float``.
-            circuit_shots: Each circuit's shots for memory, or ``None`` for no
-                memory.
+            circuit_shots: Each circuit's shots for memory, or ``None`` if it
+                has none; its memory is then generated from its counts.
             data_is_histogram: Whether ``data`` contains histogram counts rather
                 than probabilities.
 
@@ -1120,8 +1128,10 @@ class IonQJob(JobV1):
             for i in range(self._num_circuits)
         ]
         if self._status == jobstatus.JobStatus.DONE:
+            rng = np.random.default_rng(sampler_seed)
+
             for i in range(self._num_circuits):
-                header = qiskit_header[i] or {}
+                header = job_result[i]["header"]
                 # Infer clbits from result keys when metadata is absent
                 # (e.g. job submitted outside qiskit); map_output returns
                 # nothing for an empty clbits list.
@@ -1130,6 +1140,7 @@ class IonQJob(JobV1):
                     inferred_nq = max(int(k) for k in data[i]).bit_length() or 1
                     clbits = list(range(inferred_nq))
                 n_qubits = header.get("n_qubits", len(clbits) or self._num_qubits)
+                header.setdefault("memory_slots", len(clbits) or n_qubits)
 
                 counts, probabilities = _build_counts(
                     data[i],
@@ -1144,10 +1155,9 @@ class IonQJob(JobV1):
                     job_result[i]["shots"] = sum(counts.values())
                 raw_shots = circuit_shots[i] if i < len(circuit_shots) else None
                 if raw_shots is not None:
-                    memory_slots = header.get("memory_slots") or len(clbits or [])
-                    memory = _build_memory(
-                        raw_shots.outcomes, n_qubits, clbits, memory_slots
-                    )
+                    memory = _build_memory(raw_shots.outcomes, n_qubits, clbits)
+                elif self.memory:
+                    memory = _memory_from_counts(counts, shots, rng)
                 else:
                     memory = None
                 job_result[i]["data"] = {
