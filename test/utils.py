@@ -52,7 +52,13 @@ def _def_results_template(job_id):
 
 
 def dummy_job_response(
-    job_id, target="mock_backend", status="completed", job_settings=None, children=None
+    job_id,
+    target="mock_backend",
+    status="completed",
+    job_settings=None,
+    children=None,
+    *,
+    shots=1234,
 ):
     """A dummy response payload for `job_id`.
 
@@ -62,6 +68,7 @@ def dummy_job_response(
         status (str): A provided status string.
         job_settings (dict): Settings provided to the API.
         children (list): A list of child job IDs.
+        shots (int): The shot count recorded in the job's metadata.
 
     Returns:
         dict: A json response dict.
@@ -83,7 +90,7 @@ def dummy_job_response(
         "predicted_execution_time": 4,
         "metadata": {
             "qobj_id": "test_qobj_id",
-            "shots": "1234",
+            "shots": str(shots),
             "sampler_seed": "42",
             "output_length": "2",
             "qiskit_header": qiskit_header,
@@ -101,6 +108,9 @@ def dummy_job_response(
         "name": "test_name",
     }
 
+    if target == "simulator":
+        # Like the API, which sends noise on simulator jobs only.
+        response["noise"] = {"model": "ideal"}
     if children is not None:
         response["children"] = children
 
@@ -176,7 +186,9 @@ class FakeIonQCloud:
         noise = (payload.get("noise") or {}).get("model")
         circuits = payload["input"].get("circuits") or [payload["input"]]
         num_qubits, shots = payload["input"]["qubits"], payload["shots"]
-        job = {"status": "completed", "metadata": payload["metadata"]}
+        job = {"id": job_id, "status": "completed", "metadata": payload["metadata"]}
+        if "noise" in payload:
+            job["noise"] = payload["noise"]
         if len(circuits) > 1:
             children = {}
             for circuit in circuits:
@@ -184,7 +196,11 @@ class FakeIonQCloud:
                 results = self._run(
                     child_id, circuit["circuit"], num_qubits, shots, noise
                 )
-                self._jobs[child_id] = {"status": "completed", "results": results}
+                self._jobs[child_id] = {
+                    "id": child_id,
+                    "status": "completed",
+                    "results": results,
+                }
                 children[child_id] = self._results[results["probabilities"]["url"]]
             job["child_job_ids"] = list(children)
             aggregated = f"/v0.4/jobs/{job_id}/results/probabilities/aggregated"
