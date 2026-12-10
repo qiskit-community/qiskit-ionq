@@ -36,6 +36,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Iterable
 
+from qiskit.circuit.equivalence_library import SessionEquivalenceLibrary
 from qiskit.primitives import (
     BackendEstimatorV2,
     BackendSamplerV2,
@@ -48,11 +49,13 @@ from qiskit.primitives.backend_estimator_v2 import _prepare_counts
 from qiskit.primitives.backend_sampler_v2 import _analyze_circuit, _prepare_memory
 from qiskit.primitives.containers.estimator_pub import EstimatorPub
 from qiskit.primitives.containers.sampler_pub import SamplerPub
-from qiskit.providers import JobStatus
+from qiskit.providers import BackendV2, JobStatus
 from qiskit.providers.jobstatus import JOB_FINAL_STATES
 from qiskit.result import Result
+from qiskit.transpiler.passes import BasisTranslator
 
 from .exceptions import IonQJobFailureError
+from .ionq_backend import IonQBackend
 from .ionq_job import IonQJob
 
 
@@ -159,6 +162,17 @@ class IonQSampler(BackendSamplerV2):
 
 class IonQEstimator(BackendEstimatorV2):
     """:class:`~qiskit.primitives.BackendEstimatorV2` returning an :class:`IonQPrimitiveJob`."""
+
+    def __init__(self, *, backend: BackendV2, options: dict | None = None):
+        super().__init__(backend=backend, options=options)
+        if isinstance(backend, IonQBackend) and backend.gateset() == "native":
+            # Qiskit runs this on the X/Y basis rotations before appending
+            # measurements to the user's already laid-out circuit.
+            self._passmanager.append(
+                BasisTranslator(
+                    SessionEquivalenceLibrary, target_basis=None, target=backend.target
+                )
+            )
 
     def run(
         self, pubs: Iterable[EstimatorPubLike], *, precision: float | None = None

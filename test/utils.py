@@ -35,6 +35,7 @@ from qiskit import QuantumCircuit
 from qiskit.circuit import library
 from qiskit.quantum_info import Statevector
 
+from qiskit_ionq import GPIGate, GPI2Gate
 from qiskit_ionq.helpers import compress_to_metadata_string
 
 
@@ -107,22 +108,28 @@ def dummy_job_response(
     return response
 
 
-# IonQ QIS gate name -> Qiskit gate class, for the gates these tests send.
-_QIS_GATES = {
+# IonQ gate name -> Qiskit gate class, for the gates these tests send.
+_IONQ_GATES = {
     "h": library.HGate,
     "x": library.XGate,
     "s": library.SGate,
     "si": library.SdgGate,
     "ry": library.RYGate,
+    "gpi": GPIGate,
+    "gpi2": GPI2Gate,
 }
 
 
 def _simulate(gates, num_qubits):
-    """Probabilities of an IonQ QIS gate list; index ``i`` has qubit 0 as LSB."""
+    """Probabilities of an IonQ gate list; index ``i`` has qubit 0 as LSB."""
     circ = QuantumCircuit(num_qubits)
     for inst in gates:
+        gate_class = _IONQ_GATES[inst["gate"]]
+        if "phase" in inst:
+            circ.append(gate_class(inst["phase"]), [inst["target"]])
+            continue
         args = [inst["rotation"]] if "rotation" in inst else []
-        gate = _QIS_GATES[inst["gate"]](*args)
+        gate = gate_class(*args)
         controls = inst.get("controls", [])
         if controls:
             gate = gate.control(len(controls))

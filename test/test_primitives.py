@@ -37,6 +37,7 @@ from qiskit.providers import JobStatus
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_ionq import IonQEstimator, IonQSampler
+from .utils import FakeIonQCloud
 
 
 def _two_registers():
@@ -138,6 +139,25 @@ def test_estimator_job_id_is_retrievable(any_backend, fake_cloud):
     assert any_backend.retrieve_job(job.job_id()).status() == JobStatus.DONE
     np.testing.assert_allclose(job.result()[0].data.evs, -1)
     np.testing.assert_allclose(job.result()[1].data.evs, [-1, 1])
+
+
+def test_native_estimator_measurements(provider, requests_mock):
+    """Measure X on |+> and Y on |-i> with the logical qubits swapped."""
+    backend = provider.get_backend("ionq_simulator", gateset="native")
+    cloud = FakeIonQCloud(requests_mock, backend.client)
+    circ = QuantumCircuit(2)
+    circ.h(0)
+    circ.h(1)
+    circ.sdg(1)
+    circ = transpile(circ, backend, initial_layout=[1, 0], optimization_level=0)
+    observables = [
+        SparsePauliOp(label).apply_layout(circ.layout) for label in ("IX", "YI", "YX")
+    ]
+
+    job = IonQEstimator(backend=backend).run([(circ, observables)], precision=0.1)
+
+    np.testing.assert_allclose(job.result()[0].data.evs, [1, -1, -1])
+    assert len(cloud.submitted) == 1
 
 
 @pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)
