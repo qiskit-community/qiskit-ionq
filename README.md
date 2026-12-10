@@ -86,17 +86,16 @@ print(job.result().get_probabilities())
 
 ### Error mitigation
 
-Error mitigation is configured with two keyword arguments on `backend.run(...)`:
+Error mitigation is configured with the `debiasing` keyword argument on
+`backend.run(...)`:
 
-- `debiasing` (bool): run the circuit as multiple symmetrized variants to
-  suppress systematic hardware biases. Requires at least 500 shots.
-- `symmetry_verification` (bool): discard measurement outcomes that violate
-  the circuit's symmetries.
+- `debiasing` (bool): run the circuit as multiple symmetrized variants to suppress systematic hardware biases.
+  Requires at least 500 shots.
 
-Leaving a kwarg unset defers to the IonQ platform default for the target backend.
+**Leaving this kwarg unset defaults to `True`.**
 
 ```python
-job = backend.run(qc, shots=1000, debiasing=True, symmetry_verification=True)
+job = backend.run(qc, shots=1000, debiasing=True)
 ```
 
 When debiasing is applied, the per-variant results can be combined with different aggregation methods at retrieval time via `job.result(aggregation=...)`:
@@ -155,7 +154,8 @@ print(job.job_id(), job.result()[0].data.c.get_counts())
 
 ### Mid-circuit measurements
 
-The IonQ provider supports mid-circuit measurements, qubit reuse, and mid-circuit `reset`. Results are reported per declared classical register, like Qiskit's usual register-split counts. Single-circuit only; the `debiasing`/`symmetry_verification` kwargs work here as well.
+The IonQ provider supports mid-circuit measurements, qubit reuse, and mid-circuit `reset`.
+Results are reported per declared classical register, like Qiskit's usual register-split counts.
 
 These run automatically as OpenQASM 3 (`ionq.qasm3.v1`); no extra flags needed. Today they execute on the simulator (mid-circuit-measurement QPU support is rolling out); other targets are rejected server-side. Register names that are OpenQASM 3 reserved words (`output`, `input`, `measure`, …) are rejected at submission.
 
