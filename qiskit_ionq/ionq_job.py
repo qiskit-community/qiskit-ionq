@@ -55,12 +55,6 @@ if TYPE_CHECKING:  # pragma: no cover
     from . import ionq_client
 
 
-_DISTRIBUTION_ARTIFACT_FORMATS: dict[str, tuple[str, bool]] = {
-    constants.ResultFormat.HISTOGRAM_V2.value: ("histogram", True),
-    constants.ResultFormat.PROBABILITIES_V2.value: ("probabilities", False),
-}
-
-
 def map_output(data, clbits, num_qubits):
     """Map histogram according to measured bits."""
 
@@ -82,19 +76,6 @@ def map_output(data, clbits, num_qubits):
     return mapped_output
 
 
-def _sample_counts(
-    probabilities: dict[int, float], shots: int, sampler_seed: int | None
-) -> dict[int, int]:
-    """Sample shot counts from a probability distribution."""
-    rand = np.random.RandomState(sampler_seed)
-    outcomes, weights = zip(*probabilities.items())
-    sample_counts = np.bincount(
-        rand.choice(len(outcomes), shots, p=normalize(weights)),
-        minlength=len(outcomes),
-    )
-    return {outcome: int(count) for outcome, count in zip(outcomes, sample_counts)}
-
-
 def _build_counts(  # pylint: disable=too-many-positional-arguments
     data,
     num_qubits: int,
@@ -102,7 +83,6 @@ def _build_counts(  # pylint: disable=too-many-positional-arguments
     shots: int,
     use_sampler: bool = False,
     sampler_seed: int | None = None,
-    data_is_histogram: bool = False,
 ) -> tuple[dict[str, int], dict[str, float]]:
     """Map IonQ's ``counts`` onto qiskit's ``counts`` model.
 
@@ -122,8 +102,6 @@ def _build_counts(  # pylint: disable=too-many-positional-arguments
         sampler_seed (int): ability to provide a seed for the randomness in the
             sampler for repeatable results. passed as
             `np.random.RandomState(seed)`. If none, `np.random` is used
-        data_is_histogram (bool): whether ``data`` contains integer histogram
-            counts instead of probabilities.
 
     Returns:
         tuple(dict[str, float], dict[str, float]): A tuple (counts, probabilities),
@@ -140,55 +118,31 @@ def _build_counts(  # pylint: disable=too-many-positional-arguments
         raise exceptions.IonQJobError("Cannot remap counts without data!")
 
     # Grab the mapped output from response.
-    mapped_output = map_output(data, clbits, num_qubits)
+    output_probs = map_output(data, clbits, num_qubits)
 
-    if data_is_histogram and sum(mapped_output.values()) <= 0:
-        raise exceptions.IonQJobError("Cannot normalize an empty histogram")
-
-    sampled_counts = {}
+    sampled = {}
     if use_sampler:
-        sampled_counts = _sample_counts(mapped_output, shots, sampler_seed)
+        rand = np.random.RandomState(sampler_seed)
+        outcomes, weights = zip(*output_probs.items())
+        sample_counts = np.bincount(
+            rand.choice(len(outcomes), shots, p=normalize(weights)),
+            minlength=len(outcomes),
+        )
+        sampled = dict(zip(outcomes, sample_counts))
 
     # Build counts and probabilities
     counts = {}
     probabilities = {}
-    distribution_total = sum(mapped_output.values())
-    for key_int, value in mapped_output.items():
+    for key_int, prob in output_probs.items():
         bitstr = bin(int(key_int))[2:].rjust(
             len(clbits) if clbits else num_qubits, "0"
         )  # e.g. '101'
-        if data_is_histogram:
-            count = value
-            prob = float(value / distribution_total)
-        else:
-            prob = value
-            count = sampled_counts.get(key_int, round(prob * shots))
-        if count:  # ignore zero bins
-            counts[bitstr] = int(count)
+        cnt = sampled.get(key_int, round(prob * shots))
+        if cnt:  # ignore zero bins
+            counts[bitstr] = int(cnt)
             probabilities[bitstr] = float(prob)
 
     return counts, probabilities
-
-
-def _decode_distribution_artifact(
-    payload: Any, result_format: str
-) -> tuple[dict[str, int | float], bool]:
-    """Decode a result artifact into the legacy decimal-keyed shape.
-
-    Result artifacts use wire-order bitstrings (qubit 0 first), while the existing
-    result formatter consumes decimal keys with qubit 0 as the least-significant
-    bit. Return whether the values are histogram counts so they can be preserved
-    exactly rather than multiplied by the requested shot count.
-    """
-    result_key, is_histogram = _DISTRIBUTION_ARTIFACT_FORMATS[result_format]
-
-    distribution = payload[result_key]["registers"]["output_all"]
-    decimal_distribution: dict[str, int | float] = {}
-    for bitstring, value in distribution.items():
-        decimal = str(int(bitstring[::-1] or "0", 2))
-        decimal_distribution[decimal] = decimal_distribution.get(decimal, 0) + value
-
-    return decimal_distribution, is_histogram
 
 
 def _build_memory(
@@ -421,73 +375,9 @@ class IonQJob(JobV1):
         """
         return self.result().get_probabilities()
 
-    @staticmethod
-    def _aggregation_artifact_descriptor(
-        response: dict[str, Any], aggregation: str
-    ) -> dict[str, Any] | None:
-        """Return a usable per-method result artifact descriptor, if published."""
-        output = response.get("output") or {}
-        error_mitigation = output.get("error_mitigation") or {}
-        aggregations = error_mitigation.get("aggregations") or {}
-        descriptor = aggregations.get(aggregation)
-        if not isinstance(descriptor, dict) or not descriptor.get("id"):
-            return None
-        if descriptor.get("format") not in _DISTRIBUTION_ARTIFACT_FORMATS:
-            return None
-        return descriptor
-
-    def _fetch_aggregation_artifacts(
-        self,
-        aggregation: str | None,
-        extra_query_params: dict | None,
-    ) -> tuple[list[dict[str, int | float]], bool] | None:
-        """Fetch a requested aggregation from its published artifact(s).
-
-        Older and single-execution jobs do not publish per-method artifacts;
-        return ``None`` for those so the legacy probabilities URL remains the
-        compatibility fallback.
-        """
-        if aggregation is None:
-            return None
-
-        if self._num_circuits == 1 or not self._children:
-            descriptor = self._aggregation_artifact_descriptor(
-                self._metadata, aggregation
-            )
-            if descriptor is None:
-                return None
-            artifacts = [(self._job_id, descriptor)]
-        else:
-            artifacts = []
-            for child_id in self._children:
-                response = self._client.retrieve_job(child_id)
-                descriptor = self._aggregation_artifact_descriptor(
-                    response, aggregation
-                )
-                if descriptor is None:
-                    return None
-                artifacts.append((child_id, descriptor))
-
-        decoded = []
-        histogram_formats = set()
-        for job_id, descriptor in artifacts:
-            payload = self._client.get_artifact(
-                job_id,
-                descriptor["id"],
-                extra_query_params=extra_query_params,
-            )
-            distribution, is_histogram = _decode_distribution_artifact(
-                payload, descriptor["format"]
-            )
-            decoded.append(distribution)
-            histogram_formats.add(is_histogram)
-
-        return decoded, histogram_formats.pop()
-
     def result(
         self,
         sharpen: bool | None = None,
-        aggregation: str | constants.AggregationMethod | None = None,
         timeout: float | None = None,
         wait: float = 5,
         callback: Callable | None = None,
@@ -504,13 +394,8 @@ class IonQJob(JobV1):
         method to poll for a completed job.
 
         Args:
-            sharpen: Deprecated; use ``aggregation`` instead. ``sharpen=True``
-                maps to ``aggregation="voting"``.
-            aggregation: How the per-variant results of a debiased job are
-                combined. One of ``"average"`` (default), ``"voting"``, or
-                ``"dnl"``, or an :class:`AggregationMethod
-                <qiskit_ionq.constants.AggregationMethod>` member. Has no
-                effect on jobs that ran without debiasing.
+            sharpen: Supported if the job is debiased; filters out physical
+                qubit bias from the results.
             timeout: Seconds to wait for the job to reach a final state;
                 ``None`` waits indefinitely.
             wait: Seconds between status polls.
@@ -521,7 +406,6 @@ class IonQJob(JobV1):
                 results request.
 
         Raises:
-            ValueError: If ``aggregation`` is not a supported aggregation method.
             IonQJobTimeoutError: If after the default wait period in
                 :meth:`wait_for_final_state <qiskit.providers.BaseJob.wait_for_final_state>`
                 elapses and the job has not reached a "final" state.
@@ -533,30 +417,9 @@ class IonQJob(JobV1):
         Returns:
             Result: A Qiskit :class:`Result <qiskit.result.Result>` representation of this job.
         """
-        # Resolve aggregation method, with sharpen as a deprecated alias.
+        # Validate args
         if sharpen is not None and not isinstance(sharpen, bool):
             warnings.warn("Invalid sharpen type")
-            sharpen = None
-
-        if sharpen is not None:
-            warnings.warn(
-                "The sharpen parameter is deprecated; use aggregation=... instead.",
-                DeprecationWarning,
-            )
-            if sharpen is True and aggregation is None:
-                aggregation = constants.AggregationMethod.VOTING
-
-        if isinstance(aggregation, constants.AggregationMethod):
-            aggregation = aggregation.value
-
-        valid_aggregations = tuple(
-            method.value for method in constants.AggregationMethod
-        )
-        if aggregation is not None and aggregation not in valid_aggregations:
-            expected = ", ".join(repr(method) for method in valid_aggregations)
-            raise ValueError(
-                f"Unknown aggregation method {aggregation!r}; expected one of {expected}."
-            )
 
         # Wait for the job to complete.
         try:
@@ -586,21 +449,12 @@ class IonQJob(JobV1):
                     self._fetch_qasm3_shots(extra_query_params)
                 )
             else:
-                artifact_results = self._fetch_aggregation_artifacts(
-                    aggregation, extra_query_params
+                response = self._client.get_results(
+                    results_url=self._results_urls.get("probabilities", ""),
+                    sharpen=sharpen,
+                    extra_query_params=extra_query_params,
                 )
-                if artifact_results is not None:
-                    response, data_is_histogram = artifact_results
-                    self._result = self._format_result(
-                        response, data_is_histogram=data_is_histogram
-                    )
-                else:
-                    response = self._client.get_results(
-                        results_url=self._results_urls.get("probabilities", ""),
-                        aggregation=aggregation,
-                        extra_query_params=extra_query_params,
-                    )
-                    self._result = self._format_result(response)
+                self._result = self._format_result(response)
 
         return self._result
 
@@ -932,23 +786,23 @@ class IonQJob(JobV1):
             }
         )
 
-    def _format_result(self, data, data_is_histogram: bool = False):
+    def _format_result(self, data):
         """Translate IonQ result format into a Qiskit `Result` instance.
 
         Args:
-            data: Decoded probability distribution or histogram. Accepted shapes:
+            data: Deserialized probabilities payload from
+                ``GET /v0.4/jobs/<id>/results/probabilities`` (or
+                ``.../aggregated`` for multi-circuit jobs). Accepted shapes:
 
-                - ``dict[str, int | float]`` -- single circuit; outcome int
-                  (as str) to probability or count.
-                - ``dict[str, dict[str, int | float]]`` -- multi-circuit,
-                  outer keyed by child job id; inner shaped as the
-                  single-circuit case.
-                - ``list[dict[str, int | float]]`` -- one entry per circuit.
+                - ``dict[str, float]`` -- single circuit; outcome int (as str)
+                  to probability.
+                - ``dict[str, dict[str, float]]`` -- multi-circuit, outer keyed
+                  by child job id; inner shaped as the single-circuit case.
+                - ``list[dict[str, float]]`` -- one entry per circuit (used by
+                  tests; otherwise unusual on the wire).
 
-                Probability values may be ``int`` (for example, exact ``0`` or
-                ``1`` from a noiseless simulator) or ``float``.
-            data_is_histogram: Whether ``data`` contains histogram counts rather
-                than probabilities.
+                Probability values may be ``int`` (e.g. exact ``0``/``1`` from
+                a noiseless simulator) or ``float``; both are accepted.
 
         Returns:
             Result: A Qiskit :class:`Result <qiskit.result.Result>`
@@ -1043,10 +897,7 @@ class IonQJob(JobV1):
                     shots,
                     use_sampler=is_ideal_sim,
                     sampler_seed=sampler_seed,
-                    data_is_histogram=data_is_histogram,
                 )
-                if data_is_histogram:
-                    job_result[i]["shots"] = sum(counts.values())
                 raw_shots = (
                     raw_shots_per_circuit[i] if i < len(raw_shots_per_circuit) else None
                 )

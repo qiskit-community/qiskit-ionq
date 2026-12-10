@@ -218,15 +218,6 @@ def test_build_counts__bad_input():
     assert exc_info.value.message == "Cannot remap counts without data!"
 
 
-def test_build_counts__empty_histogram():
-    """Test that _build_counts rejects a histogram with no positive counts."""
-    with pytest.raises(
-        exceptions.IonQJobError,
-        match="Cannot normalize an empty histogram",
-    ):
-        ionq_job._build_counts({"0": 0, "1": 0}, 1, [0], 100, data_is_histogram=True)
-
-
 def test_build_counts():
     """Test basic count remapping."""
     (counts, probabilties) = ionq_job._build_counts(
@@ -528,9 +519,7 @@ def test_result__with_sharpen(mock_backend, requests_mock):
     # Create a job ref (this will call .status() to fetch our mock above)
     job = ionq_job.IonQJob(mock_backend, job_id)
 
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
-        result = job.result(sharpen=False)
-    assert result.to_dict() == expected_result
+    assert job.result(sharpen=False).to_dict() == expected_result
 
 
 def test_result__with_extra_payload(mock_backend, requests_mock):
