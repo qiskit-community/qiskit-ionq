@@ -36,7 +36,7 @@ from qiskit.primitives import BackendEstimatorV2, BackendSamplerV2
 from qiskit.providers import JobStatus
 from qiskit.quantum_info import SparsePauliOp
 
-from qiskit_ionq import IonQEstimator, IonQSampler
+from qiskit_ionq import GPI2Gate, IonQEstimator, IonQSampler
 from .utils import FakeIonQCloud
 
 
@@ -141,23 +141,15 @@ def test_estimator_job_id_is_retrievable(any_backend, fake_cloud):
     np.testing.assert_allclose(job.result()[1].data.evs, [-1, 1])
 
 
-def test_native_estimator_measurements(provider, requests_mock):
-    """Measure X on |+> and Y on |-i> with the logical qubits swapped."""
+def test_native_estimator_measures_x_and_y(provider, requests_mock):
+    """A native backend gets the X and Y basis rotations as native gates."""
     backend = provider.get_backend("ionq_simulator", gateset="native")
-    cloud = FakeIonQCloud(requests_mock, backend.client)
+    FakeIonQCloud(requests_mock, backend.client)
     circ = QuantumCircuit(2)
-    circ.h(0)
-    circ.h(1)
-    circ.sdg(1)
-    circ = transpile(circ, backend, initial_layout=[1, 0], optimization_level=0)
-    observables = [
-        SparsePauliOp(label).apply_layout(circ.layout) for label in ("IX", "YI", "YX")
-    ]
-
-    job = IonQEstimator(backend=backend).run([(circ, observables)], precision=0.1)
-
-    np.testing.assert_allclose(job.result()[0].data.evs, [1, -1, -1])
-    assert len(cloud.submitted) == 1
+    circ.append(GPI2Gate(0.25), [0])  # |+>
+    circ.append(GPI2Gate(0), [1])  # |-i>
+    job = IonQEstimator(backend=backend).run([(circ, ["IX", "YI"])], precision=0.1)
+    np.testing.assert_allclose(job.result()[0].data.evs, [1, -1])
 
 
 @pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)

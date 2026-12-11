@@ -124,16 +124,12 @@ def _simulate(gates, num_qubits):
     """Probabilities of an IonQ gate list; index ``i`` has qubit 0 as LSB."""
     circ = QuantumCircuit(num_qubits)
     for inst in gates:
-        gate_class = _IONQ_GATES[inst["gate"]]
-        if "phase" in inst:
-            circ.append(gate_class(inst["phase"]), [inst["target"]])
-            continue
-        args = [inst["rotation"]] if "rotation" in inst else []
-        gate = gate_class(*args)
+        args = [inst[key] for key in ("rotation", "phase") if key in inst]
+        gate = _IONQ_GATES[inst["gate"]](*args)
         controls = inst.get("controls", [])
         if controls:
             gate = gate.control(len(controls))
-        circ.append(gate, controls + inst["targets"])
+        circ.append(gate, controls + (inst.get("targets") or [inst["target"]]))
     return Statevector(circ).probabilities()
 
 
