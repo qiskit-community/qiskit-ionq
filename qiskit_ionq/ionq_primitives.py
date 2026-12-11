@@ -36,6 +36,7 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Iterable
 
+from qiskit.circuit.equivalence_library import SessionEquivalenceLibrary
 from qiskit.primitives import (
     BackendEstimatorV2,
     BackendSamplerV2,
@@ -51,8 +52,10 @@ from qiskit.primitives.containers.sampler_pub import SamplerPub
 from qiskit.providers import JobStatus
 from qiskit.providers.jobstatus import JOB_FINAL_STATES
 from qiskit.result import Result
+from qiskit.transpiler.passes import BasisTranslator
 
 from .exceptions import IonQJobFailureError
+from .ionq_backend import IonQBackend
 from .ionq_job import IonQJob
 
 
@@ -159,6 +162,13 @@ class IonQSampler(BackendSamplerV2):
 
 class IonQEstimator(BackendEstimatorV2):
     """:class:`~qiskit.primitives.BackendEstimatorV2` returning an :class:`IonQPrimitiveJob`."""
+
+    def __init__(self, *, backend: IonQBackend, options: dict | None = None):
+        super().__init__(backend=backend, options=options)
+        # Qiskit measures X and Y with h and sdg, which a native backend lacks.
+        self._passmanager.append(
+            BasisTranslator(SessionEquivalenceLibrary, None, target=backend.target)
+        )
 
     def run(
         self, pubs: Iterable[EstimatorPubLike], *, precision: float | None = None

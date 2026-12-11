@@ -36,7 +36,8 @@ from qiskit.primitives import BackendEstimatorV2, BackendSamplerV2
 from qiskit.providers import JobStatus
 from qiskit.quantum_info import SparsePauliOp
 
-from qiskit_ionq import IonQEstimator, IonQSampler
+from qiskit_ionq import GPI2Gate, IonQEstimator, IonQSampler
+from .utils import FakeIonQCloud
 
 
 def _two_registers():
@@ -138,6 +139,17 @@ def test_estimator_job_id_is_retrievable(any_backend, fake_cloud):
     assert any_backend.retrieve_job(job.job_id()).status() == JobStatus.DONE
     np.testing.assert_allclose(job.result()[0].data.evs, -1)
     np.testing.assert_allclose(job.result()[1].data.evs, [-1, 1])
+
+
+def test_native_estimator_measures_x_and_y(provider, requests_mock):
+    """A native backend gets the X and Y basis rotations as native gates."""
+    backend = provider.get_backend("ionq_simulator", gateset="native")
+    FakeIonQCloud(requests_mock, backend.client)
+    circ = QuantumCircuit(2)
+    circ.append(GPI2Gate(0.25), [0])  # |+>
+    circ.append(GPI2Gate(0), [1])  # |-i>
+    job = IonQEstimator(backend=backend).run([(circ, ["IX", "YI"])], precision=0.1)
+    np.testing.assert_allclose(job.result()[0].data.evs, [1, -1])
 
 
 @pytest.mark.parametrize("any_backend", ["ideal_simulator"], indirect=True)
