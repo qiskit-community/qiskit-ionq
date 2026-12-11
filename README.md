@@ -152,36 +152,6 @@ job = IonQSampler(backend=simulator_backend).run([qc], shots=1000)
 print(job.job_id(), job.result()[0].data.c.get_counts())
 ```
 
-### Mid-circuit measurements
-
-The IonQ provider supports mid-circuit measurements, qubit reuse, and mid-circuit `reset`.
-Results are reported per declared classical register, like Qiskit's usual register-split counts.
-
-These run automatically as OpenQASM 3 (`ionq.qasm3.v1`); no extra flags needed. Today they execute on the simulator (mid-circuit-measurement QPU support is rolling out); other targets are rejected server-side. Register names that are OpenQASM 3 reserved words (`output`, `input`, `measure`, …) are rejected at submission.
-
-Per-register results require sampling, so use a noisy simulator (`noise_model=...`) or a QPU; the ideal simulator returns only the aggregate distribution and `result()` raises there.
-
-```python
-from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
-
-qr = QuantumRegister(1, "q")
-mid = ClassicalRegister(1, "mid")
-result = ClassicalRegister(2, "result")
-qc = QuantumCircuit(qr, mid, result)
-
-qc.h(0)
-qc.measure(0, mid[0])          # mid-circuit measurement
-qc.x(0)
-qc.measure(0, result[0])       # qubit reused after measurement
-qc.x(0)
-qc.measure(0, result[1])
-
-job = backend.run(qc, shots=100, memory=True, noise_model="aria-1")
-result = job.result()
-result.get_counts()        # split across registers, e.g. {'01 0': 96, '10 1': 104}
-result.get_memory()        # per-shot, e.g. ['01 0', '10 1', ...]
-```
-
 ### Basis gates and transpilation
 
 The IonQ provider provides access to the full IonQ Cloud backend, which includes its own transpilation and compilation pipeline. As such, IonQ provider backends have a broad set of "basis gates" that they will accept — effectively anything the IonQ API will accept. The current supported gates can be found [on our docs site](https://docs.ionq.com/#tag/quantum_programs).
