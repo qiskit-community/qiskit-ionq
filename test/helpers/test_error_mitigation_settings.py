@@ -330,7 +330,10 @@ def test_multi_circuit_aggregation_uses_each_child_artifact(
 def test_sharpen_true_deprecated_maps_to_majority(mock_backend, requests_mock):
     """Without an artifact, sharpen=True requests the legacy majority result."""
     job = _setup_job(mock_backend, requests_mock, "?aggregation=majority")
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+    with pytest.warns(
+        DeprecationWarning,
+        match=r'March 2027\. Use aggregation="majority" instead of sharpen=True',
+    ):
         result = job.result(sharpen=True)
     assert result is not None
     assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
@@ -356,7 +359,9 @@ def test_sharpen_true_uses_majority_artifact(mock_backend, requests_mock):
 def test_sharpen_false_deprecated_no_aggregation(mock_backend, requests_mock):
     """sharpen=False also emits DeprecationWarning but sends no aggregation param."""
     job = _setup_job(mock_backend, requests_mock)
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+    with pytest.warns(
+        DeprecationWarning, match="Omit sharpen if you currently pass sharpen=False"
+    ):
         result = job.result(sharpen=False)
     assert result is not None
     assert "aggregation" not in requests_mock.last_request.qs
@@ -375,7 +380,10 @@ def test_client_get_results_sharpen_positional_back_compat(mock_backend, request
         status_code=200,
         json={"0": 0.5, "1": 0.5},
     )
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+    with pytest.warns(
+        DeprecationWarning,
+        match=r'March 2027\. Use aggregation="majority" instead of sharpen=True',
+    ):
         result = client.get_results(results_url, True)
     assert result == {"0": 0.5, "1": 0.5}
 
