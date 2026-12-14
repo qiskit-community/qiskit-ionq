@@ -218,7 +218,7 @@ class IonQClient:
         exceptions.IonQAPIError.raise_for_status(res)
         return res.json()
 
-    @retry(exceptions=IonQRetriableError, max_delay=60, backoff=2, jitter=1)
+    @retry(exceptions=IonQRetriableError, tries=3, jitter=1)
     def get_calibration_data(
         self, backend_name: str, limit: int | None = None
     ) -> list[Characterization]:
