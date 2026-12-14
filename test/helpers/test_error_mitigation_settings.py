@@ -34,6 +34,7 @@ from qiskit import QuantumCircuit
 
 from qiskit_ionq.helpers import qiskit_to_ionq
 from qiskit_ionq.constants import AggregationMethod, ResultFormat
+from qiskit_ionq.exceptions import IonQJobError
 from qiskit_ionq import ionq_job
 from ..utils import dummy_job_response
 
@@ -214,6 +215,44 @@ def test_majority_uses_legacy_endpoint_without_artifact(mock_backend, requests_m
     assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
 
 
+@pytest.mark.parametrize(
+    "response_fields",
+    [
+        {"settings": {"error_mitigation": {"debiasing": False}}},
+        {
+            "settings": {"error_mitigation": {"debiasing": True}},
+            "output": {"error_mitigation": {"debiasing": False}},
+        },
+    ],
+)
+def test_aggregation_rejects_disabled_debiasing(
+    mock_backend, requests_mock, response_fields
+):
+    """An explicit indication that debiasing was disabled prevents result requests."""
+    job_id = "non_debiased"
+    client = mock_backend.client
+    response = dummy_job_response(job_id)
+    response.update(response_fields)
+    requests_mock.get(client.make_path("jobs", job_id), json=response)
+    job = ionq_job.IonQJob(mock_backend, job_id)
+
+    error = f"Job {job_id} ran without debiasing"
+    with pytest.raises(IonQJobError, match=error):
+        job.result(aggregation=AggregationMethod.MAJORITY)
+    with pytest.warns(DeprecationWarning), pytest.raises(IonQJobError, match=error):
+        job.result(sharpen=True)
+
+    assert requests_mock.call_count == 1
+
+    requests_mock.get(
+        client.make_path("jobs", job_id, "results", "probabilities"),
+        json={"0": 1.0},
+        complete_qs=True,
+    )
+    with pytest.warns(DeprecationWarning):
+        assert job.result(sharpen=False).get_probabilities() == {"00": 1.0}
+
+
 @pytest.mark.parametrize("aggregation", ["banana", "plurality"])
 def test_unknown_aggregation_fails_before_request(
     mock_backend, requests_mock, aggregation
@@ -325,6 +364,24 @@ def test_multi_circuit_aggregation_uses_each_child_artifact(
 
     assert result.get_counts(0) == {"00": 10}
     assert result.get_counts(1) == {"01": 10}
+
+
+def test_multi_circuit_aggregation_rejects_non_debiased_child(
+    mock_backend, requests_mock
+):
+    """Child metadata identifies a non-debiased circuit when parent metadata is silent."""
+    client = mock_backend.client
+    parent = dummy_job_response("parent", children=["child_0", "child_1"])
+    child = dummy_job_response("child_0")
+    child["output"] = {"error_mitigation": {"debiasing": False}}
+    requests_mock.get(client.make_path("jobs", "parent"), json=parent)
+    requests_mock.get(client.make_path("jobs", "child_0"), json=child)
+
+    job = ionq_job.IonQJob(mock_backend, "parent")
+    with pytest.raises(IonQJobError, match="Job child_0 ran without debiasing"):
+        job.result(aggregation="majority")
+
+    assert requests_mock.call_count == 2
 
 
 def test_sharpen_true_deprecated_maps_to_majority(mock_backend, requests_mock):

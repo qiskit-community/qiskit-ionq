@@ -436,6 +436,25 @@ class IonQJob(JobV1):
             return None
         return descriptor
 
+    @staticmethod
+    def _require_debiasing_for_aggregation(
+        response: dict[str, Any], job_id: str
+    ) -> None:
+        """Reject aggregation when the API explicitly reports disabled debiasing."""
+        output = response.get("output") or {}
+        mitigation = output.get("error_mitigation") or {}
+        debiasing = mitigation.get("debiasing")
+        if debiasing is None:
+            settings = response.get("settings") or {}
+            mitigation = settings.get("error_mitigation") or {}
+            debiasing = mitigation.get("debiasing")
+
+        if debiasing is False:
+            raise exceptions.IonQJobError(
+                f"Job {job_id} ran without debiasing. Call result() without an "
+                "aggregation method to retrieve its results."
+            )
+
     def _fetch_aggregation_artifacts(
         self,
         aggregation: str | None,
@@ -461,6 +480,7 @@ class IonQJob(JobV1):
             artifacts = []
             for child_id in self._children:
                 response = self._client.retrieve_job(child_id)
+                self._require_debiasing_for_aggregation(response, child_id)
                 descriptor = self._aggregation_artifact_descriptor(
                     response, aggregation
                 )
@@ -509,8 +529,7 @@ class IonQJob(JobV1):
             aggregation: How the per-variant results of a debiased job are
                 combined. Use ``"average"`` (default), ``"voting"``,
                 ``"dnl"``, ``"majority"``, or an :class:`AggregationMethod
-                <qiskit_ionq.constants.AggregationMethod>` member. Has no
-                effect on jobs that ran without debiasing.
+                <qiskit_ionq.constants.AggregationMethod>` member.
             timeout: Seconds to wait for the job to reach a final state;
                 ``None`` waits indefinitely.
             wait: Seconds between status polls.
@@ -525,9 +544,10 @@ class IonQJob(JobV1):
             IonQJobTimeoutError: If after the default wait period in
                 :meth:`wait_for_final_state <qiskit.providers.BaseJob.wait_for_final_state>`
                 elapses and the job has not reached a "final" state.
-            IonQJobError: If the job has reached a final state but
-                the job itself was never converted to a
-                :class:`Result <qiskit.result.Result>`.
+            IonQJobError: If the job has reached a final state but could not be
+                converted to a :class:`Result <qiskit.result.Result>`, or if
+                aggregation was requested for a job known to have run without
+                debiasing.
             IonQJobStateError: If the job was cancelled before this method fetches it.
 
         Returns:
@@ -583,6 +603,8 @@ class IonQJob(JobV1):
                     "job.compiled_circuit(...) to "
                     "retrieve the compiled circuit instead."
                 )
+            if aggregation is not None:
+                self._require_debiasing_for_aggregation(self._metadata, self._job_id)
             if self._is_qasm3:
                 self._result = self._format_result_qasm3(
                     self._fetch_qasm3_shots(extra_query_params)
