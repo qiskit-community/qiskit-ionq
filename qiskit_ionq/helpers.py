@@ -317,7 +317,7 @@ def qiskit_circ_to_ionq_circ(
                 raise ionq_exceptions.IonQPauliExponentialError(
                     f"You have included a PauliEvolutionGate with non-commuting terms: {terms}."
                     "To decompose it with IonQ hardware-aware synthesis, resubmit with the "
-                    "IONQ_COMPILER_SYNTHESIS flag."
+                    "extra_metadata={'ionq_compiler_synthesis': True} option."
                 )
             targets = [
                 input_circuit.qubits.index(qargs[i])
@@ -580,7 +580,7 @@ def _qiskit_to_qasm3_json(  # pylint: disable=too-many-positional-arguments
         ionq_json["dry_run"] = True
 
     ionq_json.update(extra_query_params)
-    ionq_json["metadata"].update(extra_metadata)
+    ionq_json["metadata"].update({k: str(v) for k, v in extra_metadata.items()})
 
     return json.dumps(ionq_json, cls=SafeEncoder)
 
@@ -745,7 +745,7 @@ def qiskit_to_ionq(
 
     # user-supplied extras & final serialization
     ionq_json.update(extra_query_params)
-    ionq_json["metadata"].update(extra_metadata)
+    ionq_json["metadata"].update({k: str(v) for k, v in extra_metadata.items()})
 
     return json.dumps(ionq_json, cls=SafeEncoder)
 
