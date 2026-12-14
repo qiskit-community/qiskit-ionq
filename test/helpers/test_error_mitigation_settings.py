@@ -201,7 +201,20 @@ def test_aggregation_dnl_enum(mock_backend, requests_mock):
     assert job.result(aggregation=AggregationMethod.DNL) is not None
 
 
-@pytest.mark.parametrize("aggregation", ["banana", "majority", "plurality"])
+def test_majority_uses_legacy_endpoint_without_artifact(mock_backend, requests_mock):
+    """Older jobs can retrieve their legacy sharpened results with majority."""
+    job = _setup_job(mock_backend, requests_mock, "?aggregation=majority")
+
+    result = job.result(aggregation="majority")
+
+    assert result.get_probabilities() == {"00": 0.5, "01": 0.5}
+    assert requests_mock.last_request.path.endswith(
+        "/jobs/test_id/results/probabilities"
+    )
+    assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
+
+
+@pytest.mark.parametrize("aggregation", ["banana", "plurality"])
 def test_unknown_aggregation_fails_before_request(
     mock_backend, requests_mock, aggregation
 ):
@@ -213,7 +226,7 @@ def test_unknown_aggregation_fails_before_request(
         ValueError,
         match=(
             f"Unknown aggregation method '{aggregation}'; expected one of "
-            "'average', 'voting', 'dnl'"
+            "'average', 'voting', 'dnl', 'majority'"
         ),
     ):
         job.result(aggregation=aggregation)
@@ -227,6 +240,7 @@ def test_unknown_aggregation_fails_before_request(
         (AggregationMethod.AVERAGE, "00", "00"),
         (AggregationMethod.VOTING, "10", "01"),
         (AggregationMethod.DNL, "01", "10"),
+        (AggregationMethod.MAJORITY, "11", "11"),
     ],
 )
 def test_aggregation_uses_published_probability_artifact(
@@ -251,22 +265,27 @@ def test_aggregation_uses_published_probability_artifact(
     )
 
 
-def test_aggregation_uses_published_histogram_counts(mock_backend, requests_mock):
+@pytest.mark.parametrize(
+    "aggregation", [AggregationMethod.VOTING, AggregationMethod.MAJORITY]
+)
+def test_aggregation_uses_published_histogram_counts(
+    mock_backend, requests_mock, aggregation
+):
     """Histogram-v2 counts are preserved exactly and normalized for probabilities."""
-    payload = {"histogram": {"registers": {"output_all": {"00": 3, "10": 7}}}}
+    payload = {"histogram": {"registers": {"output_all": {"00": 3, "10": 9}}}}
     job = _setup_artifact_job(
         mock_backend,
         requests_mock,
-        AggregationMethod.VOTING.value,
+        aggregation.value,
         ResultFormat.HISTOGRAM_V2.value,
         payload,
     )
 
-    result = job.result(aggregation=AggregationMethod.VOTING)
+    result = job.result(aggregation=aggregation)
 
-    assert result.get_counts() == {"00": 3, "01": 7}
-    assert result.get_probabilities() == {"00": 0.3, "01": 0.7}
-    assert result.results[0].shots == 10
+    assert result.get_counts() == {"00": 3, "01": 9}
+    assert result.get_probabilities() == {"00": 0.25, "01": 0.75}
+    assert result.results[0].shots == 12
 
 
 def test_multi_circuit_aggregation_uses_each_child_artifact(
@@ -308,12 +327,30 @@ def test_multi_circuit_aggregation_uses_each_child_artifact(
     assert result.get_counts(1) == {"01": 10}
 
 
-def test_sharpen_true_deprecated_maps_to_voting(mock_backend, requests_mock):
-    """sharpen=True emits DeprecationWarning and maps to aggregation='voting'."""
-    job = _setup_job(mock_backend, requests_mock, "?aggregation=voting")
+def test_sharpen_true_deprecated_maps_to_majority(mock_backend, requests_mock):
+    """Without an artifact, sharpen=True requests the legacy majority result."""
+    job = _setup_job(mock_backend, requests_mock, "?aggregation=majority")
     with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
         result = job.result(sharpen=True)
     assert result is not None
+    assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
+
+
+def test_sharpen_true_uses_majority_artifact(mock_backend, requests_mock):
+    """With a Majority artifact, sharpen=True preserves its histogram counts."""
+    job = _setup_artifact_job(
+        mock_backend,
+        requests_mock,
+        "majority",
+        ResultFormat.HISTOGRAM_V2.value,
+        {"histogram": {"registers": {"output_all": {"00": 12}}}},
+    )
+
+    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+        result = job.result(sharpen=True)
+
+    assert result.get_counts() == {"00": 12}
+    assert requests_mock.last_request.path.endswith("/artifacts/majority-artifact")
 
 
 def test_sharpen_false_deprecated_no_aggregation(mock_backend, requests_mock):
@@ -327,14 +364,14 @@ def test_sharpen_false_deprecated_no_aggregation(mock_backend, requests_mock):
 
 def test_client_get_results_sharpen_positional_back_compat(mock_backend, requests_mock):
     """IonQClient.get_results still accepts sharpen positionally, mapping True
-    to aggregation='voting' with a DeprecationWarning."""
+    to aggregation='majority' with a DeprecationWarning."""
     client = mock_backend.client
     job_id = "test_id"
     # Relative URL as returned by the v0.4 API in a job's results block.
     results_url = f"/v0.4/jobs/{job_id}/results/probabilities"
     requests_mock.get(
         client.make_path("jobs", job_id, "results", "probabilities")
-        + "?aggregation=voting",
+        + "?aggregation=majority",
         status_code=200,
         json={"0": 0.5, "1": 0.5},
     )

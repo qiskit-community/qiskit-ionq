@@ -505,10 +505,10 @@ class IonQJob(JobV1):
 
         Args:
             sharpen: Deprecated; use ``aggregation`` instead. ``sharpen=True``
-                maps to ``aggregation="voting"``.
+                maps to ``aggregation="majority"``.
             aggregation: How the per-variant results of a debiased job are
-                combined. One of ``"average"`` (default), ``"voting"``, or
-                ``"dnl"``, or an :class:`AggregationMethod
+                combined. Use ``"average"`` (default), ``"voting"``,
+                ``"dnl"``, ``"majority"``, or an :class:`AggregationMethod
                 <qiskit_ionq.constants.AggregationMethod>` member. Has no
                 effect on jobs that ran without debiasing.
             timeout: Seconds to wait for the job to reach a final state;
@@ -544,7 +544,7 @@ class IonQJob(JobV1):
                 DeprecationWarning,
             )
             if sharpen is True and aggregation is None:
-                aggregation = constants.AggregationMethod.VOTING
+                aggregation = constants.AggregationMethod.MAJORITY
 
         if isinstance(aggregation, constants.AggregationMethod):
             aggregation = aggregation.value
