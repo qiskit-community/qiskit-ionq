@@ -604,13 +604,7 @@ class IonQJob(JobV1):
                     "retrieve the compiled circuit instead."
                 )
             if aggregation is not None:
-                target = self._first_of(
-                    self._metadata,
-                    "backend",
-                    "target",
-                    default=self.backend()._api_backend_name,
-                )
-                if target in ("simulator", "simulator_noisy"):
+                if self._metadata["backend"] == "simulator":
                     warnings.warn(
                         "IonQ simulator jobs run without debiasing. Returning simulator "
                         "results without the requested aggregation.",
