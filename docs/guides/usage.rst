@@ -48,7 +48,7 @@ Compilation as a service
 Submit with ``dry_run=True`` to compile a circuit without running it, then read the
 compiled output back::
 
-   job = qpu_backend.run(qc, dry_run=True, job_settings={"compilation": {"service_version": "v0.4"}})
+   job = qpu_backend.run(qc, dry_run=True)
    job.wait_for_final_state()
    print(job.compiled_circuit(lang="native"))
 
