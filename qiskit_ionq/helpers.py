@@ -490,7 +490,8 @@ def _resolve_em_config(passed_args: dict, backend) -> dict[str, Any]:
     em_cfg: dict[str, Any] = {}
     if isinstance(legacy_enum, ErrorMitigation):
         warnings.warn(
-            f"Passing ErrorMitigation.{legacy_enum.name} is deprecated. "
+            f"Passing ErrorMitigation.{legacy_enum.name} is deprecated and will "
+            "be removed in 3 months. "
             "Use the debiasing= kwarg on backend.run() instead.",
             DeprecationWarning,
             stacklevel=2,

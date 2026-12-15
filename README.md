@@ -98,10 +98,12 @@ Error mitigation is configured with the `debiasing` keyword argument on
 job = backend.run(qc, shots=1000, debiasing=True)
 ```
 
+Passing the legacy `ErrorMitigation` enum via `error_mitigation=` is deprecated and will be removed in 3 months; use `debiasing=` instead.
+
 When debiasing is applied, the per-variant results can be combined with different aggregation methods at retrieval time via `job.result(aggregation=...)`:
 
 1. `average` (default),
-2. `voting` (plurality voting, sharpens the distribution; replaces the deprecated `sharpen=True`), or
+2. `voting` (plurality voting, sharpens the distribution; replaces `sharpen=True`, which is deprecated and will be removed in 3 months), or
 3. `dnl` (debiasing with non-linear filtering, see [arXiv:2506.05757](https://arxiv.org/abs/2506.05757)):
 
 ```python

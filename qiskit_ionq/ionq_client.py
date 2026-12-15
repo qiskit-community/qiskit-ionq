@@ -284,7 +284,8 @@ class IonQClient:
         """
         if sharpen is not None:
             warn(
-                "The sharpen parameter is deprecated; use aggregation=... instead.",
+                "The sharpen parameter is deprecated and will be removed in 3 months; "
+                "use aggregation=... instead.",
                 DeprecationWarning,
             )
             if sharpen is True and aggregation is None:
