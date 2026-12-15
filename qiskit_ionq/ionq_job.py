@@ -540,7 +540,7 @@ class IonQJob(JobV1):
 
         if sharpen is not None:
             warnings.warn(
-                "The sharpen parameter is deprecated and will be removed in 3 months; "
+                "The sharpen parameter is deprecated and will be removed by April 2027; "
                 "use aggregation=... instead.",
                 DeprecationWarning,
             )
