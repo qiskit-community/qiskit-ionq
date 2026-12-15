@@ -100,12 +100,13 @@ job = backend.run(qc, shots=1000, debiasing=True)
 
 When debiasing is applied, the per-variant results can be combined with different aggregation methods at retrieval time via `job.result(aggregation=...)`:
 
-1. `average` (default),
-2. `voting` (plurality voting, sharpens the distribution; replaces the deprecated `sharpen=True`), or
-3. `dnl` (debiasing with non-linear filtering, see [arXiv:2506.05757](https://arxiv.org/abs/2506.05757)):
+1. `average` (default)
+2. `voting` (plurality voting across variants)
+3. `dnl` (debiasing with non-linear filtering, see [arXiv:2506.05757](https://arxiv.org/abs/2506.05757))
+4. `majority` (majority-of-majorities across overlapping groups of variants; replaces the deprecated `sharpen=True`)
 
 ```python
-print(job.result(aggregation="voting").get_counts())
+print(job.result(aggregation="majority").get_counts())
 ```
 
 ### Compilation as a service (`dry_run`)

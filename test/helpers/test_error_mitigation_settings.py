@@ -34,6 +34,7 @@ from qiskit import QuantumCircuit
 
 from qiskit_ionq.helpers import qiskit_to_ionq
 from qiskit_ionq.constants import AggregationMethod, ResultFormat
+from qiskit_ionq.exceptions import IonQJobError
 from qiskit_ionq import ionq_job
 from ..utils import dummy_job_response
 
@@ -201,7 +202,84 @@ def test_aggregation_dnl_enum(mock_backend, requests_mock):
     assert job.result(aggregation=AggregationMethod.DNL) is not None
 
 
-@pytest.mark.parametrize("aggregation", ["banana", "majority", "plurality"])
+def test_majority_uses_legacy_endpoint_without_artifact(mock_backend, requests_mock):
+    """Older jobs can retrieve their legacy sharpened results with majority."""
+    job = _setup_job(mock_backend, requests_mock, "?aggregation=majority")
+
+    result = job.result(aggregation="majority")
+
+    assert result.get_probabilities() == {"00": 0.5, "01": 0.5}
+    assert requests_mock.last_request.path.endswith(
+        "/jobs/test_id/results/probabilities"
+    )
+    assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
+
+
+@pytest.mark.parametrize(
+    "response_fields",
+    [
+        {"settings": {"error_mitigation": {"debiasing": False}}},
+        {
+            "settings": {"error_mitigation": {"debiasing": True}},
+            "output": {"error_mitigation": {"debiasing": False}},
+        },
+    ],
+)
+def test_aggregation_rejects_disabled_debiasing(
+    qpu_backend, requests_mock, response_fields
+):
+    """An explicit indication that debiasing was disabled prevents result requests."""
+    job_id = "non_debiased"
+    client = qpu_backend.client
+    response = dummy_job_response(job_id, target="qpu")
+    response.update(response_fields)
+    requests_mock.get(client.make_path("jobs", job_id), json=response)
+    job = qpu_backend.retrieve_job(job_id)
+
+    error = f"Job {job_id} ran without debiasing"
+    with pytest.raises(IonQJobError, match=error):
+        job.result(aggregation=AggregationMethod.MAJORITY)
+    with pytest.warns(DeprecationWarning), pytest.raises(IonQJobError, match=error):
+        job.result(sharpen=True)
+
+    assert requests_mock.call_count == 1
+
+    requests_mock.get(
+        client.make_path("jobs", job_id, "results", "probabilities"),
+        json={"0": 1.0},
+        complete_qs=True,
+    )
+    with pytest.warns(DeprecationWarning):
+        assert job.result(sharpen=False).get_probabilities() == {"00": 1.0}
+
+
+@pytest.mark.parametrize("noise_model", ["ideal", "forte-1"])
+def test_simulator_aggregation_warns_and_returns_counts(
+    simulator_backend, requests_mock, noise_model
+):
+    """Both aggregation arguments warn and preserve simulator result retrieval."""
+    job_id = "simulated"
+    client = simulator_backend.client
+    response = dummy_job_response(job_id, target="simulator")
+    response["noise"] = {"model": noise_model}
+    response["settings"] = {"error_mitigation": {"debiasing": True}}
+    response["output"] = {"error_mitigation": {"debiasing": False}}
+    requests_mock.get(client.make_path("jobs", job_id), json=response)
+    requests_mock.get(
+        client.make_path("jobs", job_id, "results", "probabilities"),
+        json={"0": 1.0},
+        complete_qs=True,
+    )
+    job = simulator_backend.retrieve_job(job_id)
+
+    warning = "IonQ simulator jobs run without debiasing"
+    with pytest.warns(UserWarning, match=warning):
+        assert job.result(aggregation="majority").get_counts() == {"00": 1234}
+    with pytest.warns(DeprecationWarning), pytest.warns(UserWarning, match=warning):
+        assert job.result(sharpen=True).get_counts() == {"00": 1234}
+
+
+@pytest.mark.parametrize("aggregation", ["banana", "plurality"])
 def test_unknown_aggregation_fails_before_request(
     mock_backend, requests_mock, aggregation
 ):
@@ -213,7 +291,7 @@ def test_unknown_aggregation_fails_before_request(
         ValueError,
         match=(
             f"Unknown aggregation method '{aggregation}'; expected one of "
-            "'average', 'voting', 'dnl'"
+            "'average', 'voting', 'dnl', 'majority'"
         ),
     ):
         job.result(aggregation=aggregation)
@@ -227,6 +305,7 @@ def test_unknown_aggregation_fails_before_request(
         (AggregationMethod.AVERAGE, "00", "00"),
         (AggregationMethod.VOTING, "10", "01"),
         (AggregationMethod.DNL, "01", "10"),
+        (AggregationMethod.MAJORITY, "11", "11"),
     ],
 )
 def test_aggregation_uses_published_probability_artifact(
@@ -251,22 +330,27 @@ def test_aggregation_uses_published_probability_artifact(
     )
 
 
-def test_aggregation_uses_published_histogram_counts(mock_backend, requests_mock):
+@pytest.mark.parametrize(
+    "aggregation", [AggregationMethod.VOTING, AggregationMethod.MAJORITY]
+)
+def test_aggregation_uses_published_histogram_counts(
+    mock_backend, requests_mock, aggregation
+):
     """Histogram-v2 counts are preserved exactly and normalized for probabilities."""
-    payload = {"histogram": {"registers": {"output_all": {"00": 3, "10": 7}}}}
+    payload = {"histogram": {"registers": {"output_all": {"00": 3, "10": 9}}}}
     job = _setup_artifact_job(
         mock_backend,
         requests_mock,
-        AggregationMethod.VOTING.value,
+        aggregation.value,
         ResultFormat.HISTOGRAM_V2.value,
         payload,
     )
 
-    result = job.result(aggregation=AggregationMethod.VOTING)
+    result = job.result(aggregation=aggregation)
 
-    assert result.get_counts() == {"00": 3, "01": 7}
-    assert result.get_probabilities() == {"00": 0.3, "01": 0.7}
-    assert result.results[0].shots == 10
+    assert result.get_counts() == {"00": 3, "01": 9}
+    assert result.get_probabilities() == {"00": 0.25, "01": 0.75}
+    assert result.results[0].shots == 12
 
 
 def test_multi_circuit_aggregation_uses_each_child_artifact(
@@ -308,18 +392,59 @@ def test_multi_circuit_aggregation_uses_each_child_artifact(
     assert result.get_counts(1) == {"01": 10}
 
 
-def test_sharpen_true_deprecated_maps_to_voting(mock_backend, requests_mock):
-    """sharpen=True emits DeprecationWarning and maps to aggregation='voting'."""
-    job = _setup_job(mock_backend, requests_mock, "?aggregation=voting")
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+def test_multi_circuit_aggregation_rejects_non_debiased_child(
+    mock_backend, requests_mock
+):
+    """Child metadata identifies a non-debiased circuit when parent metadata is silent."""
+    client = mock_backend.client
+    parent = dummy_job_response("parent", children=["child_0", "child_1"])
+    child = dummy_job_response("child_0")
+    child["output"] = {"error_mitigation": {"debiasing": False}}
+    requests_mock.get(client.make_path("jobs", "parent"), json=parent)
+    requests_mock.get(client.make_path("jobs", "child_0"), json=child)
+
+    job = ionq_job.IonQJob(mock_backend, "parent")
+    with pytest.raises(IonQJobError, match="Job child_0 ran without debiasing"):
+        job.result(aggregation="majority")
+
+    assert requests_mock.call_count == 2
+
+
+def test_sharpen_true_deprecated_maps_to_majority(mock_backend, requests_mock):
+    """Without an artifact, sharpen=True requests the legacy majority result."""
+    job = _setup_job(mock_backend, requests_mock, "?aggregation=majority")
+    with pytest.warns(
+        DeprecationWarning,
+        match=r'March 2027\. Use aggregation="majority" instead of sharpen=True',
+    ):
         result = job.result(sharpen=True)
     assert result is not None
+    assert requests_mock.last_request.qs == {"aggregation": ["majority"]}
+
+
+def test_sharpen_true_uses_majority_artifact(mock_backend, requests_mock):
+    """With a Majority artifact, sharpen=True preserves its histogram counts."""
+    job = _setup_artifact_job(
+        mock_backend,
+        requests_mock,
+        "majority",
+        ResultFormat.HISTOGRAM_V2.value,
+        {"histogram": {"registers": {"output_all": {"00": 12}}}},
+    )
+
+    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+        result = job.result(sharpen=True)
+
+    assert result.get_counts() == {"00": 12}
+    assert requests_mock.last_request.path.endswith("/artifacts/majority-artifact")
 
 
 def test_sharpen_false_deprecated_no_aggregation(mock_backend, requests_mock):
     """sharpen=False also emits DeprecationWarning but sends no aggregation param."""
     job = _setup_job(mock_backend, requests_mock)
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+    with pytest.warns(
+        DeprecationWarning, match="Omit sharpen if you currently pass sharpen=False"
+    ):
         result = job.result(sharpen=False)
     assert result is not None
     assert "aggregation" not in requests_mock.last_request.qs
@@ -327,18 +452,21 @@ def test_sharpen_false_deprecated_no_aggregation(mock_backend, requests_mock):
 
 def test_client_get_results_sharpen_positional_back_compat(mock_backend, requests_mock):
     """IonQClient.get_results still accepts sharpen positionally, mapping True
-    to aggregation='voting' with a DeprecationWarning."""
+    to aggregation='majority' with a DeprecationWarning."""
     client = mock_backend.client
     job_id = "test_id"
     # Relative URL as returned by the v0.4 API in a job's results block.
     results_url = f"/v0.4/jobs/{job_id}/results/probabilities"
     requests_mock.get(
         client.make_path("jobs", job_id, "results", "probabilities")
-        + "?aggregation=voting",
+        + "?aggregation=majority",
         status_code=200,
         json={"0": 0.5, "1": 0.5},
     )
-    with pytest.warns(DeprecationWarning, match="sharpen parameter is deprecated"):
+    with pytest.warns(
+        DeprecationWarning,
+        match=r'March 2027\. Use aggregation="majority" instead of sharpen=True',
+    ):
         result = client.get_results(results_url, True)
     assert result == {"0": 0.5, "1": 0.5}
 
