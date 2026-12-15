@@ -226,15 +226,15 @@ def test_majority_uses_legacy_endpoint_without_artifact(mock_backend, requests_m
     ],
 )
 def test_aggregation_rejects_disabled_debiasing(
-    mock_backend, requests_mock, response_fields
+    qpu_backend, requests_mock, response_fields
 ):
     """An explicit indication that debiasing was disabled prevents result requests."""
     job_id = "non_debiased"
-    client = mock_backend.client
-    response = dummy_job_response(job_id)
+    client = qpu_backend.client
+    response = dummy_job_response(job_id, target="qpu")
     response.update(response_fields)
     requests_mock.get(client.make_path("jobs", job_id), json=response)
-    job = ionq_job.IonQJob(mock_backend, job_id)
+    job = qpu_backend.retrieve_job(job_id)
 
     error = f"Job {job_id} ran without debiasing"
     with pytest.raises(IonQJobError, match=error):
@@ -251,6 +251,32 @@ def test_aggregation_rejects_disabled_debiasing(
     )
     with pytest.warns(DeprecationWarning):
         assert job.result(sharpen=False).get_probabilities() == {"00": 1.0}
+
+
+@pytest.mark.parametrize("noise_model", ["ideal", "forte-1"])
+def test_simulator_aggregation_warns_and_returns_counts(
+    simulator_backend, requests_mock, noise_model
+):
+    """Both aggregation arguments warn and preserve simulator result retrieval."""
+    job_id = "simulated"
+    client = simulator_backend.client
+    response = dummy_job_response(job_id, target="simulator")
+    response["noise"] = {"model": noise_model}
+    response["settings"] = {"error_mitigation": {"debiasing": True}}
+    response["output"] = {"error_mitigation": {"debiasing": False}}
+    requests_mock.get(client.make_path("jobs", job_id), json=response)
+    requests_mock.get(
+        client.make_path("jobs", job_id, "results", "probabilities"),
+        json={"0": 1.0},
+        complete_qs=True,
+    )
+    job = simulator_backend.retrieve_job(job_id)
+
+    warning = "IonQ simulator jobs run without debiasing"
+    with pytest.warns(UserWarning, match=warning):
+        assert job.result(aggregation="majority").get_counts() == {"00": 1234}
+    with pytest.warns(DeprecationWarning), pytest.warns(UserWarning, match=warning):
+        assert job.result(sharpen=True).get_counts() == {"00": 1234}
 
 
 @pytest.mark.parametrize("aggregation", ["banana", "plurality"])

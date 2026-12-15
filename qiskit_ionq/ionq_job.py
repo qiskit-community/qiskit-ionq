@@ -546,8 +546,8 @@ class IonQJob(JobV1):
                 elapses and the job has not reached a "final" state.
             IonQJobError: If the job has reached a final state but could not be
                 converted to a :class:`Result <qiskit.result.Result>`, or if
-                aggregation was requested for a job known to have run without
-                debiasing.
+                aggregation was requested for a hardware job known to have
+                run without debiasing.
             IonQJobStateError: If the job was cancelled before this method fetches it.
 
         Returns:
@@ -604,7 +604,24 @@ class IonQJob(JobV1):
                     "retrieve the compiled circuit instead."
                 )
             if aggregation is not None:
-                self._require_debiasing_for_aggregation(self._metadata, self._job_id)
+                target = self._first_of(
+                    self._metadata,
+                    "backend",
+                    "target",
+                    default=self.backend()._api_backend_name,
+                )
+                if target in ("simulator", "simulator_noisy"):
+                    warnings.warn(
+                        "IonQ simulator jobs run without debiasing. Returning simulator "
+                        "results without the requested aggregation.",
+                        UserWarning,
+                        stacklevel=2,
+                    )
+                    aggregation = None
+                else:
+                    self._require_debiasing_for_aggregation(
+                        self._metadata, self._job_id
+                    )
             if self._is_qasm3:
                 self._result = self._format_result_qasm3(
                     self._fetch_qasm3_shots(extra_query_params)
