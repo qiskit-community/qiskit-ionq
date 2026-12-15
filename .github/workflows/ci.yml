@@ -4,16 +4,37 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Nightly full matrix, off-peak for the GitHub-hosted macOS runners.
+    - cron: "0 6 * * *"
+  # Manual run of the full matrix.
+  workflow_dispatch: {}
 permissions:
   contents: read
 jobs:
   tests:
     name: python-${{ matrix.python-version }}-${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    # GitHub-hosted macOS runners are capacity-constrained and jobs are often
+    # cancelled before a runner picks them up (see
+    # https://github.com/orgs/community/discussions/211885). Outside of the
+    # nightly and manual runs, a macOS job must not fail the workflow.
+    continue-on-error: >-
+      ${{ startsWith(matrix.os, 'macos')
+      && !contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name) }}
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        os: ["macOS-latest", "ubuntu-latest", "windows-latest"]
+        os: ["macos-15", "ubuntu-latest", "windows-latest"]
+        # Pull requests and pushes to main only test the newest Python on
+        # macOS; the nightly and manual runs cover the full macOS matrix.
+        exclude: >-
+          ${{ fromJSON(!contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name)
+          && '[{"os":"macos-15","python-version":"3.11"},
+          {"os":"macos-15","python-version":"3.12"},
+          {"os":"macos-15","python-version":"3.13"},
+          {"os":"macos-15","python-version":"3.14"}]'
+          || '[]') }}
     steps:
       - uses: actions/checkout@v4
         with:
