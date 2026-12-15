@@ -13,14 +13,14 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        os: ["macOS-latest", "ubuntu-latest", "windows-latest"]
+        os: ["macos-15", "ubuntu-latest", "windows-latest"]
         # macOS runners are capacity-constrained: on pull requests only test
         # the oldest and newest Python there; pushes to main run the full matrix.
         exclude: >-
           ${{ fromJSON(github.event_name == 'pull_request'
-          && '[{"os":"macOS-latest","python-version":"3.12"},
-          {"os":"macOS-latest","python-version":"3.13"},
-          {"os":"macOS-latest","python-version":"3.14"}]'
+          && '[{"os":"macos-15","python-version":"3.12"},
+          {"os":"macos-15","python-version":"3.13"},
+          {"os":"macos-15","python-version":"3.14"}]'
           || '[]') }}
     steps:
       - uses: actions/checkout@v4
