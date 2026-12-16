@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="IonQ Result" href="result.html" /><link rel="prev" title="IonQ Backends" href="backends.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>API Client - Qiskit IonQ Provider 1.1.1</title>
+        <title>API Client - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API Reference</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="backends.html">IonQ Backends</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">API Client</a></li>
@@ -418,9 +419,10 @@
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_client.IonQClient.get_artifact">
 <span class="sig-name descname"><span class="pre">get_artifact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">job_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">artifact_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_query_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bytes</span></span></span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_client.html#IonQClient.get_artifact"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_client.IonQClient.get_artifact" title="Link to this definition">¶</a></dt>
 <dd><p>GET a result artifact by id (<code class="docutils literal notranslate"><span class="pre">/jobs/{id}/artifacts/{aid}</span></code>).</p>
-<p>JSON artifacts decode to order-preserving objects; binary ones (the
-<code class="docutils literal notranslate"><span class="pre">ionq.mir.v1</span></code> compiled circuit, <code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>) return
-as raw <code class="docutils literal notranslate"><span class="pre">bytes</span></code>.</p>
+<p>Decodes by content type: JSON (<code class="docutils literal notranslate"><span class="pre">ionq.native.v1</span></code>, <code class="docutils literal notranslate"><span class="pre">ionq.ore.v*</span></code>,
+result artifacts) to order-preserving objects, text (<code class="docutils literal notranslate"><span class="pre">ionq.qasm3.v1</span></code>
+compiled circuit, <code class="docutils literal notranslate"><span class="pre">text/plain</span></code>) to <code class="docutils literal notranslate"><span class="pre">str</span></code>, and binary
+(<code class="docutils literal notranslate"><span class="pre">ionq.mir.v1</span></code>, <code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>) to raw <code class="docutils literal notranslate"><span class="pre">bytes</span></code>.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -459,16 +461,19 @@ has no characterization data (e.g. simulator, <code class="docutils literal notr
 
 <dl class="py method">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_client.IonQClient.get_results">
-<span class="sig-name descname"><span class="pre">get_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharpen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_query_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_client.html#IonQClient.get_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_client.IonQClient.get_results" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">get_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharpen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_query_params</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aggregation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_client.html#IonQClient.get_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_client.IonQClient.get_results" title="Link to this definition">¶</a></dt>
 <dd><p>Retrieve job results from the IonQ API.</p>
 <p>The returned JSON dict will only have data if job has completed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>results_url</strong> (<em>str</em>) – The URL of the job results to retrieve.</p></li>
-<li><p><strong>sharpen</strong> (<em>bool</em>) – Supported if the job is debiased,</p></li>
-<li><p><strong>results.</strong> (<em>allows you to filter out physical qubit bias from the</em>)</p></li>
+<li><p><strong>sharpen</strong> (<em>bool</em><em> | </em><em>None</em>) – Deprecated; use <code class="docutils literal notranslate"><span class="pre">aggregation</span></code> instead.
+<code class="docutils literal notranslate"><span class="pre">sharpen=True</span></code> maps to <code class="docutils literal notranslate"><span class="pre">aggregation=&quot;majority&quot;</span></code>.</p></li>
 <li><p><strong>extra_query_params</strong> (<em>dict</em>) – Specify any parameters to include in the request</p></li>
+<li><p><strong>aggregation</strong> (<em>str</em><em> | </em><em>None</em>) – Aggregation method for debiased jobs. One of
+<code class="docutils literal notranslate"><span class="pre">&quot;average&quot;</span></code> (default), <code class="docutils literal notranslate"><span class="pre">&quot;voting&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;dnl&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;majority&quot;</span></code>
+(alias for <code class="docutils literal notranslate"><span class="pre">sharpen=true</span></code>).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
@@ -750,7 +755,7 @@ has no characterization data (e.g. simulator, <code class="docutils literal notr
   </div>
 </div><script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/qiskit-sphinx-theme.js?v=4d77b8ca"></script>

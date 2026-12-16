@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>qiskit_ionq.exceptions - Qiskit IonQ Provider 1.1.1</title>
+        <title>qiskit_ionq.exceptions - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/client.html">API Client</a></li>
@@ -245,19 +246,19 @@
 
 <span class="c1"># Copyright 2020 IonQ, Inc. (www.ionq.com)</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#   http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="sd">&quot;&quot;&quot;Exceptions for the IonQ Provider.&quot;&quot;&quot;</span>
+<span class="sd">"""Exceptions for the IonQ Provider."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -274,10 +275,10 @@
 <div class="viewcode-block" id="IonQError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQError</span><span class="p">(</span><span class="n">QiskitError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base class for errors raised by an IonQProvider.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Base class for errors raised by an IonQProvider."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="si">!r}</span><span class="s2">)&quot;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="si">!r}</span><span class="s2">)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">repr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span></div>
@@ -287,30 +288,30 @@
 <div class="viewcode-block" id="IonQCredentialsError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQCredentialsError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQCredentialsError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from bad credentials or config&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors generated from bad credentials or config"""</span></div>
 
 
 
 <div class="viewcode-block" id="IonQClientError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQClientError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQClientError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors that arise from unexpected behavior while using IonQClient.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors that arise from unexpected behavior while using IonQClient."""</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQRetriableError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors that do not indicate a failure related to the request, and can be retried.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Errors that do not indicate a failure related to the request, and can be retried."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cause</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_cause</span> <span class="o">=</span> <span class="n">cause</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">cause</span><span class="p">,</span> <span class="s2">&quot;message&quot;</span><span class="p">,</span> <span class="s2">&quot;Unknown error&quot;</span><span class="p">))</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">cause</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">,</span> <span class="s2">"Unknown error"</span><span class="p">))</span>
 
 
 <span class="c1"># pylint: disable=no-member</span>
 
 
 <span class="c1"># https://support.cloudflare.com/hc/en-us/articles/115003014512-4xx-Client-Error</span>
-<span class="c1"># &quot;Cloudflare will generate and serve a 409 response for a Error 1001: DNS Resolution Error.&quot;</span>
+<span class="c1"># "Cloudflare will generate and serve a 409 response for a Error 1001: DNS Resolution Error."</span>
 <span class="c1"># We may want to condition on the body as well, to allow for some GET requests to return 409 in</span>
 <span class="c1"># the future.</span>
 <span class="n">_RETRIABLE_FOR_GETS</span> <span class="o">=</span> <span class="p">{</span><span class="n">requests</span><span class="o">.</span><span class="n">codes</span><span class="o">.</span><span class="n">conflict</span><span class="p">}</span>
@@ -329,19 +330,19 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_retriable</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">code</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">_RETRIABLE_STATUS_CODES</span> <span class="ow">or</span> <span class="p">(</span>
-        <span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span> <span class="ow">and</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">_RETRIABLE_FOR_GETS</span>
+        <span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span> <span class="ow">and</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">_RETRIABLE_FOR_GETS</span>
     <span class="p">)</span>
 
 
 <div class="viewcode-block" id="IonQAPIError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQAPIError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQAPIError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Base exception for fatal API errors.</span>
+<span class="w">    </span><span class="sd">"""Base exception for fatal API errors.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        status_code(int): An HTTP response status code.</span>
 <span class="sd">        error_type(str): An error type string from the IonQ REST API.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">status_code</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">error_type</span><span class="p">):</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
@@ -354,13 +355,13 @@
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQAPIError.raise_for_status">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">raise_for_status</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IonQAPIError</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Raise an instance of the exception class from an API response object if needed.</span>
+<span class="w">        </span><span class="sd">"""Raise an instance of the exception class from an API response object if needed.</span>
 <span class="sd">        Args:</span>
 <span class="sd">            response (:class:`Response &lt;requests.Response&gt;`): An IonQ REST API response.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            IonQAPIError: instance of `cls` with error detail from `response`.</span>
-<span class="sd">            IonQRetriableError:  instance of `cls` with error detail from `response`.&quot;&quot;&quot;</span>
+<span class="sd">            IonQRetriableError:  instance of `cls` with error detail from `response`."""</span>
         <span class="n">status_code</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span>
         <span class="k">if</span> <span class="n">status_code</span> <span class="o">&lt;</span> <span class="mi">400</span><span class="p">:</span>
             <span class="c1"># No error, return None</span>
@@ -375,7 +376,7 @@
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQAPIError.from_response">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_response</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">response</span><span class="p">:</span> <span class="n">requests</span><span class="o">.</span><span class="n">Response</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IonQAPIError</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Raise an instance of the exception class from an API response object.</span>
+<span class="w">        </span><span class="sd">"""Raise an instance of the exception class from an API response object.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            response (:class:`Response &lt;requests.Response&gt;`): An IonQ REST API response.</span>
@@ -383,7 +384,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            IonQAPIError: instance of `cls` with error detail from `response`.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># TODO: Pending API changes will cleanup this error logic:</span>
         <span class="n">status_code</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span>
         <span class="n">headers</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">headers</span>
@@ -391,33 +392,33 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">response_json</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
         <span class="k">except</span> <span class="n">jd</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">:</span>
-            <span class="n">response_json</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;invalid_json&quot;</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">}</span>
+            <span class="n">response_json</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"invalid_json"</span><span class="p">:</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">}</span>
         <span class="c1"># Defaults, if items cannot be extracted from the response.</span>
-        <span class="n">error_type</span> <span class="o">=</span> <span class="s2">&quot;internal_error&quot;</span>
-        <span class="n">message</span> <span class="o">=</span> <span class="s2">&quot;No error details provided.&quot;</span>
-        <span class="k">if</span> <span class="s2">&quot;code&quot;</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
-            <span class="c1"># { &quot;code&quot;: &lt;int&gt;, &quot;message&quot;: &lt;str&gt; }</span>
-            <span class="n">message</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;message&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
-        <span class="k">elif</span> <span class="s2">&quot;statusCode&quot;</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
-            <span class="c1"># { &quot;statusCode&quot;: &lt;int&gt;, &quot;error&quot;: &lt;str&gt;, &quot;message&quot;: &lt;str&gt; }</span>
-            <span class="n">message</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;message&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
-            <span class="n">error_type</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">error_type</span>
-        <span class="k">elif</span> <span class="s2">&quot;error&quot;</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
-            <span class="c1"># { &quot;error&quot;: { &quot;type&quot;: &lt;str&gt;, &quot;message: &lt;str&gt; } }</span>
-            <span class="n">error_data</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span>
-            <span class="n">message</span> <span class="o">=</span> <span class="n">error_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;message&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
-            <span class="n">error_type</span> <span class="o">=</span> <span class="n">error_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">error_type</span>
+        <span class="n">error_type</span> <span class="o">=</span> <span class="s2">"internal_error"</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="s2">"No error details provided."</span>
+        <span class="k">if</span> <span class="s2">"code"</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
+            <span class="c1"># { "code": &lt;int&gt;, "message": &lt;str&gt; }</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
+        <span class="k">elif</span> <span class="s2">"statusCode"</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
+            <span class="c1"># { "statusCode": &lt;int&gt;, "error": &lt;str&gt;, "message": &lt;str&gt; }</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
+            <span class="n">error_type</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">error_type</span>
+        <span class="k">elif</span> <span class="s2">"error"</span> <span class="ow">in</span> <span class="n">response_json</span><span class="p">:</span>
+            <span class="c1"># { "error": { "type": &lt;str&gt;, "message: &lt;str&gt; } }</span>
+            <span class="n">error_data</span> <span class="o">=</span> <span class="n">response_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="n">error_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">message</span>
+            <span class="n">error_type</span> <span class="o">=</span> <span class="n">error_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">error_type</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">status_code</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">error_type</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;message=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="si">!r}</span><span class="s2">,&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;status_code=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">status_code</span><span class="si">!r}</span><span class="s2">,&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;headers=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="si">}</span><span class="s2">,&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;body=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="si">}</span><span class="s2">,&quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;error_type=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">error_type</span><span class="si">!r}</span><span class="s2">)&quot;</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">("</span>
+            <span class="sa">f</span><span class="s2">"message=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="si">!r}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"status_code=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">status_code</span><span class="si">!r}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"headers=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="si">}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"body=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="si">}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"error_type=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">error_type</span><span class="si">!r}</span><span class="s2">)"</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__reduce__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -431,111 +432,111 @@
 <div class="viewcode-block" id="IonQBackendError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQBackendError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQBackendError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from improper usage of IonQBackend objects.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors generated from improper usage of IonQBackend objects."""</span></div>
 
 
 
 <div class="viewcode-block" id="IonQJobError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQJobError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQJobError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from improper usage of IonQJob objects.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors generated from improper usage of IonQJob objects."""</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQJobFailureError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from jobs that fail on the API side.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Errors generated from jobs that fail on the API side."""</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQJobStateError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from attempting to do something to a job that its state would not allow&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Errors generated from attempting to do something to a job that its state would not allow"""</span>
 
 
 <div class="viewcode-block" id="IonQGateError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQGateError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQGateError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from invalid gate defs</span>
+<span class="w">    </span><span class="sd">"""Errors generated from invalid gate defs</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        gate_name: The name of the gate which caused this error.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span> <span class="o">=</span> <span class="n">gate_name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">gateset</span> <span class="o">=</span> <span class="n">gateset</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;gate &#39;</span><span class="si">{</span><span class="n">gate_name</span><span class="si">}</span><span class="s2">&#39; is not supported on the &#39;</span><span class="si">{</span><span class="n">gateset</span><span class="si">}</span><span class="s2">&#39; IonQ backends. &quot;</span>
-                <span class="s2">&quot;Please use the qiskit.transpile method, manually rewrite to remove the gate, &quot;</span>
-                <span class="s2">&quot;or change the gateset selection as appropriate.&quot;</span>
+                <span class="sa">f</span><span class="s2">"gate '</span><span class="si">{</span><span class="n">gate_name</span><span class="si">}</span><span class="s2">' is not supported on the '</span><span class="si">{</span><span class="n">gateset</span><span class="si">}</span><span class="s2">' IonQ backends. "</span>
+                <span class="s2">"Please use the qiskit.transpile method, manually rewrite to remove the gate, "</span>
+                <span class="s2">"or change the gateset selection as appropriate."</span>
             <span class="p">)</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(gate_name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span><span class="si">!r}</span><span class="s2">, gateset=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gateset</span><span class="si">!r}</span><span class="s2">)&quot;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(gate_name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span><span class="si">!r}</span><span class="s2">, gateset=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gateset</span><span class="si">!r}</span><span class="s2">)"</span></div>
 
 
 
 <div class="viewcode-block" id="IonQMidCircuitMeasurementError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQMidCircuitMeasurementError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQMidCircuitMeasurementError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A qubit is used after measurement while building a flat ``ionq.circuit.v1``</span>
-<span class="sd">    circuit, which can&#39;t represent mid-circuit measurement.</span>
+<span class="w">    </span><span class="sd">"""A qubit is used after measurement while building a flat ``ionq.circuit.v1``</span>
+<span class="sd">    circuit, which can't represent mid-circuit measurement.</span>
 
 <span class="sd">    ``backend.run`` submits such circuits as OpenQASM 3 automatically, so this is</span>
 <span class="sd">    only raised when building a v1 circuit directly.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        qubit_index: The qubit reused after measurement.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qubit_index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">gate_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">qubit_index</span> <span class="o">=</span> <span class="n">qubit_index</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span> <span class="o">=</span> <span class="n">gate_name</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">gate_name</span><span class="si">}</span><span class="s2">&#39; acts on qubit </span><span class="si">{</span><span class="n">qubit_index</span><span class="si">}</span><span class="s2"> after it was measured. The &quot;</span>
-            <span class="s2">&quot;ionq.circuit.v1 format can&#39;t represent mid-circuit measurement; submit &quot;</span>
-            <span class="s2">&quot;via backend.run, which uses OpenQASM 3 for such circuits.&quot;</span>
+            <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">gate_name</span><span class="si">}</span><span class="s2">' acts on qubit </span><span class="si">{</span><span class="n">qubit_index</span><span class="si">}</span><span class="s2"> after it was measured. The "</span>
+            <span class="s2">"ionq.circuit.v1 format can't represent mid-circuit measurement; submit "</span>
+            <span class="s2">"via backend.run, which uses OpenQASM 3 for such circuits."</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">kwargs</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;qubit_index=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit_index</span><span class="si">!r}</span><span class="s2">, gate_name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span><span class="si">!r}</span><span class="s2">&quot;</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">kwargs</span><span class="si">}</span><span class="s2">)&quot;</span></div>
+        <span class="n">kwargs</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qubit_index=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit_index</span><span class="si">!r}</span><span class="s2">, gate_name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">gate_name</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="n">kwargs</span><span class="si">}</span><span class="s2">)"</span></div>
 
 
 
 <div class="viewcode-block" id="IonQJobTimeoutError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQJobTimeoutError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQJobTimeoutError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">,</span> <span class="n">JobTimeoutError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from job timeouts&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors generated from job timeouts"""</span></div>
 
 
 
 <div class="viewcode-block" id="IonQPauliExponentialError">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQPauliExponentialError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQPauliExponentialError</span><span class="p">(</span><span class="n">IonQError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Errors generated from improper usage of Pauli exponentials.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Errors generated from improper usage of Pauli exponentials."""</span></div>
 
 
 
 <div class="viewcode-block" id="IonQTranspileLevelWarning">
 <a class="viewcode-back" href="../../apidocs/exceptions.html#qiskit_ionq.exceptions.IonQTranspileLevelWarning">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQTranspileLevelWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Transpiler optimization level may degrade IonQ QIS results.&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Transpiler optimization level may degrade IonQ QIS results."""</span></div>
 
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;IonQError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQCredentialsError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQClientError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQAPIError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQBackendError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQJobError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQGateError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQMidCircuitMeasurementError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQJobTimeoutError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQPauliExponentialError&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;IonQTranspileLevelWarning&quot;</span><span class="p">,</span>
+    <span class="s2">"IonQError"</span><span class="p">,</span>
+    <span class="s2">"IonQCredentialsError"</span><span class="p">,</span>
+    <span class="s2">"IonQClientError"</span><span class="p">,</span>
+    <span class="s2">"IonQAPIError"</span><span class="p">,</span>
+    <span class="s2">"IonQBackendError"</span><span class="p">,</span>
+    <span class="s2">"IonQJobError"</span><span class="p">,</span>
+    <span class="s2">"IonQGateError"</span><span class="p">,</span>
+    <span class="s2">"IonQMidCircuitMeasurementError"</span><span class="p">,</span>
+    <span class="s2">"IonQJobTimeoutError"</span><span class="p">,</span>
+    <span class="s2">"IonQPauliExponentialError"</span><span class="p">,</span>
+    <span class="s2">"IonQTranspileLevelWarning"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
         </article>
@@ -570,7 +571,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/thebelab-helper.js"></script>

@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>qiskit_ionq.ionq_result - Qiskit IonQ Provider 1.1.1</title>
+        <title>qiskit_ionq.ionq_result - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/client.html">API Client</a></li>
@@ -245,21 +246,21 @@
 
 <span class="c1"># Copyright 2020 IonQ, Inc. (www.ionq.com)</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#   http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">IonQ result implementation that extends to allow for retrieval of probabilities.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">QiskitError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.result</span><span class="w"> </span><span class="kn">import</span> <span class="n">Result</span>
@@ -270,24 +271,24 @@
 <div class="viewcode-block" id="IonQResult">
 <a class="viewcode-back" href="../../apidocs/result.html#qiskit_ionq.ionq_result.IonQResult">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQResult</span><span class="p">(</span><span class="n">Result</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    An IonQ-specific result object.</span>
 
 <span class="sd">    The primary reason this class extends the base Qiskit result object is to</span>
 <span class="sd">    provide an API for retrieving result probabilities directly.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="IonQResult.get_probabilities">
 <a class="viewcode-back" href="../../apidocs/result.html#qiskit_ionq.ionq_result.IonQResult.get_probabilities">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_probabilities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get probabilities for the experiment.</span>
 
 <span class="sd">        If ``experiment`` is None, ``self.results`` will be used in its place.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            experiment (Union[int, QuantumCircuit, Schedule, dict], optional): If provided, this</span>
-<span class="sd">                argument is used to get an experiment using Result&#39;s ``_get_experiment`` method.</span>
+<span class="sd">                argument is used to get an experiment using Result's ``_get_experiment`` method.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            IonQJobError: A given experiment in our results had no probabilities.</span>
@@ -295,7 +296,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            Union[Counts, list(Counts)]: Single count if the result list</span>
 <span class="sd">                was size one, else the entire list.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">experiment</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">exp_keys</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">results</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
@@ -309,20 +310,20 @@
             <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="n">QiskitError</span><span class="p">):</span>  <span class="c1"># header is not available</span>
                 <span class="n">header</span> <span class="o">=</span> <span class="kc">None</span>
 
-            <span class="k">if</span> <span class="s2">&quot;probabilities&quot;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="k">if</span> <span class="s2">"probabilities"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
                 <span class="n">counts_header</span> <span class="o">=</span> <span class="p">{}</span>
                 <span class="k">if</span> <span class="n">header</span><span class="p">:</span>
                     <span class="n">counts_header</span> <span class="o">=</span> <span class="p">{</span>
                         <span class="n">k</span><span class="p">:</span> <span class="n">v</span>
                         <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">header</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-                        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;time_taken&quot;</span><span class="p">,</span> <span class="s2">&quot;creg_sizes&quot;</span><span class="p">,</span> <span class="s2">&quot;memory_slots&quot;</span><span class="p">}</span>
+                        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"time_taken"</span><span class="p">,</span> <span class="s2">"creg_sizes"</span><span class="p">,</span> <span class="s2">"memory_slots"</span><span class="p">}</span>
                     <span class="p">}</span>
                 <span class="n">dict_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                    <span class="n">Counts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="s2">&quot;probabilities&quot;</span><span class="p">],</span> <span class="o">**</span><span class="n">counts_header</span><span class="p">)</span>
+                    <span class="n">Counts</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">(</span><span class="n">key</span><span class="p">)[</span><span class="s2">"probabilities"</span><span class="p">],</span> <span class="o">**</span><span class="n">counts_header</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQJobError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;No probabilities for experiment &quot;</span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+                    <span class="sa">f</span><span class="s1">'No probabilities for experiment "</span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s1">"'</span>
                 <span class="p">)</span>
 
         <span class="c1"># Return first item of dict_list if size is 1</span>
@@ -364,7 +365,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/thebelab-helper.js"></script>

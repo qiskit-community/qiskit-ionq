@@ -3,10 +3,10 @@
   <head><meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="IonQ Backends" href="backends.html" /><link rel="prev" title="IonQ Job" href="job.html" />
+<link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="IonQ Backends" href="backends.html" /><link rel="prev" title="IonQ Primitives" href="primitives.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>IonQ Provider - Qiskit IonQ Provider 1.1.1</title>
+        <title>IonQ Provider - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API Reference</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="client.html">API Client</a></li>
@@ -287,6 +288,16 @@ IonQ API URL, respectively.</p>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_provider.IonQProvider.get_backend_config">
+<span class="sig-name descname"><span class="pre">get_backend_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_provider.html#IonQProvider.get_backend_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_provider.IonQProvider.get_backend_config" title="Link to this definition">¶</a></dt>
+<dd><p>Static config for <code class="docutils literal notranslate"><span class="pre">name</span></code> from the <code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/backends</span></code> catalog.</p>
+<p>The catalog is fetched on first call and cached; a failed fetch warns
+and caches <code class="docutils literal notranslate"><span class="pre">{}</span></code> so offline use still works. Returns <code class="docutils literal notranslate"><span class="pre">{}</span></code> for the
+generic <code class="docutils literal notranslate"><span class="pre">ionq_qpu</span></code> template and warns for an unknown backend when
+the catalog is populated.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -304,14 +315,14 @@ IonQ API URL, respectively.</p>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="job.html">
+          <a class="prev-page" href="primitives.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">IonQ Job</div>
+                <div class="title">IonQ Primitives</div>
                 
               </div>
             </a>
@@ -350,6 +361,7 @@ IonQ API URL, respectively.</p>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_provider.IonQProvider"><code class="docutils literal notranslate"><span class="pre">IonQProvider</span></code></a><ul>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_provider.IonQProvider.credentials"><code class="docutils literal notranslate"><span class="pre">IonQProvider.credentials</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_provider.IonQProvider.get_backend"><code class="docutils literal notranslate"><span class="pre">IonQProvider.get_backend()</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_provider.IonQProvider.get_backend_config"><code class="docutils literal notranslate"><span class="pre">IonQProvider.get_backend_config()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -365,7 +377,7 @@ IonQ API URL, respectively.</p>
   </div>
 </div><script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/qiskit-sphinx-theme.js?v=4d77b8ca"></script>

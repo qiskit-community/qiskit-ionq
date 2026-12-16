@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="API Client" href="client.html" /><link rel="prev" title="IonQ Provider" href="provider.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>IonQ Backends - Qiskit IonQ Provider 1.1.1</title>
+        <title>IonQ Backends - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul class="current">
 <li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API Reference</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="provider.html">IonQ Provider</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="client.html">API Client</a></li>
@@ -236,7 +237,7 @@
 <p>IonQ provider backends.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">qiskit_ionq.ionq_backend.</span></span><span class="sig-name descname"><span class="pre">IonQBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="provider.html#qiskit_ionq.ionq_provider.IonQProvider" title="qiskit_ionq.ionq_provider.IonQProvider"><span class="pre">IonQProvider</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'qis'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'native'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_qubits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'0.0.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_experiments</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">initial_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_backend.html#IonQBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">qiskit_ionq.ionq_backend.</span></span><span class="sig-name descname"><span class="pre">IonQBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="provider.html#qiskit_ionq.ionq_provider.IonQProvider" title="qiskit_ionq.ionq_provider.IonQProvider"><span class="pre">IonQProvider</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'qis'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'native'</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_qubits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backend_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'0.0.1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_experiments</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">initial_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_backend.html#IonQBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend" title="Link to this definition">¶</a></dt>
 <dd><p>Common functionality for all IonQ backends (simulator and QPU).</p>
 <p>Build a new IonQ backend instance.</p>
 <dl class="py attribute">
@@ -279,8 +280,9 @@ abstract interface.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.coupling_map">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.coupling_map" title="Link to this definition">¶</a></dt>
-<dd><p>IonQ hardware is fully connected.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.coupling_map" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit connectivity from the characterization, else all-to-all
+(<code class="docutils literal notranslate"><span class="pre">None</span></code> if <code class="docutils literal notranslate"><span class="pre">num_qubits</span></code> is unknown).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -369,8 +371,8 @@ scheduling.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.num_qubits">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.num_qubits" title="Link to this definition">¶</a></dt>
-<dd><p>Return the number of qubits the backend has.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.num_qubits" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit count from the API catalog, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unlisted.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -461,7 +463,18 @@ returned. If properties are missing for a qubit this can be
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>run_input</strong> – A single or list of Qiskit QuantumCircuit object(s).</p></li>
-<li><p><strong>**options</strong> – Additional options for the job.</p></li>
+<li><p><strong>**options</strong> – <p>Additional options for the job, overriding the backend
+defaults (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_default_options()</span></code>). Notable options:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">shots</span></code> (int): Number of shots (default 1024).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">debiasing</span></code> (bool): Enable debiasing error mitigation, which
+runs the circuit as multiple symmetrized variants to suppress
+systematic hardware biases. Requires at least 500 shots. When
+unset, the IonQ platform default for the target applies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">job_settings</span></code> (dict): Raw <code class="docutils literal notranslate"><span class="pre">settings</span></code> payload passed through
+to the API for options without a dedicated kwarg.</p></li>
+</ul>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -469,6 +482,10 @@ returned. If properties are missing for a qubit this can be
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="job.html#qiskit_ionq.ionq_job.IonQJob" title="qiskit_ionq.ionq_job.IonQJob">IonQJob</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#qiskit_ionq.exceptions.IonQBackendError" title="qiskit_ionq.exceptions.IonQBackendError"><strong>IonQBackendError</strong></a> – If a circuit uses more qubits than this
+    backend supports.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -500,6 +517,27 @@ endpoint but are reachable whenever the API is.</p>
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.supported_error_mitigations">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_error_mitigations</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_error_mitigations" title="Link to this definition">¶</a></dt>
+<dd><p>Supported error-mitigation techniques; empty (with a warning) if the
+config was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.supported_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_gates" title="Link to this definition">¶</a></dt>
+<dd><p>QIS gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.supported_native_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_native_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_native_gates" title="Link to this definition">¶</a></dt>
+<dd><p>Native gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQBackend.target">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">target</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Target</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQBackend.target" title="Link to this definition">¶</a></dt>
 <dd><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">qiskit.transpiler.Target</span></code> object for the backend.</p>
@@ -515,7 +553,7 @@ endpoint but are reachable whenever the API is.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">qiskit_ionq.ionq_backend.</span></span><span class="sig-name descname"><span class="pre">IonQQPUBackend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="provider.html#qiskit_ionq.ionq_provider.IonQProvider" title="qiskit_ionq.ionq_provider.IonQProvider"><span class="pre">IonQProvider</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ionq_qpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gateset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'qis'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'native'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'qis'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">initial_options</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/qiskit_ionq/ionq_backend.html#IonQQPUBackend"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend" title="Link to this definition">¶</a></dt>
-<dd><p>IonQ trapped-ion hardware back-ends (Aria: MS; Forte: ZZ).</p>
+<dd><p>IonQ trapped-ion hardware back-ends (Aria: MS; Forte/Tempo: ZZ).</p>
 <p>Build a new IonQ backend instance.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.backend_version">
@@ -557,8 +595,9 @@ abstract interface.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.coupling_map">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.coupling_map" title="Link to this definition">¶</a></dt>
-<dd><p>IonQ hardware is fully connected.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.coupling_map" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit connectivity from the characterization, else all-to-all
+(<code class="docutils literal notranslate"><span class="pre">None</span></code> if <code class="docutils literal notranslate"><span class="pre">num_qubits</span></code> is unknown).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -647,8 +686,8 @@ scheduling.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.num_qubits">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.num_qubits" title="Link to this definition">¶</a></dt>
-<dd><p>Return the number of qubits the backend has.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.num_qubits" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit count from the API catalog, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unlisted.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -739,7 +778,18 @@ returned. If properties are missing for a qubit this can be
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>run_input</strong> – A single or list of Qiskit QuantumCircuit object(s).</p></li>
-<li><p><strong>**options</strong> – Additional options for the job.</p></li>
+<li><p><strong>**options</strong> – <p>Additional options for the job, overriding the backend
+defaults (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_default_options()</span></code>). Notable options:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">shots</span></code> (int): Number of shots (default 1024).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">debiasing</span></code> (bool): Enable debiasing error mitigation, which
+runs the circuit as multiple symmetrized variants to suppress
+systematic hardware biases. Requires at least 500 shots. When
+unset, the IonQ platform default for the target applies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">job_settings</span></code> (dict): Raw <code class="docutils literal notranslate"><span class="pre">settings</span></code> payload passed through
+to the API for options without a dedicated kwarg.</p></li>
+</ul>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -747,6 +797,10 @@ returned. If properties are missing for a qubit this can be
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="job.html#qiskit_ionq.ionq_job.IonQJob" title="qiskit_ionq.ionq_job.IonQJob">IonQJob</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#qiskit_ionq.exceptions.IonQBackendError" title="qiskit_ionq.exceptions.IonQBackendError"><strong>IonQBackendError</strong></a> – If a circuit uses more qubits than this
+    backend supports.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -775,6 +829,27 @@ pass in the kwarg with the new value for the options.</p>
 <dd><p>True if the backend is currently available.</p>
 <p>Simulators short-circuit to <code class="docutils literal notranslate"><span class="pre">True</span></code>: they have no characterization
 endpoint but are reachable whenever the API is.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.supported_error_mitigations">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_error_mitigations</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_error_mitigations" title="Link to this definition">¶</a></dt>
+<dd><p>Supported error-mitigation techniques; empty (with a warning) if the
+config was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.supported_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_gates" title="Link to this definition">¶</a></dt>
+<dd><p>QIS gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQQPUBackend.supported_native_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_native_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_native_gates" title="Link to this definition">¶</a></dt>
+<dd><p>Native gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -853,8 +928,9 @@ abstract interface.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQSimulatorBackend.coupling_map">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.coupling_map" title="Link to this definition">¶</a></dt>
-<dd><p>IonQ hardware is fully connected.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coupling_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">CouplingMap</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.coupling_map" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit connectivity from the characterization, else all-to-all
+(<code class="docutils literal notranslate"><span class="pre">None</span></code> if <code class="docutils literal notranslate"><span class="pre">num_qubits</span></code> is unknown).</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -943,8 +1019,8 @@ scheduling.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQSimulatorBackend.num_qubits">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.num_qubits" title="Link to this definition">¶</a></dt>
-<dd><p>Return the number of qubits the backend has.</p>
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.num_qubits" title="Link to this definition">¶</a></dt>
+<dd><p>Qubit count from the API catalog, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if unlisted.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1035,7 +1111,18 @@ returned. If properties are missing for a qubit this can be
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>run_input</strong> – A single or list of Qiskit QuantumCircuit object(s).</p></li>
-<li><p><strong>**options</strong> – Additional options for the job.</p></li>
+<li><p><strong>**options</strong> – <p>Additional options for the job, overriding the backend
+defaults (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_default_options()</span></code>). Notable options:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">shots</span></code> (int): Number of shots (default 1024).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">debiasing</span></code> (bool): Enable debiasing error mitigation, which
+runs the circuit as multiple symmetrized variants to suppress
+systematic hardware biases. Requires at least 500 shots. When
+unset, the IonQ platform default for the target applies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">job_settings</span></code> (dict): Raw <code class="docutils literal notranslate"><span class="pre">settings</span></code> payload passed through
+to the API for options without a dedicated kwarg.</p></li>
+</ul>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1043,6 +1130,10 @@ returned. If properties are missing for a qubit this can be
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="job.html#qiskit_ionq.ionq_job.IonQJob" title="qiskit_ionq.ionq_job.IonQJob">IonQJob</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="exceptions.html#qiskit_ionq.exceptions.IonQBackendError" title="qiskit_ionq.exceptions.IonQBackendError"><strong>IonQBackendError</strong></a> – If a circuit uses more qubits than this
+    backend supports.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1071,6 +1162,27 @@ pass in the kwarg with the new value for the options.</p>
 <dd><p>True if the backend is currently available.</p>
 <p>Simulators short-circuit to <code class="docutils literal notranslate"><span class="pre">True</span></code>: they have no characterization
 endpoint but are reachable whenever the API is.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_error_mitigations">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_error_mitigations</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_error_mitigations" title="Link to this definition">¶</a></dt>
+<dd><p>Supported error-mitigation techniques; empty (with a warning) if the
+config was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_gates" title="Link to this definition">¶</a></dt>
+<dd><p>QIS gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_native_gates">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">supported_native_gates</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_native_gates" title="Link to this definition">¶</a></dt>
+<dd><p>Native gate names the API accepts; empty (with a warning) if the config
+was unavailable.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -1178,6 +1290,9 @@ endpoint but are reachable whenever the API is.</p>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.run"><code class="docutils literal notranslate"><span class="pre">IonQBackend.run()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.set_options"><code class="docutils literal notranslate"><span class="pre">IonQBackend.set_options()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.status"><code class="docutils literal notranslate"><span class="pre">IonQBackend.status()</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_error_mitigations"><code class="docutils literal notranslate"><span class="pre">IonQBackend.supported_error_mitigations</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_gates"><code class="docutils literal notranslate"><span class="pre">IonQBackend.supported_gates</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.supported_native_gates"><code class="docutils literal notranslate"><span class="pre">IonQBackend.supported_native_gates</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQBackend.target"><code class="docutils literal notranslate"><span class="pre">IonQBackend.target</span></code></a></li>
 </ul>
 </li>
@@ -1210,6 +1325,9 @@ endpoint but are reachable whenever the API is.</p>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.run"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.run()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.set_options"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.set_options()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.status"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.status()</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_error_mitigations"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.supported_error_mitigations</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_gates"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.supported_gates</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_native_gates"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.supported_native_gates</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.target"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.target</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQQPUBackend.with_name"><code class="docutils literal notranslate"><span class="pre">IonQQPUBackend.with_name()</span></code></a></li>
 </ul>
@@ -1243,6 +1361,9 @@ endpoint but are reachable whenever the API is.</p>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.run"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.run()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.set_options"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.set_options()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.status"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.status()</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_error_mitigations"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.supported_error_mitigations</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_gates"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.supported_gates</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_native_gates"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.supported_native_gates</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.target"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.target</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_ionq.ionq_backend.IonQSimulatorBackend.with_name"><code class="docutils literal notranslate"><span class="pre">IonQSimulatorBackend.with_name()</span></code></a></li>
 </ul>
@@ -1260,7 +1381,7 @@ endpoint but are reachable whenever the API is.</p>
   </div>
 </div><script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/qiskit-sphinx-theme.js?v=4d77b8ca"></script>

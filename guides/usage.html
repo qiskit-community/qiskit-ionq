@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Qiskit IonQ Provider API Reference" href="../apidocs/index.html" /><link rel="prev" title="IonQ API Access" href="access.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>Submitting circuits to IonQ backends - Qiskit IonQ Provider 1.1.1</title>
+        <title>Submitting circuits to IonQ backends - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../apidocs/client.html">API Client</a></li>
@@ -243,7 +244,7 @@ For example, running a Bell State:</p>
 <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 
-<span class="c1"># Run the circuit on IonQ&#39;s platform:</span>
+<span class="c1"># Run the circuit on IonQ's platform:</span>
 <span class="n">job</span> <span class="o">=</span> <span class="n">simulator_backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="p">)</span>
 
 <span class="c1"># Print the results:</span>
@@ -253,7 +254,7 @@ For example, running a Bell State:</p>
 <section id="per-shot-memory">
 <h2>Per-shot memory<a class="headerlink" href="#per-shot-memory" title="Link to this heading">¶</a></h2>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">memory=True</span></code> to get per-shot bitstrings back from QPU or noisy-simulator
-jobs (the ideal simulator returns probabilities, not shots):</p>
+jobs (forte-1 and the ideal simulator give the counts in random order):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">job</span> <span class="o">=</span> <span class="n">simulator_backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">shots</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">memory</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">get_memory</span><span class="p">())</span>
 </pre></div>
@@ -271,9 +272,9 @@ aggregate distribution.</p>
 <h2>Compilation as a service<a class="headerlink" href="#compilation-as-a-service" title="Link to this heading">¶</a></h2>
 <p>Submit with <code class="docutils literal notranslate"><span class="pre">dry_run=True</span></code> to compile a circuit without running it, then read the
 compiled output back:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">job</span> <span class="o">=</span> <span class="n">qpu_backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">job_settings</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;compilation&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;service_version&quot;</span><span class="p">:</span> <span class="s2">&quot;v0.4&quot;</span><span class="p">}})</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">job</span> <span class="o">=</span> <span class="n">qpu_backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">job</span><span class="o">.</span><span class="n">wait_for_final_state</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">compiled_circuit</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">&quot;native&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">job</span><span class="o">.</span><span class="n">compiled_circuit</span><span class="p">(</span><span class="n">lang</span><span class="o">=</span><span class="s2">"native"</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -285,7 +286,7 @@ have a broad set of “basis gates” that they will accept — effectively anyt
 the IonQ API will accept:</p>
 <div class="jupyter_cell docutils container">
 <div class="cell_output docutils container">
-<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>(&#39;ccx&#39;, &#39;ch&#39;, &#39;cnot&#39;, &#39;cp&#39;, &#39;crx&#39;, &#39;cry&#39;, &#39;crz&#39;, &#39;csx&#39;, &#39;cx&#39;, &#39;cy&#39;, &#39;cz&#39;, &#39;h&#39;, &#39;i&#39;, &#39;id&#39;, &#39;mcp&#39;, &#39;mcphase&#39;, &#39;mct&#39;, &#39;mcx&#39;, &#39;measure&#39;, &#39;p&#39;, &#39;rx&#39;, &#39;rxx&#39;, &#39;ry&#39;, &#39;ryy&#39;, &#39;rz&#39;, &#39;rzz&#39;, &#39;s&#39;, &#39;sdg&#39;, &#39;swap&#39;, &#39;sx&#39;, &#39;sxdg&#39;, &#39;t&#39;, &#39;tdg&#39;, &#39;toffoli&#39;, &#39;x&#39;, &#39;y&#39;, &#39;z&#39;, &#39;PauliEvolution&#39;)
+<div class="output stream highlight-none notranslate"><div class="highlight"><pre><span></span>('ccx', 'ch', 'cnot', 'cp', 'crx', 'cry', 'crz', 'csx', 'cx', 'cy', 'cz', 'h', 'i', 'id', 'mcp', 'mcphase', 'mct', 'mcx', 'measure', 'p', 'rx', 'rxx', 'ry', 'ryy', 'rz', 'rzz', 's', 'sdg', 'swap', 'sx', 'sxdg', 't', 'tdg', 'toffoli', 'x', 'y', 'z', 'PauliEvolution')
 </pre></div>
 </div>
 </div>
@@ -372,7 +373,7 @@ further information.</p>
   </div>
 </div><script src="../_static/jquery.js?v=5d32c60e"></script>
     <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/qiskit-sphinx-theme.js?v=4d77b8ca"></script>

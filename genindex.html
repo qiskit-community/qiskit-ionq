@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#" /><link rel="search" title="Search" href="search.html" />
 
-    <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 --><title>Index - Qiskit IonQ Provider 1.1.1</title>
+    <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 --><title>Index - Qiskit IonQ Provider 1.2.0</title>
 <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -144,7 +144,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -171,7 +171,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -190,6 +190,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="apidocs/client.html">API Client</a></li>
@@ -282,6 +283,8 @@
         </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="apidocs/helpers.html#qiskit_ionq.helpers.api_backend_id">api_backend_id() (in module qiskit_ionq.helpers)</a>
+</li>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.api_headers">api_headers (qiskit_ionq.ionq_client.IonQClient property)</a>
 </li>
         <li>
@@ -300,7 +303,13 @@
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.Characterization.backend">backend (qiskit_ionq.ionq_client.Characterization property)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQEstimator.backend">(qiskit_ionq.ionq_primitives.IonQEstimator property)</a>
 </li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQSampler.backend">(qiskit_ionq.ionq_primitives.IonQSampler property)</a>
+</li>
+        </ul></li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.backend">backend() (qiskit_ionq.ionq_job.IonQJob method)</a>
 </li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.backend_version">backend_version (qiskit_ionq.ionq_backend.IonQBackend attribute)</a>
@@ -340,7 +349,11 @@
 </li>
         </ul></li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.cancel">cancel() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.cancel">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.cancel_job">cancel_job() (qiskit_ionq.ionq_backend.IonQBackend method)</a>
 
         <ul>
@@ -362,7 +375,11 @@
 </li>
         </ul></li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.cancelled">cancelled() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.cancelled">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.Characterization">Characterization (class in qiskit_ionq.ionq_client)</a>
@@ -419,10 +436,14 @@
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.description">(qiskit_ionq.ionq_backend.IonQSimulatorBackend attribute)</a>
 </li>
         </ul></li>
+        <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.done">done() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.done">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
+</li>
+        </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.done">done() (qiskit_ionq.ionq_job.IonQJob method)</a>
-</li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.dry_run">dry_run (qiskit_ionq.ionq_job.IonQJob property)</a>
 </li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.dt">dt (qiskit_ionq.ionq_backend.IonQBackend property)</a>
@@ -493,6 +514,10 @@
 </li>
         <li><a href="apidocs/provider.html#qiskit_ionq.ionq_provider.IonQProvider.get_backend">get_backend() (qiskit_ionq.ionq_provider.IonQProvider method)</a>
 </li>
+        <li><a href="apidocs/provider.html#qiskit_ionq.ionq_provider.IonQProvider.get_backend_config">get_backend_config() (qiskit_ionq.ionq_provider.IonQProvider method)</a>
+</li>
+        <li><a href="apidocs/helpers.html#qiskit_ionq.helpers.get_backends">get_backends() (in module qiskit_ionq.helpers)</a>
+</li>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.get_calibration_data">get_calibration_data() (qiskit_ionq.ionq_client.IonQClient method)</a>
 </li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.get_counts">get_counts() (qiskit_ionq.ionq_job.IonQJob method)</a>
@@ -501,18 +526,16 @@
           <li><a href="apidocs/result.html#qiskit_ionq.ionq_result.IonQResult.get_counts">(qiskit_ionq.ionq_result.IonQResult method)</a>
 </li>
         </ul></li>
-        <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.get_latest_calibration">get_latest_calibration() (qiskit_ionq.ionq_client.IonQClient method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.get_latest_calibration">get_latest_calibration() (qiskit_ionq.ionq_client.IonQClient method)</a>
+</li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.get_memory">get_memory() (qiskit_ionq.ionq_job.IonQJob method)</a>
 
         <ul>
           <li><a href="apidocs/result.html#qiskit_ionq.ionq_result.IonQResult.get_memory">(qiskit_ionq.ionq_result.IonQResult method)</a>
 </li>
         </ul></li>
-        <li><a href="apidocs/helpers.html#qiskit_ionq.helpers.get_n_qubits">get_n_qubits() (in module qiskit_ionq.helpers)</a>
-</li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.get_probabilities">get_probabilities() (qiskit_ionq.ionq_job.IonQJob method)</a>
 
         <ul>
@@ -540,7 +563,11 @@
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.Characterization.id">id (qiskit_ionq.ionq_client.Characterization property)</a>
 </li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.in_final_state">in_final_state() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.in_final_state">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.instruction_durations">instruction_durations (qiskit_ionq.ionq_backend.IonQBackend property)</a>
 
         <ul>
@@ -567,11 +594,13 @@
 </li>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQClientError">IonQClientError</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQCredentialsError">IonQCredentialsError</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQError">IonQError</a>
+</li>
+        <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQEstimator">IonQEstimator (class in qiskit_ionq.ionq_primitives)</a>
 </li>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQGateError">IonQGateError</a>
 </li>
@@ -585,11 +614,15 @@
 </li>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQPauliExponentialError">IonQPauliExponentialError</a>
 </li>
+        <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob">IonQPrimitiveJob (class in qiskit_ionq.ionq_primitives)</a>
+</li>
         <li><a href="apidocs/provider.html#qiskit_ionq.ionq_provider.IonQProvider">IonQProvider (class in qiskit_ionq.ionq_provider)</a>
 </li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend">IonQQPUBackend (class in qiskit_ionq.ionq_backend)</a>
 </li>
         <li><a href="apidocs/result.html#qiskit_ionq.ionq_result.IonQResult">IonQResult (class in qiskit_ionq.ionq_result)</a>
+</li>
+        <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQSampler">IonQSampler (class in qiskit_ionq.ionq_primitives)</a>
 </li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend">IonQSimulatorBackend (class in qiskit_ionq.ionq_backend)</a>
 </li>
@@ -604,7 +637,11 @@
   <table style="width: 100%" class="indextable genindextable"><tr>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.job_id">job_id() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.job_id">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.JobEstimate">JobEstimate (class in qiskit_ionq.ionq_client)</a>
@@ -637,8 +674,6 @@
         </ul></li>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.Characterization.median_spam_fidelity">median_spam_fidelity (qiskit_ionq.ionq_client.Characterization property)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     module
 
@@ -654,6 +689,8 @@
           <li><a href="apidocs/client.html#module-qiskit_ionq.ionq_client">qiskit_ionq.ionq_client</a>
 </li>
           <li><a href="apidocs/job.html#module-qiskit_ionq.ionq_job">qiskit_ionq.ionq_job</a>
+</li>
+          <li><a href="apidocs/primitives.html#module-qiskit_ionq.ionq_primitives">qiskit_ionq.ionq_primitives</a>
 </li>
           <li><a href="apidocs/provider.html#module-qiskit_ionq.ionq_provider">qiskit_ionq.ionq_provider</a>
 </li>
@@ -710,8 +747,6 @@
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.operation_names">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.operations">operations (qiskit_ionq.ionq_backend.IonQBackend property)</a>
 
         <ul>
@@ -720,12 +755,18 @@
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.operations">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.options">options (qiskit_ionq.ionq_backend.IonQBackend property)</a>
 
         <ul>
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend.options">(qiskit_ionq.ionq_backend.IonQQPUBackend property)</a>
 </li>
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.options">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
+</li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQEstimator.options">(qiskit_ionq.ionq_primitives.IonQEstimator property)</a>
+</li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQSampler.options">(qiskit_ionq.ionq_primitives.IonQSampler property)</a>
 </li>
         </ul></li>
     </ul></td>
@@ -798,6 +839,13 @@
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
         <li>
+    qiskit_ionq.ionq_primitives
+
+        <ul>
+          <li><a href="apidocs/primitives.html#module-qiskit_ionq.ionq_primitives">module</a>
+</li>
+        </ul></li>
+        <li>
     qiskit_ionq.ionq_provider
 
         <ul>
@@ -838,7 +886,11 @@
         <li><a href="apidocs/helpers.html#qiskit_ionq.helpers.resolve_credentials">resolve_credentials() (in module qiskit_ionq.helpers)</a>
 </li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.result">result() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.result">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.retrieve_job">retrieve_job() (qiskit_ionq.ionq_backend.IonQBackend method)</a>
 
         <ul>
@@ -849,8 +901,6 @@
           <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.retrieve_job">(qiskit_ionq.ionq_client.IonQClient method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.retrieve_jobs">retrieve_jobs() (qiskit_ionq.ionq_backend.IonQBackend method)</a>
 
         <ul>
@@ -859,6 +909,8 @@
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.retrieve_jobs">(qiskit_ionq.ionq_backend.IonQSimulatorBackend method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/helpers.html#qiskit_ionq.helpers.retry">retry() (in module qiskit_ionq.helpers)</a>
 </li>
         <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.run">run() (qiskit_ionq.ionq_backend.IonQBackend method)</a>
@@ -868,9 +920,17 @@
 </li>
           <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.run">(qiskit_ionq.ionq_backend.IonQSimulatorBackend method)</a>
 </li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQEstimator.run">(qiskit_ionq.ionq_primitives.IonQEstimator method)</a>
+</li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQSampler.run">(qiskit_ionq.ionq_primitives.IonQSampler method)</a>
+</li>
         </ul></li>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.running">running() (qiskit_ionq.ionq_job.IonQJob method)</a>
+
+        <ul>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.running">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
 </li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -898,15 +958,41 @@
 </li>
           <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.status">(qiskit_ionq.ionq_job.IonQJob method)</a>
 </li>
+          <li><a href="apidocs/primitives.html#qiskit_ionq.ionq_primitives.IonQPrimitiveJob.status">(qiskit_ionq.ionq_primitives.IonQPrimitiveJob method)</a>
+</li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/exceptions.html#qiskit_ionq.exceptions.IonQAPIError.status_code">status_code (qiskit_ionq.exceptions.IonQAPIError attribute)</a>
 </li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="apidocs/job.html#qiskit_ionq.ionq_job.IonQJob.submit">submit() (qiskit_ionq.ionq_job.IonQJob method)</a>
 </li>
         <li><a href="apidocs/client.html#qiskit_ionq.ionq_client.IonQClient.submit_job">submit_job() (qiskit_ionq.ionq_client.IonQClient method)</a>
 </li>
+        <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.supported_error_mitigations">supported_error_mitigations (qiskit_ionq.ionq_backend.IonQBackend property)</a>
+
+        <ul>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_error_mitigations">(qiskit_ionq.ionq_backend.IonQQPUBackend property)</a>
+</li>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_error_mitigations">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
+</li>
+        </ul></li>
+        <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.supported_gates">supported_gates (qiskit_ionq.ionq_backend.IonQBackend property)</a>
+
+        <ul>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_gates">(qiskit_ionq.ionq_backend.IonQQPUBackend property)</a>
+</li>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_gates">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
+</li>
+        </ul></li>
+        <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.supported_native_gates">supported_native_gates (qiskit_ionq.ionq_backend.IonQBackend property)</a>
+
+        <ul>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend.supported_native_gates">(qiskit_ionq.ionq_backend.IonQQPUBackend property)</a>
+</li>
+          <li><a href="apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.supported_native_gates">(qiskit_ionq.ionq_backend.IonQSimulatorBackend property)</a>
+</li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -1012,7 +1098,7 @@
   </div>
 </div><script src="_static/jquery.js?v=5d32c60e"></script>
     <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="_static/documentation_options.js?v=58fbf978"></script>
+    <script src="_static/documentation_options.js?v=6efca38a"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/thebelab-helper.js"></script>

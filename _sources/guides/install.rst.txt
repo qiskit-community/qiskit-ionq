@@ -1,18 +1,9 @@
 Installing the Qiskit IonQ Provider
 ===================================
 
-.. NOTE::
+In a fresh Python environment, install the provider and its dependencies with pip::
 
-      **The Qiskit IonQ Provider requires** ``qiskit-terra>=0.17.4``!
-
-      To ensure you are on the latest version, run::
-
-         pip install -U "qiskit-terra>=0.17.4"
-
-
-You can install the provider using pip::
-
-   pip install qiskit-ionq
+   python -m pip install qiskit-ionq
 
 Provider Setup
 --------------

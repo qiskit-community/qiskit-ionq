@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>qiskit_ionq.ionq_backend - Qiskit IonQ Provider 1.1.1</title>
+        <title>qiskit_ionq.ionq_backend - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/client.html">API Client</a></li>
@@ -245,19 +246,19 @@
 
 <span class="c1"># Copyright 2020 IonQ, Inc. (www.ionq.com)</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#   http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="sd">&quot;&quot;&quot;IonQ provider backends.&quot;&quot;&quot;</span>
+<span class="sd">"""IonQ provider backends."""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">TYPE_CHECKING</span>
@@ -304,7 +305,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_ionq.ionq_gates</span><span class="w"> </span><span class="kn">import</span> <span class="n">GPIGate</span><span class="p">,</span> <span class="n">GPI2Gate</span><span class="p">,</span> <span class="n">MSGate</span><span class="p">,</span> <span class="n">ZZGate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">ionq_equivalence_library</span><span class="p">,</span> <span class="n">ionq_job</span><span class="p">,</span> <span class="n">ionq_client</span><span class="p">,</span> <span class="n">exceptions</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GATESET_MAP</span><span class="p">,</span> <span class="n">get_n_qubits</span><span class="p">,</span> <span class="n">native_2q_gate</span><span class="p">,</span> <span class="n">warn_bad_transpile_level</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GATESET_MAP</span><span class="p">,</span> <span class="n">api_backend_id</span><span class="p">,</span> <span class="n">warn_bad_transpile_level</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.ionq_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Characterization</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># pragma: no cover</span>
@@ -314,7 +315,7 @@
 <div class="viewcode-block" id="IonQBackend">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQBackend</span><span class="p">(</span><span class="n">Backend</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Common functionality for all IonQ backends (simulator and QPU).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Common functionality for all IonQ backends (simulator and QPU)."""</span>
 
     <span class="n">_client</span><span class="p">:</span> <span class="n">ionq_client</span><span class="o">.</span><span class="n">IonQClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
@@ -324,15 +325,15 @@
         <span class="n">provider</span><span class="p">:</span> <span class="n">IonQProvider</span><span class="p">,</span>
         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">],</span>
-        <span class="n">num_qubits</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">],</span>
         <span class="n">simulator</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-        <span class="n">backend_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;0.0.1&quot;</span><span class="p">,</span>
+        <span class="n">num_qubits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">backend_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"0.0.1"</span><span class="p">,</span>
         <span class="n">max_shots</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">max_experiments</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">initial_options</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build a new IonQ backend instance.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Build a new IonQ backend instance."""</span>
         <span class="c1"># Register IonQ-specific gate equivalences once per process.</span>
         <span class="n">ionq_equivalence_library</span><span class="o">.</span><span class="n">add_equivalences</span><span class="p">()</span>
 
@@ -344,16 +345,24 @@
         <span class="p">)</span>
 
         <span class="c1"># Immutable facts</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">gateset</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]</span> <span class="o">=</span> <span class="n">gateset</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_basis_gates</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">GATESET_MAP</span><span class="p">[</span><span class="n">gateset</span><span class="p">])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">num_qubits</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">simulator</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_max_experiments</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">max_experiments</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_max_shots</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">max_shots</span>
 
-        <span class="c1"># Target (basis &amp; connectivity)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_target</span><span class="p">()</span>
-        <span class="c1"># Track noise_model for native simulator target caching</span>
+        <span class="c1"># Catalog config resolves lazily via _get_config; an explicit</span>
+        <span class="c1"># num_qubits pins the caller's own config and skips the catalog.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_config</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">{}</span> <span class="k">if</span> <span class="n">num_qubits</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">num_qubits</span>
+
+        <span class="c1"># Target and coupling map are resolved lazily on first access, keeping</span>
+        <span class="c1"># construction network-free.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="p">:</span> <span class="n">Target</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span><span class="p">:</span> <span class="n">CouplingMap</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_restricted_coupling</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># noise_model the native-simulator Target was last built for, so it</span>
+        <span class="c1"># gets rebuilt when the user switches noise models.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_cached_noise_model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># Apply initial options if any</span>
@@ -365,41 +374,103 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_default_options</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Options</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Dynamic (user-tuneable) backend options.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Dynamic (user-tuneable) backend options."""</span>
         <span class="k">return</span> <span class="n">Options</span><span class="p">(</span>
             <span class="n">shots</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
             <span class="n">job_settings</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
             <span class="n">error_mitigation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">debiasing</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
             <span class="n">extra_query_params</span><span class="o">=</span><span class="p">{},</span>
             <span class="n">extra_metadata</span><span class="o">=</span><span class="p">{},</span>
             <span class="n">sampler_seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># simulator-only (harmless on QPU)</span>
-            <span class="n">noise_model</span><span class="o">=</span><span class="s2">&quot;ideal&quot;</span><span class="p">,</span>  <span class="c1"># simulator-only</span>
+            <span class="n">noise_model</span><span class="o">=</span><span class="s2">"ideal"</span><span class="p">,</span>  <span class="c1"># simulator-only</span>
             <span class="n">memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">dry_run</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># if True, the API compiles but does not execute</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Target</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span> <span class="o">==</span> <span class="s2">&quot;native&quot;</span><span class="p">:</span>
-            <span class="n">current_noise_model</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">,</span> <span class="s2">&quot;noise_model&quot;</span><span class="p">,</span> <span class="s2">&quot;ideal&quot;</span><span class="p">)</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_noise_model</span> <span class="o">!=</span> <span class="n">current_noise_model</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_target</span><span class="p">()</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_cached_noise_model</span> <span class="o">=</span> <span class="n">current_noise_model</span>
+        <span class="c1"># A native-gateset simulator's target depends on the active noise model</span>
+        <span class="c1"># (it selects the 2q gate), so rebuild it when that changes.</span>
+        <span class="n">native_sim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span> <span class="o">==</span> <span class="s2">"native"</span>
+        <span class="n">current_noise_model</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">,</span> <span class="s2">"noise_model"</span><span class="p">,</span> <span class="s2">"ideal"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">native_sim</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_noise_model</span> <span class="o">!=</span> <span class="n">current_noise_model</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_target</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cached_noise_model</span> <span class="o">=</span> <span class="n">current_noise_model</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">num_qubits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">num_qubits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Qubit count from the API catalog, or ``None`` if unlisted."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_config</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qubits"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">basis_gates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the basis gates for this backend.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the basis gates for this backend."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_basis_gates</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_backend_qubit_capacity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Backend qubit capacity for pre-submission validation.</span>
+
+<span class="sd">        Only the API catalog counts as the source of truth (queried via the</span>
+<span class="sd">        provider directly; a user-supplied pin is ignored (doesn't describe</span>
+<span class="sd">        system support).</span>
+
+<span class="sd">        Returns ``None`` when the catalog has no entry.</span>
+<span class="sd">        """</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span>
+            <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="o">.</span><span class="n">get_backend_config</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">qubits</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"qubits"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">qubits</span><span class="p">)</span> <span class="k">if</span> <span class="n">qubits</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_config</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Catalog entry for this backend, resolved once via the provider;</span>
+<span class="sd">        ``{}`` when unavailable."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="o">.</span><span class="n">get_backend_config</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_config_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Read a list-valued key from the API config, warning when the config</span>
+<span class="sd">        is unavailable so an empty result is distinguishable from "none"."""</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_config</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">config</span><span class="p">:</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"No API config available for backend </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> is unknown (returning an empty list)."</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">coupling_map</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CouplingMap</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;IonQ hardware is fully connected.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">CouplingMap</span><span class="o">.</span><span class="n">from_full</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supported_gates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""QIS gate names the API accepts; empty (with a warning) if the config</span>
+<span class="sd">        was unavailable."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_list</span><span class="p">(</span><span class="s2">"supported_gates"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supported_native_gates</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Native gate names the API accepts; empty (with a warning) if the config</span>
+<span class="sd">        was unavailable."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_list</span><span class="p">(</span><span class="s2">"supported_native_gates"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supported_error_mitigations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Supported error-mitigation techniques; empty (with a warning) if the</span>
+<span class="sd">        config was unavailable."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_list</span><span class="p">(</span><span class="s2">"supported_error_mitigations"</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">coupling_map</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CouplingMap</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Qubit connectivity from the characterization, else all-to-all</span>
+<span class="sd">        (``None`` if ``num_qubits`` is unknown)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_coupling_map</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">max_circuits</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -407,14 +478,14 @@
 
 <div class="viewcode-block" id="IonQBackend.gateset">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.gateset">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">gateset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Active gateset (``&quot;qis&quot;`` or ``&quot;native&quot;``).&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gateset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Active gateset (``"qis"`` or ``"native"``)."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span></div>
 
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ionq_client</span><span class="o">.</span><span class="n">IonQClient</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the IonQ client for this backend.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the IonQ client for this backend."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_client</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_client</span>
@@ -422,51 +493,73 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_create_client</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ionq_client</span><span class="o">.</span><span class="n">IonQClient</span><span class="p">:</span>
         <span class="n">creds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="o">.</span><span class="n">credentials</span>
 
-        <span class="k">if</span> <span class="s2">&quot;token&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">creds</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"token"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">creds</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQCredentialsError</span><span class="p">(</span>
-                <span class="s2">&quot;Credentials `token` not present in provider.&quot;</span>
+                <span class="s2">"Credentials `token` not present in provider."</span>
             <span class="p">)</span>
-        <span class="n">token</span> <span class="o">=</span> <span class="n">creds</span><span class="p">[</span><span class="s2">&quot;token&quot;</span><span class="p">]</span>
+        <span class="n">token</span> <span class="o">=</span> <span class="n">creds</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">token</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQCredentialsError</span><span class="p">(</span>
-                <span class="s2">&quot;Credentials `token` may not be None!&quot;</span>
+                <span class="s2">"Credentials `token` may not be None!"</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="s2">&quot;url&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">creds</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"url"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">creds</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQCredentialsError</span><span class="p">(</span>
-                <span class="s2">&quot;Credentials `url` not present in provider.&quot;</span>
+                <span class="s2">"Credentials `url` not present in provider."</span>
             <span class="p">)</span>
-        <span class="n">url</span> <span class="o">=</span> <span class="n">creds</span><span class="p">[</span><span class="s2">&quot;url&quot;</span><span class="p">]</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="n">creds</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">url</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQCredentialsError</span><span class="p">(</span><span class="s2">&quot;Credentials `url` may not be None!&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQCredentialsError</span><span class="p">(</span><span class="s2">"Credentials `url` may not be None!"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">ionq_client</span><span class="o">.</span><span class="n">IonQClient</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">url</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="o">.</span><span class="n">custom_headers</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_api_backend_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Backend name used by the IonQ API (e.g., `qpu.forte-1`).&quot;&quot;&quot;</span>
-        <span class="c1"># QPU names are `ionq_qpu.*` locally; API expects `qpu.*`</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;ionq_qpu&quot;</span><span class="p">,</span> <span class="s2">&quot;qpu&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">"""Backend name used by the IonQ API (e.g. ``qpu.forte-1``)."""</span>
+        <span class="k">return</span> <span class="n">api_backend_id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
 <div class="viewcode-block" id="IonQBackend.run">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">run_input</span><span class="p">:</span> <span class="n">QuantumCircuit</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">QuantumCircuit</span><span class="p">],</span> <span class="o">**</span><span class="n">options</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ionq_job</span><span class="o">.</span><span class="n">IonQJob</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create and run a job on an IonQ Backend.</span>
+<span class="w">        </span><span class="sd">"""Create and run a job on an IonQ Backend.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            run_input: A single or list of Qiskit QuantumCircuit object(s).</span>
-<span class="sd">            **options: Additional options for the job.</span>
+<span class="sd">            **options: Additional options for the job, overriding the backend</span>
+<span class="sd">                defaults (see :meth:`_default_options`). Notable options:</span>
+
+<span class="sd">                - ``shots`` (int): Number of shots (default 1024).</span>
+<span class="sd">                - ``debiasing`` (bool): Enable debiasing error mitigation, which</span>
+<span class="sd">                  runs the circuit as multiple symmetrized variants to suppress</span>
+<span class="sd">                  systematic hardware biases. Requires at least 500 shots. When</span>
+<span class="sd">                  unset, the IonQ platform default for the target applies.</span>
+<span class="sd">                - ``job_settings`` (dict): Raw ``settings`` payload passed through</span>
+<span class="sd">                  to the API for options without a dedicated kwarg.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            IonQJob: A reference to the job that was submitted.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IonQBackendError: If a circuit uses more qubits than this</span>
+<span class="sd">                backend supports.</span>
+<span class="sd">        """</span>
         <span class="n">circuits</span> <span class="o">=</span> <span class="n">run_input</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">run_input</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="k">else</span> <span class="p">[</span><span class="n">run_input</span><span class="p">]</span>
+
+        <span class="n">backend_qubit_capacity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_backend_qubit_capacity</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">backend_qubit_capacity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">circuit</span> <span class="ow">in</span> <span class="n">circuits</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">&gt;</span> <span class="n">backend_qubit_capacity</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">IonQBackendError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"Circuit </span><span class="si">{</span><span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> uses </span><span class="si">{</span><span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span><span class="si">}</span><span class="s2"> "</span>
+                        <span class="sa">f</span><span class="s2">"qubits, but backend </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> supports at most "</span>
+                        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">backend_qubit_capacity</span><span class="si">}</span><span class="s2"> qubits."</span>
+                    <span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_has_measurements</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">circuits</span><span class="p">):</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">&quot;Circuit is not measuring any qubits&quot;</span><span class="p">,</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span>
+                <span class="s2">"Circuit is not measuring any qubits"</span><span class="p">,</span> <span class="ne">UserWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span>
             <span class="p">)</span>
 
         <span class="c1"># Merge default options with user overrides</span>
@@ -486,35 +579,35 @@
 <div class="viewcode-block" id="IonQBackend.retrieve_job">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.retrieve_job">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">retrieve_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ionq_job</span><span class="o">.</span><span class="n">IonQJob</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retrieve a job by its ID.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Retrieve a job by its ID."""</span>
         <span class="k">return</span> <span class="n">ionq_job</span><span class="o">.</span><span class="n">IonQJob</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="IonQBackend.retrieve_jobs">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.retrieve_jobs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">retrieve_jobs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_ids</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ionq_job</span><span class="o">.</span><span class="n">IonQJob</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Retrieve multiple jobs by their IDs.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Retrieve multiple jobs by their IDs."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">ionq_job</span><span class="o">.</span><span class="n">IonQJob</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">jid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="p">)</span> <span class="k">for</span> <span class="n">jid</span> <span class="ow">in</span> <span class="n">job_ids</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="IonQBackend.cancel_job">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.cancel_job">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">cancel_job</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cancel a job by its ID.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cancel a job by its ID."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">cancel_job</span><span class="p">(</span><span class="n">job_id</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="IonQBackend.cancel_jobs">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.cancel_jobs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">cancel_jobs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">job_ids</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cancel a list of jobs by their IDs.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cancel a list of jobs by their IDs."""</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">cancel_job</span><span class="p">(</span><span class="n">job_id</span><span class="p">)</span> <span class="k">for</span> <span class="n">job_id</span> <span class="ow">in</span> <span class="n">job_ids</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="IonQBackend.calibration">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.calibration">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calibration</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Characterization</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the latest characterization data (None for simulator).&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the latest characterization data (None for simulator)."""</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">client</span><span class="o">.</span><span class="n">get_latest_calibration</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_api_backend_name</span><span class="p">)</span></div>
@@ -523,15 +616,15 @@
 <div class="viewcode-block" id="IonQBackend.status">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQBackend.status">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;True if the backend is currently available.</span>
+<span class="w">        </span><span class="sd">"""True if the backend is currently available.</span>
 
 <span class="sd">        Simulators short-circuit to ``True``: they have no characterization</span>
 <span class="sd">        endpoint but are reachable whenever the API is.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="n">cal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="p">()</span>
-        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cal</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cal</span><span class="p">,</span> <span class="s2">&quot;status&quot;</span><span class="p">,</span> <span class="s2">&quot;available&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;available&quot;</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">cal</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cal</span><span class="p">,</span> <span class="s2">"status"</span><span class="p">,</span> <span class="s2">"available"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"available"</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
@@ -542,12 +635,90 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">hash</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_make_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Target</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build a Target exposing either QIS or IonQ-native gates.&quot;&quot;&quot;</span>
-        <span class="n">tgt</span> <span class="o">=</span> <span class="n">Target</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_num_qubits</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_connectivity</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Connectivity pairs (valid two-qubit pairs) from the characterization.</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span> <span class="o">==</span> <span class="s2">&quot;qis&quot;</span><span class="p">:</span>
-            <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;θ&quot;</span><span class="p">)</span>
+<span class="sd">        Returns ``None`` -- meaning all-to-all -- for simulators, a backend</span>
+<span class="sd">        that reports no connectivity, or any failed lookup (offline, missing</span>
+<span class="sd">        credentials, unknown system).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">cal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calibration</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>  <span class="c1"># pylint: disable=broad-except</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Could not fetch connectivity for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="s2">"Falling back to all-to-all coupling."</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">cal</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cal</span><span class="o">.</span><span class="n">connectivity</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cal</span><span class="o">.</span><span class="n">connectivity</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_coupling_map</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CouplingMap</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Backend coupling map, resolved once and cached.</span>
+
+<span class="sd">        Uses the characterization's connectivity when it describes a genuine</span>
+<span class="sd">        *subset* of pairs (e.g. Tempo's multi-parcel layout), symmetrizing each</span>
+<span class="sd">        pair since IonQ two-qubit gates are direction-agnostic. A complete or</span>
+<span class="sd">        missing graph -- what IonQ's all-to-all systems report -- resolves to</span>
+<span class="sd">        an implicit all-to-all map instead.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span>
+
+        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fetch_connectivity</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">pairs</span><span class="p">:</span>
+            <span class="c1"># Collect into a set (symmetrize + dedupe + bounds-check) so we can</span>
+            <span class="c1"># compare the edge count against a complete graph below.</span>
+            <span class="n">edges</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="ow">in</span> <span class="n">pairs</span>
+                <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">dst</span> <span class="ow">in</span> <span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">left</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">right</span><span class="p">)),</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">right</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">left</span><span class="p">)))</span>
+                <span class="k">if</span> <span class="n">src</span> <span class="o">!=</span> <span class="n">dst</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">src</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">dst</span> <span class="o">&lt;</span> <span class="n">n</span>
+            <span class="p">}</span>
+            <span class="c1"># n*(n-1) directed edges == a complete graph (all-to-all); only a</span>
+            <span class="c1"># strict subset is treated as a restricted topology.</span>
+            <span class="k">if</span> <span class="n">edges</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+                <span class="n">cmap</span> <span class="o">=</span> <span class="n">CouplingMap</span><span class="p">()</span>
+                <span class="k">for</span> <span class="n">qubit</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>  <span class="c1"># keep isolated qubits as nodes</span>
+                    <span class="n">cmap</span><span class="o">.</span><span class="n">add_physical_qubit</span><span class="p">(</span><span class="n">qubit</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">dst</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">edges</span><span class="p">):</span>  <span class="c1"># sorted for deterministic order</span>
+                    <span class="n">cmap</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span> <span class="o">=</span> <span class="n">cmap</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_restricted_coupling</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span> <span class="o">=</span> <span class="n">CouplingMap</span><span class="o">.</span><span class="n">from_full</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_restricted_coupling</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Target</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build a Target of QIS or native gates, scoping 2q gates to the coupling</span>
+<span class="sd">        map on restricted topologies (else use all-to-all connectivity)."""</span>
+        <span class="n">tgt</span> <span class="o">=</span> <span class="n">Target</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_get_coupling_map</span><span class="p">()</span>
+        <span class="n">two_q_props</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">{</span><span class="n">edge</span><span class="p">:</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span><span class="o">.</span><span class="n">get_edges</span><span class="p">()}</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_restricted_coupling</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_coupling_map</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="kc">None</span>
+        <span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">add_gate</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">            </span><span class="sd">"""Add a gate, scoping 2q gates to valid pairs on restricted topologies."""</span>
+            <span class="k">if</span> <span class="n">two_q_props</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="s2">"num_qubits"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">two_q_props</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_gateset</span> <span class="o">==</span> <span class="s2">"qis"</span><span class="p">:</span>
+            <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"θ"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="p">(</span>
                 <span class="c1"># 1-qubit (fixed)</span>
                 <span class="n">IGate</span><span class="p">(),</span>
@@ -582,47 +753,54 @@
                 <span class="n">RYYGate</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span>
                 <span class="n">RZZGate</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span>
             <span class="p">):</span>
-                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+                <span class="n">add_gate</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
 
-            <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">MCXGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;mcx&quot;</span><span class="p">)</span>
-            <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">MCPhaseGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;mcphase&quot;</span><span class="p">)</span>
-            <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">PauliEvolutionGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;PauliEvolution&quot;</span><span class="p">)</span>
+            <span class="n">add_gate</span><span class="p">(</span><span class="n">MCXGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"mcx"</span><span class="p">)</span>
+            <span class="n">add_gate</span><span class="p">(</span><span class="n">MCPhaseGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"mcphase"</span><span class="p">)</span>
+            <span class="n">add_gate</span><span class="p">(</span><span class="n">PauliEvolutionGate</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"PauliEvolution"</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># 1q native</span>
-            <span class="n">phi</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;φ&quot;</span><span class="p">)</span>
+            <span class="n">phi</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"φ"</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">GPIGate</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">GPI2Gate</span><span class="p">(</span><span class="n">phi</span><span class="p">)):</span>
-                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+                <span class="n">add_gate</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
 
-            <span class="c1"># 2q native: per family (see helpers.NATIVE_2Q_BY_FAMILY).</span>
-            <span class="n">gate</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">native_2q_gate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-                <span class="ow">or</span> <span class="n">native_2q_gate</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">,</span> <span class="s2">&quot;noise_model&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-                <span class="ow">or</span> <span class="s2">&quot;ms&quot;</span>
-            <span class="p">)</span>
-            <span class="k">if</span> <span class="n">gate</span> <span class="o">==</span> <span class="s2">&quot;zz&quot;</span><span class="p">:</span>
-                <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;θ&quot;</span><span class="p">)</span>
-                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">ZZGate</span><span class="p">(</span><span class="n">theta</span><span class="p">))</span>
+            <span class="c1"># 2q native: ms (Aria) or zz (Forte/Tempo), per the API config.</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_two_q_native_gate</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"zz"</span><span class="p">:</span>
+                <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"θ"</span><span class="p">)</span>
+                <span class="n">add_gate</span><span class="p">(</span><span class="n">ZZGate</span><span class="p">(</span><span class="n">theta</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">phi0</span><span class="p">,</span> <span class="n">phi1</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;φ0&quot;</span><span class="p">),</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;φ1&quot;</span><span class="p">),</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;θ&quot;</span><span class="p">)</span>
-                <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="n">MSGate</span><span class="p">(</span><span class="n">phi0</span><span class="p">,</span> <span class="n">phi1</span><span class="p">,</span> <span class="n">theta</span><span class="p">))</span>
+                <span class="n">phi0</span><span class="p">,</span> <span class="n">phi1</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"φ0"</span><span class="p">),</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"φ1"</span><span class="p">),</span> <span class="n">Parameter</span><span class="p">(</span><span class="s2">"θ"</span><span class="p">)</span>
+                <span class="n">add_gate</span><span class="p">(</span><span class="n">MSGate</span><span class="p">(</span><span class="n">phi0</span><span class="p">,</span> <span class="n">phi1</span><span class="p">,</span> <span class="n">theta</span><span class="p">))</span>
 
         <span class="c1"># Always allow measure/reset</span>
         <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Measure</span><span class="p">,</span> <span class="n">Reset</span><span class="p">):</span>
-            <span class="n">tgt</span><span class="o">.</span><span class="n">add_instruction</span><span class="p">(</span><span class="bp">cls</span><span class="p">())</span>
+            <span class="n">add_gate</span><span class="p">(</span><span class="bp">cls</span><span class="p">())</span>
 
         <span class="k">return</span> <span class="n">tgt</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_two_q_native_gate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ms"</span><span class="p">,</span> <span class="s2">"zz"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Native 2q gate from ``supported_native_gates`` (the simulator follows</span>
+<span class="sd">        its noise model); defaults to ``"ms"`` for ideal-sim and offline."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_simulator</span><span class="p">:</span>
+            <span class="n">noise_model</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">,</span> <span class="s2">"noise_model"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">noise_model</span> <span class="ow">or</span> <span class="n">noise_model</span> <span class="o">==</span> <span class="s2">"ideal"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="s2">"ms"</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="o">.</span><span class="n">get_backend_config</span><span class="p">(</span><span class="n">noise_model</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_config</span><span class="p">()</span>
+        <span class="k">return</span> <span class="s2">"zz"</span> <span class="k">if</span> <span class="s2">"zz"</span> <span class="ow">in</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"supported_native_gates"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span> <span class="k">else</span> <span class="s2">"ms"</span>
+
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_has_measurements</span><span class="p">(</span><span class="n">circ</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">operation</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;measure&quot;</span> <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">circ</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">inst</span><span class="o">.</span><span class="n">operation</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"measure"</span> <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">circ</span><span class="o">.</span><span class="n">data</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="IonQSimulatorBackend">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQSimulatorBackend</span><span class="p">(</span><span class="n">IonQBackend</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    IonQ Backend for running simulated jobs.</span>
 
 <span class="sd">    .. ATTENTION::</span>
@@ -636,22 +814,21 @@
 <span class="sd">        :meth:`get_counts &lt;qiskit_ionq.ionq_job.IonQJob.get_counts&gt;`</span>
 <span class="sd">        on a job processed by this backend will return counts expressed as</span>
 <span class="sd">        probabilities, rather than a multiple of shots.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">provider</span><span class="p">:</span> <span class="n">IonQProvider</span><span class="p">,</span>
-        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;simulator&quot;</span><span class="p">,</span>
-        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;qis&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"simulator"</span><span class="p">,</span>
+        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"qis"</span><span class="p">,</span>
         <span class="o">**</span><span class="n">initial_options</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="n">backend_name</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;ionq_&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;ionq_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">backend_name</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"ionq_"</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"ionq_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">provider</span><span class="o">=</span><span class="n">provider</span><span class="p">,</span>
             <span class="n">name</span><span class="o">=</span><span class="n">backend_name</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;IonQ cloud simulator&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"IonQ cloud simulator"</span><span class="p">,</span>
             <span class="n">gateset</span><span class="o">=</span><span class="n">gateset</span><span class="p">,</span>
-            <span class="n">num_qubits</span><span class="o">=</span><span class="n">get_n_qubits</span><span class="p">(</span><span class="n">name</span><span class="p">),</span>
             <span class="n">simulator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="n">max_shots</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
             <span class="n">max_experiments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -661,7 +838,7 @@
 <div class="viewcode-block" id="IonQSimulatorBackend.with_name">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQSimulatorBackend.with_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">with_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IonQSimulatorBackend</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Helper method that returns this backend with a more specific target system.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Helper method that returns this backend with a more specific target system."""</span>
         <span class="k">return</span> <span class="n">IonQSimulatorBackend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 </div>
 
@@ -670,21 +847,20 @@
 <div class="viewcode-block" id="IonQQPUBackend">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">IonQQPUBackend</span><span class="p">(</span><span class="n">IonQBackend</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;IonQ trapped-ion hardware back-ends (Aria: MS; Forte: ZZ).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""IonQ trapped-ion hardware back-ends (Aria: MS; Forte/Tempo: ZZ)."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">provider</span><span class="p">:</span> <span class="n">IonQProvider</span><span class="p">,</span>
-        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ionq_qpu&quot;</span><span class="p">,</span>
-        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;qis&quot;</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"ionq_qpu"</span><span class="p">,</span>
+        <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"qis"</span><span class="p">,</span>
         <span class="o">**</span><span class="n">initial_options</span><span class="p">,</span>
     <span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">provider</span><span class="o">=</span><span class="n">provider</span><span class="p">,</span>
             <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
-            <span class="n">description</span><span class="o">=</span><span class="s2">&quot;IonQ trapped-ion QPU&quot;</span><span class="p">,</span>
+            <span class="n">description</span><span class="o">=</span><span class="s2">"IonQ trapped-ion QPU"</span><span class="p">,</span>
             <span class="n">gateset</span><span class="o">=</span><span class="n">gateset</span><span class="p">,</span>
-            <span class="n">num_qubits</span><span class="o">=</span><span class="n">get_n_qubits</span><span class="p">(</span><span class="n">name</span><span class="p">),</span>
             <span class="n">simulator</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="n">max_shots</span><span class="o">=</span><span class="mi">10_000</span><span class="p">,</span>
             <span class="n">max_experiments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -694,13 +870,13 @@
 <div class="viewcode-block" id="IonQQPUBackend.with_name">
 <a class="viewcode-back" href="../../apidocs/backends.html#qiskit_ionq.ionq_backend.IonQQPUBackend.with_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">with_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IonQQPUBackend</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Helper method that returns this backend with a more specific target system.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Helper method that returns this backend with a more specific target system."""</span>
         <span class="k">return</span> <span class="n">IonQQPUBackend</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_provider</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 </div>
 
 
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;IonQBackend&quot;</span><span class="p">,</span> <span class="s2">&quot;IonQSimulatorBackend&quot;</span><span class="p">,</span> <span class="s2">&quot;IonQQPUBackend&quot;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"IonQBackend"</span><span class="p">,</span> <span class="s2">"IonQSimulatorBackend"</span><span class="p">,</span> <span class="s2">"IonQQPUBackend"</span><span class="p">]</span>
 </pre></div>
         </article>
       </div>
@@ -734,7 +910,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/thebelab-helper.js"></script>

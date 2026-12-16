@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2024.01.29 -->
-        <title>qiskit_ionq.helpers - Qiskit IonQ Provider 1.1.1</title>
+        <title>qiskit_ionq.helpers - Qiskit IonQ Provider 1.2.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=135e06be" />
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/qiskit-sphinx-theme.css?v=fe84956c" />
@@ -145,7 +145,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.1.1</div></a>
+      <a href="../../index.html"><div class="brand">Qiskit IonQ Provider 1.2.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -172,7 +172,7 @@
     </div>
   </a>
   
-  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.1.1</span>
+  <span class="sidebar-brand-text">Qiskit IonQ Provider 1.2.0</span>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -191,6 +191,7 @@
 <ul>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../apidocs/index.html">API Reference</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/job.html">IonQ Job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../apidocs/primitives.html">IonQ Primitives</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/provider.html">IonQ Provider</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/backends.html">IonQ Backends</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../apidocs/client.html">API Client</a></li>
@@ -245,22 +246,22 @@
 
 <span class="c1"># Copyright 2020 IonQ, Inc. (www.ionq.com)</span>
 <span class="c1">#</span>
-<span class="c1"># Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);</span>
+<span class="c1"># Licensed under the Apache License, Version 2.0 (the "License");</span>
 <span class="c1"># you may not use this file except in compliance with the License.</span>
 <span class="c1"># You may obtain a copy of the License at</span>
 <span class="c1">#</span>
 <span class="c1">#   http://www.apache.org/licenses/LICENSE-2.0</span>
 <span class="c1">#</span>
 <span class="c1"># Unless required by applicable law or agreed to in writing, software</span>
-<span class="c1"># distributed under the License is distributed on an &quot;AS IS&quot; BASIS,</span>
+<span class="c1"># distributed under the License is distributed on an "AS IS" BASIS,</span>
 <span class="c1"># WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
 <span class="c1"># See the License for the specific language governing permissions and</span>
 <span class="c1"># limitations under the License.</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">Helper methods for mapping Qiskit classes</span>
 <span class="sd">to IonQ REST API compatible values.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -297,121 +298,103 @@
 
 <span class="c1"># the qiskit gates that the IonQ backend can serialize to our IR</span>
 <span class="c1"># not the actual hardware basis gates for the system — we do our own transpilation pass.</span>
-<span class="c1"># also not an exact/complete list of the gates IonQ&#39;s backend takes</span>
+<span class="c1"># also not an exact/complete list of the gates IonQ's backend takes</span>
 <span class="c1">#   by name — please refer to IonQ docs for that.</span>
 <span class="c1">#</span>
 <span class="c1"># Some of these gates may be deprecated or removed in qiskit 1.0</span>
 <span class="n">ionq_basis_gates</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;ccx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ch&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cnot&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cp&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;crx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cry&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;crz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;csx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cy&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;cz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;h&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;i&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;id&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mcp&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mcphase&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mct&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mcx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;measure&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;p&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rxx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ry&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ryy&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rzz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;s&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sdg&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;swap&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sxdg&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;t&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;tdg&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;toffoli&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;x&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;y&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;z&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PauliEvolution&quot;</span><span class="p">,</span>
+    <span class="s2">"ccx"</span><span class="p">,</span>
+    <span class="s2">"ch"</span><span class="p">,</span>
+    <span class="s2">"cnot"</span><span class="p">,</span>
+    <span class="s2">"cp"</span><span class="p">,</span>
+    <span class="s2">"crx"</span><span class="p">,</span>
+    <span class="s2">"cry"</span><span class="p">,</span>
+    <span class="s2">"crz"</span><span class="p">,</span>
+    <span class="s2">"csx"</span><span class="p">,</span>
+    <span class="s2">"cx"</span><span class="p">,</span>
+    <span class="s2">"cy"</span><span class="p">,</span>
+    <span class="s2">"cz"</span><span class="p">,</span>
+    <span class="s2">"h"</span><span class="p">,</span>
+    <span class="s2">"i"</span><span class="p">,</span>
+    <span class="s2">"id"</span><span class="p">,</span>
+    <span class="s2">"mcp"</span><span class="p">,</span>
+    <span class="s2">"mcphase"</span><span class="p">,</span>
+    <span class="s2">"mct"</span><span class="p">,</span>
+    <span class="s2">"mcx"</span><span class="p">,</span>
+    <span class="s2">"measure"</span><span class="p">,</span>
+    <span class="s2">"p"</span><span class="p">,</span>
+    <span class="s2">"rx"</span><span class="p">,</span>
+    <span class="s2">"rxx"</span><span class="p">,</span>
+    <span class="s2">"ry"</span><span class="p">,</span>
+    <span class="s2">"ryy"</span><span class="p">,</span>
+    <span class="s2">"rz"</span><span class="p">,</span>
+    <span class="s2">"rzz"</span><span class="p">,</span>
+    <span class="s2">"s"</span><span class="p">,</span>
+    <span class="s2">"sdg"</span><span class="p">,</span>
+    <span class="s2">"swap"</span><span class="p">,</span>
+    <span class="s2">"sx"</span><span class="p">,</span>
+    <span class="s2">"sxdg"</span><span class="p">,</span>
+    <span class="s2">"t"</span><span class="p">,</span>
+    <span class="s2">"tdg"</span><span class="p">,</span>
+    <span class="s2">"toffoli"</span><span class="p">,</span>
+    <span class="s2">"x"</span><span class="p">,</span>
+    <span class="s2">"y"</span><span class="p">,</span>
+    <span class="s2">"z"</span><span class="p">,</span>
+    <span class="s2">"PauliEvolution"</span><span class="p">,</span>
 <span class="p">]</span>
 
 <span class="n">ionq_api_aliases</span> <span class="o">=</span> <span class="p">{</span>  <span class="c1"># todo fix alias bug</span>
-    <span class="s2">&quot;cp&quot;</span><span class="p">:</span> <span class="s2">&quot;cz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;csx&quot;</span><span class="p">:</span> <span class="s2">&quot;cv&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;mcphase&quot;</span><span class="p">:</span> <span class="s2">&quot;cz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ccx&quot;</span><span class="p">:</span> <span class="s2">&quot;cx&quot;</span><span class="p">,</span>  <span class="c1"># just one C for all mcx</span>
-    <span class="s2">&quot;mcx&quot;</span><span class="p">:</span> <span class="s2">&quot;cx&quot;</span><span class="p">,</span>  <span class="c1"># just one C for all mcx</span>
-    <span class="s2">&quot;tdg&quot;</span><span class="p">:</span> <span class="s2">&quot;ti&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;p&quot;</span><span class="p">:</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;PauliEvolution&quot;</span><span class="p">:</span> <span class="s2">&quot;pauliexp&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rxx&quot;</span><span class="p">:</span> <span class="s2">&quot;xx&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ryy&quot;</span><span class="p">:</span> <span class="s2">&quot;yy&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;rzz&quot;</span><span class="p">:</span> <span class="s2">&quot;zz&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sdg&quot;</span><span class="p">:</span> <span class="s2">&quot;si&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sx&quot;</span><span class="p">:</span> <span class="s2">&quot;v&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sxdg&quot;</span><span class="p">:</span> <span class="s2">&quot;vi&quot;</span><span class="p">,</span>
+    <span class="s2">"cp"</span><span class="p">:</span> <span class="s2">"cz"</span><span class="p">,</span>
+    <span class="s2">"csx"</span><span class="p">:</span> <span class="s2">"cv"</span><span class="p">,</span>
+    <span class="s2">"mcphase"</span><span class="p">:</span> <span class="s2">"cz"</span><span class="p">,</span>
+    <span class="s2">"ccx"</span><span class="p">:</span> <span class="s2">"cx"</span><span class="p">,</span>  <span class="c1"># just one C for all mcx</span>
+    <span class="s2">"mcx"</span><span class="p">:</span> <span class="s2">"cx"</span><span class="p">,</span>  <span class="c1"># just one C for all mcx</span>
+    <span class="s2">"tdg"</span><span class="p">:</span> <span class="s2">"ti"</span><span class="p">,</span>
+    <span class="s2">"p"</span><span class="p">:</span> <span class="s2">"z"</span><span class="p">,</span>
+    <span class="s2">"PauliEvolution"</span><span class="p">:</span> <span class="s2">"pauliexp"</span><span class="p">,</span>
+    <span class="s2">"rxx"</span><span class="p">:</span> <span class="s2">"xx"</span><span class="p">,</span>
+    <span class="s2">"ryy"</span><span class="p">:</span> <span class="s2">"yy"</span><span class="p">,</span>
+    <span class="s2">"rzz"</span><span class="p">:</span> <span class="s2">"zz"</span><span class="p">,</span>
+    <span class="s2">"sdg"</span><span class="p">:</span> <span class="s2">"si"</span><span class="p">,</span>
+    <span class="s2">"sx"</span><span class="p">:</span> <span class="s2">"v"</span><span class="p">,</span>
+    <span class="s2">"sxdg"</span><span class="p">:</span> <span class="s2">"vi"</span><span class="p">,</span>
 <span class="p">}</span>
 
 <span class="c1"># https://ionq.com/docs/getting-started-with-native-gates</span>
 <span class="n">ionq_native_basis_gates</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;gpi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;gpi2&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;ms&quot;</span><span class="p">,</span>  <span class="c1"># Pairwise MS gate</span>
-    <span class="s2">&quot;zz&quot;</span><span class="p">,</span>  <span class="c1"># ZZ gate</span>
+    <span class="s2">"gpi"</span><span class="p">,</span>
+    <span class="s2">"gpi2"</span><span class="p">,</span>
+    <span class="s2">"ms"</span><span class="p">,</span>  <span class="c1"># Pairwise MS gate</span>
+    <span class="s2">"zz"</span><span class="p">,</span>  <span class="c1"># ZZ gate</span>
 <span class="p">]</span>
 
 <span class="c1"># Each language corresponds to a different set of basis gates.</span>
 <span class="n">GATESET_MAP</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;qis&quot;</span><span class="p">:</span> <span class="n">ionq_basis_gates</span><span class="p">,</span>
-    <span class="s2">&quot;native&quot;</span><span class="p">:</span> <span class="n">ionq_native_basis_gates</span><span class="p">,</span>
+    <span class="s2">"qis"</span><span class="p">:</span> <span class="n">ionq_basis_gates</span><span class="p">,</span>
+    <span class="s2">"native"</span><span class="p">:</span> <span class="n">ionq_native_basis_gates</span><span class="p">,</span>
 <span class="p">}</span>
-
-<span class="c1"># Native 2-qubit entangling gate by IonQ device family. Add a row when a</span>
-<span class="c1"># new family ships; consulted by IonQBackend._make_target().</span>
-<span class="n">NATIVE_2Q_BY_FAMILY</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;ms&quot;</span><span class="p">,</span> <span class="s2">&quot;zz&quot;</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;aria&quot;</span><span class="p">:</span> <span class="s2">&quot;ms&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;forte&quot;</span><span class="p">:</span> <span class="s2">&quot;zz&quot;</span><span class="p">,</span>
-<span class="p">}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">native_2q_gate</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;ms&quot;</span><span class="p">,</span> <span class="s2">&quot;zz&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pick &quot;ms&quot;/&quot;zz&quot; implied by a backend name or noise_model, else None.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">fam</span><span class="p">,</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">NATIVE_2Q_BY_FAMILY</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">value</span> <span class="o">==</span> <span class="n">fam</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fam</span><span class="si">}</span><span class="s2">-&quot;</span> <span class="ow">in</span> <span class="n">value</span> <span class="ow">or</span> <span class="n">value</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="sa">f</span><span class="s2">&quot;.</span><span class="si">{</span><span class="n">fam</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;_</span><span class="si">{</span><span class="n">fam</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)):</span>
-            <span class="k">return</span> <span class="n">gate</span>
-    <span class="k">return</span> <span class="kc">None</span>
 
 
 <div class="viewcode-block" id="circuit_requires_qasm3">
 <a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.circuit_requires_qasm3">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">circuit_requires_qasm3</span><span class="p">(</span><span class="n">input_circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;True for circuits the flat v1 gate list can&#39;t express -- mid-circuit</span>
+<span class="w">    </span><span class="sd">"""True for circuits the flat v1 gate list can't express -- mid-circuit</span>
 <span class="sd">    measurement, reset, or control flow -- which are submitted as OpenQASM 3.</span>
 
-<span class="sd">    Control flow is detected and routed, but isn&#39;t supported server-side yet.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    Control flow is detected and routed, but isn't supported server-side yet.</span>
+<span class="sd">    """</span>
     <span class="n">measured</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">input_circuit</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
         <span class="n">operation</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">operation</span>
         <span class="n">name</span> <span class="o">=</span> <span class="n">operation</span><span class="o">.</span><span class="n">name</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;barrier&quot;</span><span class="p">,</span> <span class="s2">&quot;delay&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"barrier"</span><span class="p">,</span> <span class="s2">"delay"</span><span class="p">):</span>
             <span class="k">continue</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operation</span><span class="p">,</span> <span class="n">ControlFlowOp</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">True</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;reset&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"reset"</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="n">qubit_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">inst</span><span class="o">.</span><span class="n">qubits</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;measure&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"measure"</span><span class="p">:</span>
             <span class="n">measured</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">qubit_indices</span><span class="p">)</span>
             <span class="k">continue</span>
         <span class="k">if</span> <span class="n">measured</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">qubit_indices</span><span class="p">):</span>
@@ -424,10 +407,10 @@
 <a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.qiskit_circ_to_ionq_circ">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">qiskit_circ_to_ionq_circ</span><span class="p">(</span>
     <span class="n">input_circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">,</span>
-    <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">&quot;qis&quot;</span><span class="p">,</span> <span class="s2">&quot;native&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;qis&quot;</span><span class="p">,</span>
+    <span class="n">gateset</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"qis"</span><span class="p">,</span> <span class="s2">"native"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"qis"</span><span class="p">,</span>
     <span class="n">ionq_compiler_synthesis</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a circuit in IonQ&#39;s instruction format from qiskit instructions.</span>
+<span class="w">    </span><span class="sd">"""Build a circuit in IonQ's instruction format from qiskit instructions.</span>
 
 <span class="sd">    .. ATTENTION:: This function ignores the following compiler directives:</span>
 <span class="sd">       * ``barrier``</span>
@@ -437,13 +420,13 @@
 <span class="sd">        gateset (string): Set of gates to target. It can be QIS (required transpilation pass in</span>
 <span class="sd">          IonQ backend, which is sent standard gates) or native (only IonQ native gates are</span>
 <span class="sd">          allowed, in the future we may provide transpilation to these gates in Qiskit).</span>
-<span class="sd">        ionq_compiler_synthesis (bool): Whether to opt-in to IonQ compiler&#39;s intelligent</span>
+<span class="sd">        ionq_compiler_synthesis (bool): Whether to opt-in to IonQ compiler's intelligent</span>
 <span class="sd">          trotterization.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        IonQGateError: If an unsupported instruction is supplied.</span>
 <span class="sd">        IonQMidCircuitMeasurementError: If a qubit is used after measurement. The</span>
-<span class="sd">          flat v1 format can&#39;t express this; ``backend.run`` routes such circuits</span>
+<span class="sd">          flat v1 format can't express this; ``backend.run`` routes such circuits</span>
 <span class="sd">          to OpenQASM 3, so this only fires when this builder is called directly.</span>
 <span class="sd">        IonQPauliExponentialError: If non-commuting PauliExponentials are found without</span>
 <span class="sd">          the appropriate flag.</span>
@@ -452,21 +435,21 @@
 <span class="sd">        list[dict]: A list of instructions in a converted dict format.</span>
 <span class="sd">        int: The number of measurements.</span>
 <span class="sd">        dict: The measurement map from qubit number to classical bit number.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">compiler_directives</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;barrier&quot;</span><span class="p">]</span>
+<span class="sd">    """</span>
+    <span class="n">compiler_directives</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"barrier"</span><span class="p">]</span>
     <span class="n">output_circuit</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">num_meas</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">meas_map</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_circuit</span><span class="o">.</span><span class="n">clbits</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">input_circuit</span><span class="o">.</span><span class="n">data</span><span class="p">:</span>
         <span class="n">instruction</span><span class="p">,</span> <span class="n">qargs</span><span class="p">,</span> <span class="n">cargs</span> <span class="o">=</span> <span class="n">inst</span><span class="o">.</span><span class="n">operation</span><span class="p">,</span> <span class="n">inst</span><span class="o">.</span><span class="n">qubits</span><span class="p">,</span> <span class="n">inst</span><span class="o">.</span><span class="n">clbits</span>
 
-        <span class="c1"># Don&#39;t process compiler directives.</span>
+        <span class="c1"># Don't process compiler directives.</span>
         <span class="n">instruction_name</span> <span class="o">=</span> <span class="n">instruction</span><span class="o">.</span><span class="n">name</span>
         <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="n">compiler_directives</span><span class="p">:</span>
             <span class="k">continue</span>
 
-        <span class="c1"># Don&#39;t process measurement instructions.</span>
-        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">&quot;measure&quot;</span><span class="p">:</span>
+        <span class="c1"># Don't process measurement instructions.</span>
+        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">"measure"</span><span class="p">:</span>
             <span class="n">meas_map</span><span class="p">[</span><span class="n">input_circuit</span><span class="o">.</span><span class="n">clbits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">cargs</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span> <span class="o">=</span> <span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span>
                 <span class="n">qargs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
             <span class="p">)</span>
@@ -474,58 +457,58 @@
             <span class="k">continue</span>
 
         <span class="c1"># serialized identity gate is a no-op</span>
-        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">"id"</span><span class="p">:</span>
             <span class="k">continue</span>
 
-        <span class="c1"># Raise out for instructions we don&#39;t support.</span>
+        <span class="c1"># Raise out for instructions we don't support.</span>
         <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">GATESET_MAP</span><span class="p">[</span><span class="n">gateset</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQGateError</span><span class="p">(</span><span class="n">instruction_name</span><span class="p">,</span> <span class="n">gateset</span><span class="p">)</span>
 
         <span class="c1"># Process the instruction and convert.</span>
         <span class="n">rotation</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">gateset</span> <span class="o">==</span> <span class="s2">&quot;qis&quot;</span> <span class="ow">or</span> <span class="p">(</span>
-                <span class="nb">len</span><span class="p">(</span><span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">instruction_name</span> <span class="o">!=</span> <span class="s2">&quot;zz&quot;</span>
+            <span class="k">if</span> <span class="n">gateset</span> <span class="o">==</span> <span class="s2">"qis"</span> <span class="ow">or</span> <span class="p">(</span>
+                <span class="nb">len</span><span class="p">(</span><span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">instruction_name</span> <span class="o">!=</span> <span class="s2">"zz"</span>
             <span class="p">):</span>
                 <span class="c1"># The float is here to cast Qiskit ParameterExpressions to numbers</span>
                 <span class="n">rotation</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="p">(</span><span class="s2">&quot;rotation&quot;</span> <span class="k">if</span> <span class="n">gateset</span> <span class="o">==</span> <span class="s2">&quot;qis&quot;</span> <span class="k">else</span> <span class="s2">&quot;phase&quot;</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="p">(</span><span class="s2">"rotation"</span> <span class="k">if</span> <span class="n">gateset</span> <span class="o">==</span> <span class="s2">"qis"</span> <span class="k">else</span> <span class="s2">"phase"</span><span class="p">):</span> <span class="nb">float</span><span class="p">(</span>
                         <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                     <span class="p">)</span>
                 <span class="p">}</span>
-                <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">&quot;PauliEvolution&quot;</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">"PauliEvolution"</span><span class="p">:</span>
                     <span class="c1"># rename rotation to time</span>
-                    <span class="n">rotation</span><span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotation</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;rotation&quot;</span><span class="p">)</span>
-            <span class="k">elif</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;zz&quot;</span><span class="p">}:</span>
-                <span class="n">rotation</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;angle&quot;</span><span class="p">:</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
+                    <span class="n">rotation</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rotation</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"rotation"</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"zz"</span><span class="p">}:</span>
+                <span class="n">rotation</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"angle"</span><span class="p">:</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">rotation</span> <span class="o">=</span> <span class="p">{</span>
-                    <span class="s2">&quot;phases&quot;</span><span class="p">:</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[:</span><span class="mi">2</span><span class="p">]],</span>
-                    <span class="s2">&quot;angle&quot;</span><span class="p">:</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+                    <span class="s2">"phases"</span><span class="p">:</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[:</span><span class="mi">2</span><span class="p">]],</span>
+                    <span class="s2">"angle"</span><span class="p">:</span> <span class="n">instruction</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
                 <span class="p">}</span>
 
         <span class="c1"># Default conversion is simple, just gate &amp; target(s).</span>
         <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
-        <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;ms&quot;</span><span class="p">,</span> <span class="s2">&quot;zz&quot;</span><span class="p">}:</span>
+        <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"ms"</span><span class="p">,</span> <span class="s2">"zz"</span><span class="p">}:</span>
             <span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 
         <span class="n">converted</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span> <span class="s2">&quot;targets&quot;</span><span class="p">:</span> <span class="n">targets</span><span class="p">}</span>
-            <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;gpi&quot;</span><span class="p">,</span> <span class="s2">&quot;gpi2&quot;</span><span class="p">}</span>
+            <span class="p">{</span><span class="s2">"gate"</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span> <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"gpi"</span><span class="p">,</span> <span class="s2">"gpi2"</span><span class="p">}</span>
             <span class="k">else</span> <span class="p">{</span>
-                <span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span>
-                <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s2">"gate"</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span>
+                <span class="s2">"target"</span><span class="p">:</span> <span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
             <span class="p">}</span>
         <span class="p">)</span>
 
         <span class="c1"># re-alias certain names</span>
         <span class="k">if</span> <span class="n">instruction_name</span> <span class="ow">in</span> <span class="n">ionq_api_aliases</span><span class="p">:</span>
             <span class="n">instruction_name</span> <span class="o">=</span> <span class="n">ionq_api_aliases</span><span class="p">[</span><span class="n">instruction_name</span><span class="p">]</span>
-            <span class="n">converted</span><span class="p">[</span><span class="s2">&quot;gate&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">instruction_name</span>
+            <span class="n">converted</span><span class="p">[</span><span class="s2">"gate"</span><span class="p">]</span> <span class="o">=</span> <span class="n">instruction_name</span>
 
         <span class="c1"># Make sure uncontrolled multi-targets use all qargs.</span>
-        <span class="k">if</span> <span class="n">instruction</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="s2">&quot;num_ctrl_qubits&quot;</span><span class="p">):</span>
-            <span class="n">converted</span><span class="p">[</span><span class="s2">&quot;targets&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="k">if</span> <span class="n">instruction</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">instruction</span><span class="p">,</span> <span class="s2">"num_ctrl_qubits"</span><span class="p">):</span>
+            <span class="n">converted</span><span class="p">[</span><span class="s2">"targets"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
                 <span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
                 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">instruction</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">)</span>
             <span class="p">]</span>
@@ -544,7 +527,7 @@
                 <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
                     <span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="n">instruction</span><span class="o">.</span><span class="n">num_ctrl_qubits</span><span class="p">])</span>
                 <span class="p">]</span>
-            <span class="k">if</span> <span class="n">gate</span> <span class="o">==</span> <span class="s2">&quot;swap&quot;</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">gate</span> <span class="o">==</span> <span class="s2">"swap"</span><span class="p">:</span>
                 <span class="c1"># If this is a cswap, we have two targets:</span>
                 <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
                     <span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]),</span>
@@ -554,27 +537,26 @@
             <span class="c1"># Update converted gate values.</span>
             <span class="n">converted</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
                 <span class="p">{</span>
-                    <span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="n">gate</span><span class="p">,</span>
-                    <span class="s2">&quot;controls&quot;</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
-                    <span class="s2">&quot;targets&quot;</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                    <span class="s2">"gate"</span><span class="p">:</span> <span class="n">gate</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
                 <span class="p">}</span>
             <span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">&quot;pauliexp&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">instruction_name</span> <span class="o">==</span> <span class="s2">"pauliexp"</span><span class="p">:</span>
             <span class="n">operator</span> <span class="o">=</span> <span class="n">instruction</span><span class="o">.</span><span class="n">operator</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="s2">&quot;to_list&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="s2">"to_list"</span><span class="p">):</span>
                 <span class="n">operator</span> <span class="o">=</span> <span class="n">SparsePauliOp</span><span class="o">.</span><span class="n">from_sparse_observable</span><span class="p">(</span><span class="n">operator</span><span class="p">)</span>
             <span class="n">imag_coeff</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">coeff</span><span class="o">.</span><span class="n">imag</span> <span class="k">for</span> <span class="n">coeff</span> <span class="ow">in</span> <span class="n">operator</span><span class="o">.</span><span class="n">coeffs</span><span class="p">)</span>
-            <span class="k">assert</span> <span class="ow">not</span> <span class="n">imag_coeff</span><span class="p">,</span> <span class="p">(</span>
-                <span class="s2">&quot;PauliEvolution gate must have real coefficients, &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;but got </span><span class="si">{</span><span class="n">imag_coeff</span><span class="si">}</span><span class="s2">&quot;</span>
-            <span class="p">)</span>
+            <span class="k">assert</span> <span class="p">(</span>
+                <span class="ow">not</span> <span class="n">imag_coeff</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">"PauliEvolution gate must have real coefficients, but got </span><span class="si">{</span><span class="n">imag_coeff</span><span class="si">}</span><span class="s2">"</span>
             <span class="n">terms</span> <span class="o">=</span> <span class="p">[</span><span class="n">term</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">operator</span><span class="o">.</span><span class="n">to_list</span><span class="p">()]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">ionq_compiler_synthesis</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">paulis_commute</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQPauliExponentialError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;You have included a PauliEvolutionGate with non-commuting terms: </span><span class="si">{</span><span class="n">terms</span><span class="si">}</span><span class="s2">.&quot;</span>
-                    <span class="s2">&quot;To decompose it with IonQ hardware-aware synthesis, resubmit with the &quot;</span>
-                    <span class="s2">&quot;IONQ_COMPILER_SYNTHESIS flag.&quot;</span>
+                    <span class="sa">f</span><span class="s2">"You have included a PauliEvolutionGate with non-commuting terms: </span><span class="si">{</span><span class="n">terms</span><span class="si">}</span><span class="s2">."</span>
+                    <span class="s2">"To decompose it with IonQ hardware-aware synthesis, resubmit with the "</span>
+                    <span class="s2">"extra_metadata={'ionq_compiler_synthesis': True} option."</span>
                 <span class="p">)</span>
             <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
                 <span class="n">input_circuit</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">qargs</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
@@ -582,19 +564,19 @@
             <span class="p">]</span>
             <span class="n">coefficients</span> <span class="o">=</span> <span class="p">[</span><span class="n">coeff</span><span class="o">.</span><span class="n">real</span> <span class="k">for</span> <span class="n">coeff</span> <span class="ow">in</span> <span class="n">operator</span><span class="o">.</span><span class="n">coeffs</span><span class="p">]</span>
             <span class="n">gate</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s2">&quot;gate&quot;</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span>
-                <span class="s2">&quot;targets&quot;</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
-                <span class="s2">&quot;terms&quot;</span><span class="p">:</span> <span class="n">terms</span><span class="p">,</span>
-                <span class="s2">&quot;coefficients&quot;</span><span class="p">:</span> <span class="n">coefficients</span><span class="p">,</span>
+                <span class="s2">"gate"</span><span class="p">:</span> <span class="n">instruction_name</span><span class="p">,</span>
+                <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                <span class="s2">"terms"</span><span class="p">:</span> <span class="n">terms</span><span class="p">,</span>
+                <span class="s2">"coefficients"</span><span class="p">:</span> <span class="n">coefficients</span><span class="p">,</span>
             <span class="p">}</span>
             <span class="n">converted</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
 
-        <span class="c1"># if there&#39;s a valid instruction after a measurement,</span>
+        <span class="c1"># if there's a valid instruction after a measurement,</span>
         <span class="k">if</span> <span class="n">num_meas</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="c1"># see if any of the involved qubits have been measured,</span>
             <span class="c1"># and raise if so — no mid-circuit measurement!</span>
-            <span class="n">controls_and_targets</span> <span class="o">=</span> <span class="n">converted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;targets&quot;</span><span class="p">,</span> <span class="p">[])</span> <span class="o">+</span> <span class="n">converted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="s2">&quot;controls&quot;</span><span class="p">,</span> <span class="p">[]</span>
+            <span class="n">controls_and_targets</span> <span class="o">=</span> <span class="n">converted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"targets"</span><span class="p">,</span> <span class="p">[])</span> <span class="o">+</span> <span class="n">converted</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+                <span class="s2">"controls"</span><span class="p">,</span> <span class="p">[]</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">i</span> <span class="ow">in</span> <span class="n">meas_map</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">controls_and_targets</span><span class="p">):</span>
                 <span class="k">raise</span> <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQMidCircuitMeasurementError</span><span class="p">(</span>
@@ -608,21 +590,21 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">paulis_commute</span><span class="p">(</span><span class="n">pauli_terms</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if a list of Pauli terms commute.</span>
+<span class="w">    </span><span class="sd">"""Check if a list of Pauli terms commute.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        pauli_terms (list): A list of Pauli terms.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        bool: Whether the Pauli terms commute.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">term</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pauli_terms</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">other_term</span> <span class="ow">in</span> <span class="n">pauli_terms</span><span class="p">[</span><span class="n">i</span><span class="p">:]:</span>
             <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">other_term</span><span class="p">)</span>
             <span class="n">anticommutation_parity</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">term</span><span class="p">):</span>
                 <span class="n">other_char</span> <span class="o">=</span> <span class="n">other_term</span><span class="p">[</span><span class="n">index</span><span class="p">]</span>
-                <span class="k">if</span> <span class="s2">&quot;I&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">other_char</span><span class="p">):</span>
+                <span class="k">if</span> <span class="s2">"I"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">other_char</span><span class="p">):</span>
                     <span class="k">if</span> <span class="n">char</span> <span class="o">!=</span> <span class="n">other_char</span><span class="p">:</span>
                         <span class="n">anticommutation_parity</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="n">anticommutation_parity</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -633,20 +615,20 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_register_sizes_and_labels</span><span class="p">(</span>
     <span class="n">registers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">QuantumRegister</span> <span class="o">|</span> <span class="n">ClassicalRegister</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a tuple of sizes and labels in for a given register</span>
+<span class="w">    </span><span class="sd">"""Returns a tuple of sizes and labels in for a given register</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        registers (list): A list of of qiskit registers.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: A list of sizes and labels for the provided list of registers.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">sizes</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">labels</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">for</span> <span class="n">register</span> <span class="ow">in</span> <span class="n">registers</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">register</span><span class="p">):</span>
-            <span class="c1"># we actually don&#39;t need to know anything about the bit itself, just its position</span>
+            <span class="c1"># we actually don't need to know anything about the bit itself, just its position</span>
             <span class="n">size</span> <span class="o">=</span> <span class="p">[</span><span class="n">register</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">register</span><span class="o">.</span><span class="n">size</span><span class="p">]</span>
             <span class="n">label</span> <span class="o">=</span> <span class="p">[</span><span class="n">register</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">index</span><span class="p">]</span>
 
@@ -663,7 +645,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">compress_to_metadata_string</span><span class="p">(</span>
     <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="nb">list</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>  <span class="c1"># pylint: disable=invalid-name</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert a metadata object to a compact string format (dumped, gzipped, base64 encoded)</span>
 <span class="sd">    for storing in IonQ API metadata</span>
 
@@ -674,9 +656,9 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        str: encoded string</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">serialized</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
-    <span class="n">compressed</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">serialized</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))</span>
+    <span class="n">compressed</span> <span class="o">=</span> <span class="n">gzip</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">serialized</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
     <span class="n">encoded</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">compressed</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">encoded</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span></div>
 
@@ -687,7 +669,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">decompress_metadata_string</span><span class="p">(</span>
     <span class="n">input_string</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>  <span class="c1"># pylint: disable=invalid-name</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Convert compact string format (dumped, gzipped, base64 encoded) from</span>
 <span class="sd">    IonQ API metadata back into a dict or list of dicts relevant to building</span>
 <span class="sd">    the results object on a returned job.</span>
@@ -699,7 +681,7 @@
 <span class="sd">    Returns:</span>
 <span class="sd">        dict or list or None: decompressed metadata, or None if the input</span>
 <span class="sd">        was None.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">input_string</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">encoded</span> <span class="o">=</span> <span class="n">input_string</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
@@ -710,39 +692,73 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_qasm3_data</span><span class="p">(</span><span class="n">circuit</span><span class="p">:</span> <span class="n">QuantumCircuit</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;OpenQASM 3 for submission.</span>
+<span class="w">    </span><span class="sd">"""OpenQASM 3 for submission.</span>
 
 <span class="sd">    Rejects cregs that ``dumps`` renames to dodge reserved words</span>
 <span class="sd">    (``output`` -&gt; ``output_0``); the rename would misalign per-register</span>
 <span class="sd">    results decoded by the original name.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.qasm3</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># pylint: disable=import-outside-toplevel</span>
         <span class="n">dumps</span> <span class="k">as</span> <span class="n">_qasm3_dumps</span><span class="p">,</span>
     <span class="p">)</span>
 
+    <span class="c1"># Drop the layout so dumps emits a virtual register (qubit[n] q;) instead</span>
+    <span class="c1"># of OpenQASM 3 physical-qubit references ($0, $1, ...), which the API</span>
+    <span class="c1"># rejects.</span>
+    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="s2">"layout"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">circuit</span> <span class="o">=</span> <span class="n">circuit</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">circuit</span><span class="o">.</span><span class="n">_layout</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># pylint: disable=protected-access</span>
+
     <span class="n">data</span> <span class="o">=</span> <span class="n">_qasm3_dumps</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span>
-    <span class="n">emitted</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\bbit(?:\[\d+\])?\s+(\w+)\s*;&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">))</span>
+    <span class="n">emitted</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\bbit(?:\[\d+\])?\s+(\w+)\s*;"</span><span class="p">,</span> <span class="n">data</span><span class="p">))</span>
     <span class="n">renamed</span> <span class="o">=</span> <span class="p">[</span><span class="n">creg</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">creg</span> <span class="ow">in</span> <span class="n">circuit</span><span class="o">.</span><span class="n">cregs</span> <span class="k">if</span> <span class="n">creg</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">emitted</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">renamed</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQJobError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Classical register name(s) </span><span class="si">{</span><span class="n">renamed</span><span class="si">}</span><span class="s2"> are OpenQASM 3 reserved &quot;</span>
-            <span class="s2">&quot;words; rename them and resubmit.&quot;</span>
+            <span class="sa">f</span><span class="s2">"Classical register name(s) </span><span class="si">{</span><span class="n">renamed</span><span class="si">}</span><span class="s2"> are OpenQASM 3 reserved "</span>
+            <span class="s2">"words; rename them and resubmit."</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">data</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_settings</span><span class="p">(</span><span class="n">passed_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build ``settings`` from ``job_settings``, merging the ErrorMitigation</span>
-<span class="sd">    enum into ``error_mitigation``.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;job_settings&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
-    <span class="n">error_mitigation</span> <span class="o">=</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error_mitigation&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-        <span class="s2">&quot;error_mitigation&quot;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_em_config</span><span class="p">(</span><span class="n">passed_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Resolve error mitigation config from passed_args and backend defaults.</span>
+
+<span class="sd">    The flat ``debiasing`` kwarg is the primary way to configure error</span>
+<span class="sd">    mitigation. The legacy ``ErrorMitigation`` enum is still accepted via</span>
+<span class="sd">    ``error_mitigation=`` with a deprecation warning.</span>
+
+<span class="sd">    Returns a dict ready to merge into ``settings["error_mitigation"]``.</span>
+<span class="sd">    """</span>
+    <span class="n">legacy_enum</span> <span class="o">=</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error_mitigation"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+        <span class="s2">"error_mitigation"</span>
     <span class="p">)</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">error_mitigation</span><span class="p">,</span> <span class="n">ErrorMitigation</span><span class="p">):</span>
-        <span class="n">em_block</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error_mitigation&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
-        <span class="n">em_block</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">error_mitigation</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-        <span class="n">settings</span><span class="p">[</span><span class="s2">&quot;error_mitigation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">em_block</span>
+
+    <span class="n">em_cfg</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">legacy_enum</span><span class="p">,</span> <span class="n">ErrorMitigation</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Passing ErrorMitigation.</span><span class="si">{</span><span class="n">legacy_enum</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is deprecated. "</span>
+            <span class="s2">"Use the debiasing= kwarg on backend.run() instead."</span><span class="p">,</span>
+            <span class="ne">DeprecationWarning</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">em_cfg</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">legacy_enum</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="c1"># The flat kwarg overrides the legacy enum (None means "not set", so skip)</span>
+    <span class="n">debiasing</span> <span class="o">=</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"debiasing"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">debiasing</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">em_cfg</span><span class="p">[</span><span class="s2">"debiasing"</span><span class="p">]</span> <span class="o">=</span> <span class="n">debiasing</span>
+
+    <span class="k">return</span> <span class="n">em_cfg</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_settings</span><span class="p">(</span><span class="n">passed_args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Build ``settings`` from ``job_settings`` and error mitigation config."""</span>
+    <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"job_settings"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="n">em_cfg</span> <span class="o">=</span> <span class="n">_resolve_em_config</span><span class="p">(</span><span class="n">passed_args</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">em_cfg</span><span class="p">:</span>
+        <span class="n">em_block</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error_mitigation"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
+        <span class="n">em_block</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">em_cfg</span><span class="p">)</span>
+        <span class="n">settings</span><span class="p">[</span><span class="s2">"error_mitigation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">em_block</span>
     <span class="k">return</span> <span class="n">settings</span>
 
 
@@ -754,63 +770,63 @@
     <span class="n">extra_query_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
     <span class="n">extra_metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the ``ionq.qasm3.v1`` payload (OpenQASM 3 input) for one circuit.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Build the ``ionq.qasm3.v1`` payload (OpenQASM 3 input) for one circuit."""</span>
     <span class="n">qiskit_header</span> <span class="o">=</span> <span class="n">compress_to_metadata_string</span><span class="p">(</span>
         <span class="p">{</span>
-            <span class="s2">&quot;memory_slots&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_clbits</span><span class="p">,</span>
-            <span class="s2">&quot;global_phase&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">global_phase</span><span class="p">,</span>
-            <span class="s2">&quot;n_qubits&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;creg_sizes&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;clbit_labels&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="s2">&quot;qreg_sizes&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;qubit_labels&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="o">**</span><span class="p">({</span><span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">metadata</span><span class="p">}</span> <span class="k">if</span> <span class="n">circuit</span><span class="o">.</span><span class="n">metadata</span> <span class="k">else</span> <span class="p">{}),</span>
+            <span class="s2">"memory_slots"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_clbits</span><span class="p">,</span>
+            <span class="s2">"global_phase"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">global_phase</span><span class="p">,</span>
+            <span class="s2">"n_qubits"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"creg_sizes"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"clbit_labels"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"qreg_sizes"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"qubit_labels"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circuit</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="o">**</span><span class="p">({</span><span class="s2">"metadata"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">metadata</span><span class="p">}</span> <span class="k">if</span> <span class="n">circuit</span><span class="o">.</span><span class="n">metadata</span> <span class="k">else</span> <span class="p">{}),</span>
         <span class="p">}</span>
     <span class="p">)</span>
 
     <span class="n">ionq_json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ionq.qasm3.v1&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="n">backend_name</span><span class="p">,</span>
-        <span class="s2">&quot;shots&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;shots&quot;</span><span class="p">),</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-        <span class="s2">&quot;input&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;qubits&quot;</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span>
-            <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="n">_qasm3_data</span><span class="p">(</span><span class="n">circuit</span><span class="p">),</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ionq.qasm3.v1"</span><span class="p">,</span>
+        <span class="s2">"backend"</span><span class="p">:</span> <span class="n">backend_name</span><span class="p">,</span>
+        <span class="s2">"shots"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shots"</span><span class="p">),</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">circuit</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+        <span class="s2">"input"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"qubits"</span><span class="p">:</span> <span class="n">circuit</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span>
+            <span class="s2">"data"</span><span class="p">:</span> <span class="n">_qasm3_data</span><span class="p">(</span><span class="n">circuit</span><span class="p">),</span>
         <span class="p">},</span>
         <span class="o">**</span><span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;session_id&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="p">[</span><span class="s2">&quot;session_id&quot;</span><span class="p">]}</span>
-            <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;session_id&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">{</span><span class="s2">"session_id"</span><span class="p">:</span> <span class="n">passed_args</span><span class="p">[</span><span class="s2">"session_id"</span><span class="p">]}</span>
+            <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"session_id"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
             <span class="k">else</span> <span class="p">{}</span>
         <span class="p">),</span>
-        <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;shots&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;shots&quot;</span><span class="p">)),</span>
-            <span class="s2">&quot;sampler_seed&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sampler_seed&quot;</span><span class="p">)),</span>
-            <span class="s2">&quot;qiskit_header&quot;</span><span class="p">:</span> <span class="n">qiskit_header</span><span class="p">,</span>
-            <span class="s2">&quot;user_agent&quot;</span><span class="p">:</span> <span class="n">get_user_agent</span><span class="p">(),</span>
+        <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"shots"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shots"</span><span class="p">)),</span>
+            <span class="s2">"sampler_seed"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sampler_seed"</span><span class="p">)),</span>
+            <span class="s2">"qiskit_header"</span><span class="p">:</span> <span class="n">qiskit_header</span><span class="p">,</span>
+            <span class="s2">"user_agent"</span><span class="p">:</span> <span class="n">get_user_agent</span><span class="p">(),</span>
         <span class="p">},</span>
     <span class="p">}</span>
 
     <span class="c1"># simulator noise model</span>
-    <span class="k">if</span> <span class="n">backend_name</span> <span class="o">==</span> <span class="s2">&quot;simulator&quot;</span><span class="p">:</span>
-        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;noise&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;noise_model&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">noise_model</span><span class="p">,</span>
-            <span class="s2">&quot;seed&quot;</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">sampler_seed</span><span class="p">,</span>
+    <span class="k">if</span> <span class="n">backend_name</span> <span class="o">==</span> <span class="s2">"simulator"</span><span class="p">:</span>
+        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"noise"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"model"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"noise_model"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">noise_model</span><span class="p">,</span>
+            <span class="s2">"seed"</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">sampler_seed</span><span class="p">,</span>
         <span class="p">}</span>
 
     <span class="n">settings</span> <span class="o">=</span> <span class="n">_build_settings</span><span class="p">(</span><span class="n">passed_args</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span>
     <span class="c1"># OpenQASM 3 jobs need the v0.4 compiler stack to return register-named</span>
     <span class="c1"># results; pin it unless the caller set their own service_version.</span>
-    <span class="n">compilation</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;compilation&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
-    <span class="n">compilation</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">&quot;service_version&quot;</span><span class="p">,</span> <span class="s2">&quot;v0.4&quot;</span><span class="p">)</span>
-    <span class="n">settings</span><span class="p">[</span><span class="s2">&quot;compilation&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">compilation</span>
-    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;settings&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">settings</span>
+    <span class="n">compilation</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"compilation"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span>
+    <span class="n">compilation</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"service_version"</span><span class="p">,</span> <span class="s2">"v0.4"</span><span class="p">)</span>
+    <span class="n">settings</span><span class="p">[</span><span class="s2">"compilation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">compilation</span>
+    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"settings"</span><span class="p">]</span> <span class="o">=</span> <span class="n">settings</span>
 
-    <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dry_run&quot;</span><span class="p">):</span>
-        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;dry_run&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dry_run"</span><span class="p">):</span>
+        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"dry_run"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="n">ionq_json</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">extra_query_params</span><span class="p">)</span>
-    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">extra_metadata</span><span class="p">)</span>
+    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">extra_metadata</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 
     <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">ionq_json</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">SafeEncoder</span><span class="p">)</span>
 
@@ -824,7 +840,7 @@
     <span class="n">extra_query_params</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">extra_metadata</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a Qiskit circuit to a IonQ compatible dict.</span>
+<span class="w">    </span><span class="sd">"""Convert a Qiskit circuit to a IonQ compatible dict.</span>
 
 <span class="sd">    Parameters:</span>
 <span class="sd">        circuit (:class:`qiskit.circuit.QuantumCircuit`): A Qiskit quantum circuit.</span>
@@ -835,22 +851,22 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A string / JSON-serialized dictionary with IonQ API compatible values.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">passed_args</span> <span class="o">=</span> <span class="n">passed_args</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="n">extra_query_params</span> <span class="o">=</span> <span class="n">extra_query_params</span> <span class="ow">or</span> <span class="p">{}</span>
     <span class="n">extra_metadata</span> <span class="o">=</span> <span class="n">extra_metadata</span> <span class="ow">or</span> <span class="p">{}</span>
 
-    <span class="n">backend_name</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="p">[</span><span class="mi">5</span><span class="p">:]</span> <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;ionq&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span>
+    <span class="n">backend_name</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="p">[</span><span class="mi">5</span><span class="p">:]</span> <span class="k">if</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"ionq"</span><span class="p">)</span> <span class="k">else</span> <span class="n">backend</span><span class="o">.</span><span class="n">name</span>
 
     <span class="n">multi_circuit</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span>
 
-    <span class="c1"># Route circuits the v1 gate list can&#39;t express (see circuit_requires_qasm3).</span>
+    <span class="c1"># Route circuits the v1 gate list can't express (see circuit_requires_qasm3).</span>
     <span class="n">circuits_to_check</span> <span class="o">=</span> <span class="n">circuit</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="p">[</span><span class="n">circuit</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">circuit_requires_qasm3</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">circuits_to_check</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">multi_circuit</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQJobError</span><span class="p">(</span>
-                <span class="s2">&quot;Mid-circuit measurement and reset are only supported for &quot;</span>
-                <span class="s2">&quot;single-circuit submissions. Submit such circuits in separate jobs.&quot;</span>
+                <span class="s2">"Mid-circuit measurement and reset are only supported for "</span>
+                <span class="s2">"single-circuit submissions. Submit such circuits in separate jobs."</span>
             <span class="p">)</span>
         <span class="k">return</span> <span class="n">_qiskit_to_qasm3_json</span><span class="p">(</span>
             <span class="n">circuit</span><span class="p">,</span>
@@ -870,14 +886,14 @@
             <span class="n">ionq_circ</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">qiskit_circ_to_ionq_circ</span><span class="p">(</span>
                 <span class="n">circ</span><span class="p">,</span>
                 <span class="n">backend</span><span class="o">.</span><span class="n">gateset</span><span class="p">(),</span>
-                <span class="n">extra_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ionq_compiler_synthesis&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+                <span class="n">extra_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ionq_compiler_synthesis"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
             <span class="p">)</span>
             <span class="n">ionq_circs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ionq_circ</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">circ</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">ionq_circs</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">meas_map</span> <span class="o">=</span> <span class="n">qiskit_circ_to_ionq_circ</span><span class="p">(</span>
             <span class="n">circuit</span><span class="p">,</span>
             <span class="n">backend</span><span class="o">.</span><span class="n">gateset</span><span class="p">(),</span>
-            <span class="n">extra_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ionq_compiler_synthesis&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+            <span class="n">extra_metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"ionq_compiler_synthesis"</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="c1"># normalize to list for later convenience</span>
         <span class="n">circuit</span> <span class="o">=</span> <span class="p">[</span><span class="n">circuit</span><span class="p">]</span>
@@ -888,7 +904,7 @@
             <span class="p">(</span>
                 <span class="n">circ</span><span class="o">.</span><span class="n">qubits</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">inst</span> <span class="ow">in</span> <span class="n">circ</span><span class="o">.</span><span class="n">data</span>
-                <span class="k">if</span> <span class="n">inst</span><span class="o">.</span><span class="n">operation</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;barrier&quot;</span><span class="p">,</span> <span class="s2">&quot;delay&quot;</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">inst</span><span class="o">.</span><span class="n">operation</span><span class="o">.</span><span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"barrier"</span><span class="p">,</span> <span class="s2">"delay"</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">inst</span><span class="o">.</span><span class="n">qubits</span>
             <span class="p">),</span>
             <span class="n">default</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
@@ -903,16 +919,16 @@
         <span class="c1"># measurement map for this circuit</span>
         <span class="n">m_map</span> <span class="o">=</span> <span class="n">ionq_circs</span><span class="p">[</span><span class="n">idx</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="n">meas_map</span>  <span class="c1"># may be None</span>
         <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;memory_slots&quot;</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">num_clbits</span><span class="p">,</span>
-            <span class="s2">&quot;global_phase&quot;</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">global_phase</span><span class="p">,</span>
-            <span class="s2">&quot;n_qubits&quot;</span><span class="p">:</span> <span class="n">dense_widths</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;creg_sizes&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;clbit_labels&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="s2">&quot;qreg_sizes&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
-            <span class="s2">&quot;qubit_labels&quot;</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
-            <span class="o">**</span><span class="p">({</span><span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">metadata</span><span class="p">}</span> <span class="k">if</span> <span class="n">circ</span><span class="o">.</span><span class="n">metadata</span> <span class="k">else</span> <span class="p">{}),</span>
-            <span class="o">**</span><span class="p">({</span><span class="s2">&quot;meas_mapped&quot;</span><span class="p">:</span> <span class="n">m_map</span><span class="p">}</span> <span class="k">if</span> <span class="n">m_map</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}),</span>
+            <span class="s2">"memory_slots"</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">num_clbits</span><span class="p">,</span>
+            <span class="s2">"global_phase"</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">global_phase</span><span class="p">,</span>
+            <span class="s2">"n_qubits"</span><span class="p">:</span> <span class="n">dense_widths</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"creg_sizes"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"clbit_labels"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">cregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="s2">"qreg_sizes"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="s2">"qubit_labels"</span><span class="p">:</span> <span class="n">get_register_sizes_and_labels</span><span class="p">(</span><span class="n">circ</span><span class="o">.</span><span class="n">qregs</span><span class="p">)[</span><span class="mi">1</span><span class="p">],</span>
+            <span class="o">**</span><span class="p">({</span><span class="s2">"metadata"</span><span class="p">:</span> <span class="n">circ</span><span class="o">.</span><span class="n">metadata</span><span class="p">}</span> <span class="k">if</span> <span class="n">circ</span><span class="o">.</span><span class="n">metadata</span> <span class="k">else</span> <span class="p">{}),</span>
+            <span class="o">**</span><span class="p">({</span><span class="s2">"meas_mapped"</span><span class="p">:</span> <span class="n">m_map</span><span class="p">}</span> <span class="k">if</span> <span class="n">m_map</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{}),</span>
         <span class="p">}</span>
         <span class="n">metadata_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
 
@@ -922,62 +938,62 @@
 
     <span class="c1"># input block</span>
     <span class="n">input_block</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;gateset&quot;</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">gateset</span><span class="p">(),</span>
-        <span class="s2">&quot;qubits&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">dense_widths</span><span class="p">)</span> <span class="k">if</span> <span class="n">dense_widths</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="s2">"gateset"</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">gateset</span><span class="p">(),</span>
+        <span class="s2">"qubits"</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="n">dense_widths</span><span class="p">)</span> <span class="k">if</span> <span class="n">dense_widths</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
     <span class="p">}</span>
 
     <span class="k">if</span> <span class="n">multi_circuit</span><span class="p">:</span>
-        <span class="n">input_block</span><span class="p">[</span><span class="s2">&quot;circuits&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">input_block</span><span class="p">[</span><span class="s2">"circuits"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
             <span class="p">{</span>
-                <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
-                <span class="s2">&quot;circuit&quot;</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="n">n</span><span class="p">,</span>
+                <span class="s2">"circuit"</span><span class="p">:</span> <span class="n">c</span><span class="p">,</span>
             <span class="p">}</span>
             <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">ionq_circs</span>
         <span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">input_block</span><span class="p">[</span><span class="s2">&quot;circuit&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ionq_circs</span>
+        <span class="n">input_block</span><span class="p">[</span><span class="s2">"circuit"</span><span class="p">]</span> <span class="o">=</span> <span class="n">ionq_circs</span>
 
     <span class="c1"># top-level fields</span>
     <span class="n">ionq_json</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ionq.multi-circuit.v1&quot;</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="s2">&quot;ionq.circuit.v1&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="n">backend_name</span><span class="p">,</span>
-        <span class="s2">&quot;shots&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;shots&quot;</span><span class="p">),</span>
-        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span><span class="si">}</span><span class="s2"> circuits&quot;</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="n">circuit</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
-        <span class="s2">&quot;input&quot;</span><span class="p">:</span> <span class="n">input_block</span><span class="p">,</span>
+        <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ionq.multi-circuit.v1"</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="s2">"ionq.circuit.v1"</span><span class="p">,</span>
+        <span class="s2">"backend"</span><span class="p">:</span> <span class="n">backend_name</span><span class="p">,</span>
+        <span class="s2">"shots"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shots"</span><span class="p">),</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">circuit</span><span class="p">)</span><span class="si">}</span><span class="s2"> circuits"</span> <span class="k">if</span> <span class="n">multi_circuit</span> <span class="k">else</span> <span class="n">circuit</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">),</span>
+        <span class="s2">"input"</span><span class="p">:</span> <span class="n">input_block</span><span class="p">,</span>
         <span class="o">**</span><span class="p">(</span>
-            <span class="p">{</span><span class="s2">&quot;session_id&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="p">[</span><span class="s2">&quot;session_id&quot;</span><span class="p">]}</span>
-            <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;session_id&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="p">{</span><span class="s2">"session_id"</span><span class="p">:</span> <span class="n">passed_args</span><span class="p">[</span><span class="s2">"session_id"</span><span class="p">]}</span>
+            <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"session_id"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
             <span class="k">else</span> <span class="p">{}</span>
         <span class="p">),</span>
-        <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;shots&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;shots&quot;</span><span class="p">)),</span>
-            <span class="s2">&quot;sampler_seed&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sampler_seed&quot;</span><span class="p">)),</span>
-            <span class="s2">&quot;qiskit_header&quot;</span><span class="p">:</span> <span class="n">qiskit_header</span><span class="p">,</span>
-            <span class="s2">&quot;user_agent&quot;</span><span class="p">:</span> <span class="n">get_user_agent</span><span class="p">(),</span>
+        <span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"shots"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shots"</span><span class="p">)),</span>
+            <span class="s2">"sampler_seed"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sampler_seed"</span><span class="p">)),</span>
+            <span class="s2">"qiskit_header"</span><span class="p">:</span> <span class="n">qiskit_header</span><span class="p">,</span>
+            <span class="s2">"user_agent"</span><span class="p">:</span> <span class="n">get_user_agent</span><span class="p">(),</span>
         <span class="p">},</span>
     <span class="p">}</span>
 
     <span class="c1"># simulator noise model</span>
-    <span class="k">if</span> <span class="n">backend_name</span> <span class="o">==</span> <span class="s2">&quot;simulator&quot;</span><span class="p">:</span>
-        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;noise&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">&quot;model&quot;</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;noise_model&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">noise_model</span><span class="p">,</span>
-            <span class="s2">&quot;seed&quot;</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">sampler_seed</span><span class="p">,</span>
+    <span class="k">if</span> <span class="n">backend_name</span> <span class="o">==</span> <span class="s2">"simulator"</span><span class="p">:</span>
+        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"noise"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"model"</span><span class="p">:</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"noise_model"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">noise_model</span><span class="p">,</span>
+            <span class="s2">"seed"</span><span class="p">:</span> <span class="n">backend</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">sampler_seed</span><span class="p">,</span>
         <span class="p">}</span>
 
     <span class="c1"># settings / error mitigation</span>
     <span class="n">settings</span> <span class="o">=</span> <span class="n">_build_settings</span><span class="p">(</span><span class="n">passed_args</span><span class="p">,</span> <span class="n">backend</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">settings</span><span class="p">:</span>
-        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;settings&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">settings</span>
+        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"settings"</span><span class="p">]</span> <span class="o">=</span> <span class="n">settings</span>
 
     <span class="c1"># dry-run flag (compilation-as-a-service); only emit when truthy so we</span>
-    <span class="c1"># don&#39;t clobber a user-supplied extra_query_params={&quot;dry_run&quot;: True}.</span>
-    <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;dry_run&quot;</span><span class="p">):</span>
-        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;dry_run&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="c1"># don't clobber a user-supplied extra_query_params={"dry_run": True}.</span>
+    <span class="k">if</span> <span class="n">passed_args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dry_run"</span><span class="p">):</span>
+        <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"dry_run"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="c1"># user-supplied extras &amp; final serialization</span>
     <span class="n">ionq_json</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">extra_query_params</span><span class="p">)</span>
-    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">&quot;metadata&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">extra_metadata</span><span class="p">)</span>
+    <span class="n">ionq_json</span><span class="p">[</span><span class="s2">"metadata"</span><span class="p">]</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">extra_metadata</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 
     <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">ionq_json</span><span class="p">,</span> <span class="bp">cls</span><span class="o">=</span><span class="n">SafeEncoder</span><span class="p">)</span></div>
 
@@ -986,30 +1002,30 @@
 <div class="viewcode-block" id="get_user_agent">
 <a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.get_user_agent">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_user_agent</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generates the user agent string which is helpful in identifying</span>
+<span class="w">    </span><span class="sd">"""Generates the user agent string which is helpful in identifying</span>
 <span class="sd">    different tools in the internet. Valid user-agent ionq_client header that</span>
 <span class="sd">    indicates the request is from qiskit_ionq along with the system, os,</span>
 <span class="sd">    python,libraries details.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: A string of generated user agent.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">os_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;os/</span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">provider_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;qiskit-ionq/</span><span class="si">{</span><span class="n">version</span><span class="p">(</span><span class="s1">&#39;qiskit_ionq&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">qiskit_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;qiskit/</span><span class="si">{</span><span class="n">qiskit_version</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="n">python_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;python/</span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">os_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"os/</span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">system</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">provider_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qiskit-ionq/</span><span class="si">{</span><span class="n">version</span><span class="p">(</span><span class="s1">'qiskit_ionq'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">qiskit_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"qiskit/</span><span class="si">{</span><span class="n">qiskit_version</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">python_version_string</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"python/</span><span class="si">{</span><span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
     <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">provider_version_string</span><span class="si">}</span><span class="s2"> &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">qiskit_version_string</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">os_string</span><span class="si">}</span><span class="s2"> &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">python_version_string</span><span class="si">}</span><span class="s2">)&quot;</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">provider_version_string</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">qiskit_version_string</span><span class="si">}</span><span class="s2">) </span><span class="si">{</span><span class="n">os_string</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">python_version_string</span><span class="si">}</span><span class="s2">)"</span>
     <span class="p">)</span></div>
 
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SafeEncoder</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">JSONEncoder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Custom JSON encoder that handles non-JSON-safe objects by converting them to strings.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">default</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">o</span><span class="p">):</span>
         <span class="n">funcs</span> <span class="o">=</span> <span class="p">[</span>
@@ -1023,16 +1039,16 @@
                 <span class="k">return</span> <span class="n">func</span><span class="p">()</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exception</span><span class="p">:</span>  <span class="c1"># pylint: disable=broad-except</span>
                 <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;Unable to encode </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> using </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">&quot;</span>
+                    <span class="sa">f</span><span class="s2">"Unable to encode </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> using </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
 
-        <span class="k">return</span> <span class="s2">&quot;unknown&quot;</span>
+        <span class="k">return</span> <span class="s2">"unknown"</span>
 
 
 <div class="viewcode-block" id="resolve_credentials">
 <a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.resolve_credentials">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">resolve_credentials</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolve credentials for use in IonQ API calls.</span>
+<span class="w">    </span><span class="sd">"""Resolve credentials for use in IonQ API calls.</span>
 
 <span class="sd">    If the provided ``token`` and ``url`` are both ``None``, the token is read</span>
 <span class="sd">    from ``IONQ_API_KEY`` (also ``QISKIT_IONQ_API_TOKEN`` or ``IONQ_API_TOKEN``)</span>
@@ -1045,53 +1061,64 @@
 <span class="sd">        url (str, optional): IonQ API url. Defaults to ``None``.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        dict[str]: A dict with &quot;token&quot; and &quot;url&quot; keys, for use by a client.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        dict[str]: A dict with "token" and "url" keys, for use by a client.</span>
+<span class="sd">    """</span>
     <span class="n">env_values</span> <span class="o">=</span> <span class="n">dotenv_values</span><span class="p">()</span>
     <span class="n">env_token</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;QISKIT_IONQ_API_TOKEN&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;IONQ_API_KEY&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;IONQ_API_TOKEN&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;QISKIT_IONQ_API_TOKEN&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;IONQ_API_KEY&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;IONQ_API_TOKEN&quot;</span><span class="p">)</span>
+        <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"QISKIT_IONQ_API_TOKEN"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"IONQ_API_KEY"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"IONQ_API_TOKEN"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"QISKIT_IONQ_API_TOKEN"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"IONQ_API_KEY"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"IONQ_API_TOKEN"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="n">env_url</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;QISKIT_IONQ_API_URL&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;IONQ_API_URL&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;QISKIT_IONQ_API_URL&quot;</span><span class="p">)</span>
-        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;IONQ_API_URL&quot;</span><span class="p">)</span>
+        <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"QISKIT_IONQ_API_URL"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">env_values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"IONQ_API_URL"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"QISKIT_IONQ_API_URL"</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">"IONQ_API_URL"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="n">token</span> <span class="ow">or</span> <span class="n">env_token</span><span class="p">,</span>
-        <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="n">url</span> <span class="ow">or</span> <span class="n">env_url</span> <span class="ow">or</span> <span class="s2">&quot;https://api.ionq.co/v0.4&quot;</span><span class="p">,</span>
+        <span class="s2">"token"</span><span class="p">:</span> <span class="n">token</span> <span class="ow">or</span> <span class="n">env_token</span><span class="p">,</span>
+        <span class="c1"># Paths are appended as "/&lt;path&gt;"; so strip a trailing slash here.</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="p">(</span><span class="n">url</span> <span class="ow">or</span> <span class="n">env_url</span> <span class="ow">or</span> <span class="s2">"https://api.ionq.co/v0.4"</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"/"</span><span class="p">),</span>
     <span class="p">}</span></div>
 
 
 
-<div class="viewcode-block" id="get_n_qubits">
-<a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.get_n_qubits">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">get_n_qubits</span><span class="p">(</span><span class="n">backend</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the number of qubits for a given backend.&quot;&quot;&quot;</span>
-    <span class="n">backend</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;ionq_&quot;</span><span class="p">)</span>
-    <span class="n">backend</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">backend</span>
-        <span class="k">if</span> <span class="n">backend</span> <span class="o">==</span> <span class="s2">&quot;simulator&quot;</span> <span class="ow">or</span> <span class="n">backend</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;qpu.&quot;</span><span class="p">)</span>
-        <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;qpu.</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">resolve_credentials</span><span class="p">()[</span><span class="s1">&#39;url&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">/backends/</span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span>
-            <span class="p">)</span>
-            <span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;qubits&quot;</span><span class="p">,</span> <span class="n">fallback</span><span class="p">)</span>
-        <span class="p">)</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exception</span><span class="p">:</span>  <span class="c1"># pylint: disable=broad-except</span>
-        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Failed to get qubits for </span><span class="si">{</span><span class="n">backend</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">. Using </span><span class="si">{</span><span class="n">fallback</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">fallback</span></div>
+<div class="viewcode-block" id="api_backend_id">
+<a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.api_backend_id">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">api_backend_id</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Map a local backend name to its API id -- the identifier the IonQ REST</span>
+<span class="sd">    API uses for a backend (the ``backend`` field in ``GET /backends``).</span>
+
+<span class="sd">    ``ionq_qpu.forte-1``/``forte-1`` -&gt; ``qpu.forte-1``,</span>
+<span class="sd">    ``ionq_simulator`` -&gt; ``simulator``, ``ionq_qpu`` -&gt; ``qpu``.</span>
+<span class="sd">    """</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">"ionq_"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"simulator"</span><span class="p">,</span> <span class="s2">"qpu"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"qpu."</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">name</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"qpu.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="get_backends">
+<a class="viewcode-back" href="../../apidocs/helpers.html#qiskit_ionq.helpers.get_backends">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_backends</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Fetch the ``GET /backends`` catalog, keyed by API id.</span>
+
+<span class="sd">    One request returns every backend's static config (qubit count,</span>
+<span class="sd">    supported/native gates, supported error-mitigation techniques), so the</span>
+<span class="sd">    provider can resolve them all locally instead of querying per device.</span>
+<span class="sd">    Failures raise; graceful fallbacks are the caller's responsibility.</span>
+<span class="sd">    """</span>
+    <span class="n">creds</span> <span class="o">=</span> <span class="n">resolve_credentials</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">url</span><span class="p">)</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"apiKey </span><span class="si">{</span><span class="n">creds</span><span class="p">[</span><span class="s1">'token'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span> <span class="k">if</span> <span class="n">creds</span><span class="p">[</span><span class="s2">"token"</span><span class="p">]</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">resp</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">creds</span><span class="p">[</span><span class="s1">'url'</span><span class="p">]</span><span class="si">}</span><span class="s2">/backends"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="n">resp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+    <span class="n">backends</span> <span class="o">=</span> <span class="n">payload</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">(</span><span class="n">payload</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"backends"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[])</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">b</span><span class="p">[</span><span class="s2">"backend"</span><span class="p">]:</span> <span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">backends</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"backend"</span> <span class="ow">in</span> <span class="n">b</span><span class="p">}</span></div>
 
 
 
@@ -1101,12 +1128,12 @@
     <span class="n">exceptions</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">tries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-    <span class="n">max_delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">),</span>
+    <span class="n">max_delay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">),</span>
     <span class="n">backoff</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">jitter</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">enable_logging</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">):</span>  <span class="c1"># pylint: disable=too-many-positional-arguments</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retry decorator with exponential backoff.</span>
+<span class="w">    </span><span class="sd">"""Retry decorator with exponential backoff.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        exceptions: The exception(s) to catch. Can be a tuple of exceptions.</span>
@@ -1116,7 +1143,7 @@
 <span class="sd">        backoff: Multiplier applied to delay after each retry.</span>
 <span class="sd">        jitter: Maximum random jitter added to delay.</span>
 <span class="sd">        enable_logging: Whether to log failures.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">deco_retry</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
         <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
@@ -1131,9 +1158,9 @@
                         <span class="k">raise</span>
                     <span class="k">if</span> <span class="n">enable_logging</span><span class="p">:</span>
                         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;Retrying </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> &quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">_tries</span><span class="si">}</span><span class="s1"> more time(s) &#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">_tries</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s2">&quot;</span>
-                            <span class="sa">f</span><span class="s2">&quot;after </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="sa">f</span><span class="s2">"Retrying </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> "</span>
+                            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">_tries</span><span class="si">}</span><span class="s1"> more time(s) '</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">_tries</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+                            <span class="sa">f</span><span class="s2">"after </span><span class="si">{</span><span class="n">exception</span><span class="si">}</span><span class="s2">"</span>
                         <span class="p">)</span>
                     <span class="n">sleep</span> <span class="o">=</span> <span class="n">_delay</span> <span class="o">+</span> <span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">jitter</span><span class="p">)</span> <span class="k">if</span> <span class="n">jitter</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
                     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">sleep</span><span class="p">)</span>
@@ -1150,38 +1177,39 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalize a numpy array of weights.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Normalize a numpy array of weights."""</span>
     <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
     <span class="n">total</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;sum of weights is zero&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sum of weights is zero"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">arr</span> <span class="o">/</span> <span class="n">total</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">warn_bad_transpile_level</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Warn if user default transpile_optimization_level is not 0 or 1.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Warn if user default transpile_optimization_level is not 0 or 1."""</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">get_config</span><span class="p">()</span> <span class="ow">or</span> <span class="p">{}</span>
-    <span class="n">opt_lvl</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;transpile_optimization_level&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">opt_lvl</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"transpile_optimization_level"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">opt_lvl</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
         <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;Transpiler default optimization_level=</span><span class="si">{</span><span class="n">opt_lvl</span><span class="si">}</span><span class="s2">. &quot;</span>
-            <span class="s2">&quot;IonQ (QIS) recommends 0-1 to avoid aggressive re-synthesis; &quot;</span>
-            <span class="s2">&quot;use transpile(..., optimization_level=1).&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"Transpiler default optimization_level=</span><span class="si">{</span><span class="n">opt_lvl</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"IonQ (QIS) recommends 0-1 to avoid aggressive re-synthesis; "</span>
+            <span class="s2">"use transpile(..., optimization_level=1)."</span><span class="p">,</span>
             <span class="n">ionq_exceptions</span><span class="o">.</span><span class="n">IonQTranspileLevelWarning</span><span class="p">,</span>
             <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;qiskit_to_ionq&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;qiskit_circ_to_ionq_circ&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;circuit_requires_qasm3&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;compress_to_metadata_string&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;decompress_metadata_string&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;get_user_agent&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;resolve_credentials&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;get_n_qubits&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;retry&quot;</span><span class="p">,</span>
+    <span class="s2">"qiskit_to_ionq"</span><span class="p">,</span>
+    <span class="s2">"qiskit_circ_to_ionq_circ"</span><span class="p">,</span>
+    <span class="s2">"circuit_requires_qasm3"</span><span class="p">,</span>
+    <span class="s2">"compress_to_metadata_string"</span><span class="p">,</span>
+    <span class="s2">"decompress_metadata_string"</span><span class="p">,</span>
+    <span class="s2">"get_user_agent"</span><span class="p">,</span>
+    <span class="s2">"resolve_credentials"</span><span class="p">,</span>
+    <span class="s2">"api_backend_id"</span><span class="p">,</span>
+    <span class="s2">"get_backends"</span><span class="p">,</span>
+    <span class="s2">"retry"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
         </article>
@@ -1216,7 +1244,7 @@
   </div>
 </div><script src="../../_static/jquery.js?v=5d32c60e"></script>
     <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=58fbf978"></script>
+    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/thebelab-helper.js"></script>
