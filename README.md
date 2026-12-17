@@ -173,31 +173,9 @@ transpiled_circuit = transpile(qc2, simulator_backend)
 
 ## Contributing
 
-If you'd like to contribute to the IonQ Provider, please take a look at the [contribution guidelines](CONTRIBUTING.md). This project adheres to the Qiskit Community code of conduct. By participating, you are agreeing to uphold this code.
+If you'd like to contribute to the IonQ Provider, please take a look at the [contribution guidelines](CONTRIBUTING.md), which also cover setting up a development environment, running the tests and building the docs. This project adheres to the Qiskit Community code of conduct. By participating, you are agreeing to uphold this code.
 
-If you have an enhancement request or bug report, we encourage you to open an issue in [this repo's issues tracker](https://github.com/qiskit-partners/qiskit-ionq/issues). If you have a support question or general discussion topic, we recommend instead asking on the [Qiskit community slack](https://qiskit.slack.com/) (you can join using [this link](https://ibm.co/joinqiskitslack)) or the [Quantum Computing StackExchange](https://quantumcomputing.stackexchange.com/questions/tagged/qiskit).
-
-## Running Tests
-
-This package uses the [pytest](https://docs.pytest.org/en/stable/) test runner, and other packages
-for mocking interfactions, reporting coverage, etc.
-These can be installed with `pip install -r requirements-test.txt`.
-
-To use pytest directly, just run:
-
-```bash
-pytest [pytest-args]
-```
-
-Alternatively, you may use the setuptools integration by running tests through `setup.py`, e.g.:
-
-```bash
-python setup.py test --addopts="[pytest-args]"
-```
-
-### Fixtures
-
-Global pytest fixtures for the test suite can be found in the top-level [test/conftest.py](./test/conftest.py) file.
+If you have an enhancement request or bug report, we encourage you to open an issue in [this repo's issues tracker](https://github.com/qiskit-community/qiskit-ionq/issues). If you have a support question or general discussion topic, we recommend instead asking on the [Qiskit community slack](https://qiskit.slack.com/) (you can join using [this link](https://ibm.co/joinqiskitslack)) or the [Quantum Computing StackExchange](https://quantumcomputing.stackexchange.com/questions/tagged/qiskit).
 
 ## SSL certificate issues
 
@@ -209,13 +187,7 @@ If you receive the error `SSLError(SSLCertVerificationError)` or otherwise are u
 
 ## Documentation
 
-To build the API reference and quickstart docs, run:
-
-```bash
-pip install -r requirements-docs.txt
-make html
-open build/html/index.html
-```
+The full documentation, including the API reference, is at <https://qiskit-community.github.io/qiskit-ionq/>.
 
 ## License
 
@@ -224,4 +196,4 @@ open build/html/index.html
 The IonQ logo and Q mark are copyright IonQ, Inc. All rights reserved.
 
 [ionq]: https://www.ionq.com/
-[apache license 2.0]: https://github.com/qiskit-partners/qiskit-ionq/blob/master/LICENSE.txt
+[apache license 2.0]: https://github.com/qiskit-community/qiskit-ionq/blob/main/LICENSE.txt
