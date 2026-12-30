@@ -69,7 +69,7 @@ from qiskit.circuit.library import (
 from qiskit.providers import BackendV2 as Backend, Options
 from qiskit.transpiler import Target, CouplingMap
 
-from qiskit_ionq.ionq_gates import GPIGate, GPI2Gate, MSGate, ZZGate
+from qiskit_ionq.ionq_gates import GPIGate, GPI2Gate, ZZGate, _ms_gate
 from . import ionq_equivalence_library, ionq_job, ionq_client, exceptions
 from .helpers import GATESET_MAP, api_backend_id, warn_bad_transpile_level
 from .ionq_client import Characterization
@@ -511,7 +511,7 @@ class IonQBackend(Backend):
                 add_gate(ZZGate(theta))
             else:
                 phi0, phi1, theta = Parameter("φ0"), Parameter("φ1"), Parameter("θ")
-                add_gate(MSGate(phi0, phi1, theta))
+                add_gate(_ms_gate(phi0, phi1, theta))
 
         # Always allow measure/reset
         for cls in (Measure, Reset):
@@ -521,15 +521,17 @@ class IonQBackend(Backend):
 
     def _two_q_native_gate(self) -> Literal["ms", "zz"]:
         """Native 2q gate from ``supported_native_gates`` (the simulator follows
-        its noise model); defaults to ``"ms"`` for ideal-sim and offline."""
+        its noise model). ``"ms"`` only if the config lists it without ``"zz"``
+        (Aria); defaults to ``"zz"`` for ideal-sim and offline."""
         if self._simulator:
             noise_model = getattr(self.options, "noise_model", None)
             if not noise_model or noise_model == "ideal":
-                return "ms"
+                return "zz"
             config = self._provider.get_backend_config(noise_model)
         else:
             config = self._get_config()
-        return "zz" if "zz" in (config.get("supported_native_gates") or []) else "ms"
+        native_gates = config.get("supported_native_gates") or []
+        return "ms" if "ms" in native_gates and "zz" not in native_gates else "zz"
 
     @staticmethod
     def _has_measurements(circ: QuantumCircuit) -> bool:

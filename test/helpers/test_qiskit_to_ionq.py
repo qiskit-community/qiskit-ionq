@@ -32,7 +32,6 @@ import pytest
 from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
 from qiskit.compiler import transpile
 from qiskit.result import marginal_counts
-from qiskit.transpiler.exceptions import TranspilerError
 
 from qiskit_ionq.exceptions import IonQGateError, IonQJobError
 from qiskit_ionq.helpers import (
@@ -311,6 +310,7 @@ def test_native_circuit_incorrect(simulator_backend):
     assert exc_info.value.gate_name == "gpi"
 
 
+@pytest.mark.filterwarnings("ignore:MSGate is deprecated:DeprecationWarning")
 def test_native_circuit_transpile(simulator_backend):
     """Test a full native circuit on a QIS backend via transpilation
 
@@ -323,11 +323,11 @@ def test_native_circuit_transpile(simulator_backend):
     circ.append(MSGate(0.2, 0.3, 0.25), [1, 2])
     circ.append(ZZGate(0.4), [0, 2])
 
-    with pytest.raises(TranspilerError) as exc_info:
-        transpile(circ, backend=simulator_backend)
-    assert "Unable to translate" in exc_info.value.message
+    transpiled = transpile(circ, backend=simulator_backend)
+    assert not {"gpi", "gpi2", "ms", "zz"} & set(transpiled.count_ops())
 
 
+@pytest.mark.filterwarnings("ignore:MSGate is deprecated:DeprecationWarning")
 def test_full_native_circuit(simulator_backend):
     """Test a full native circuit
 

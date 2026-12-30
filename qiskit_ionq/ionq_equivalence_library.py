@@ -38,7 +38,7 @@ from qiskit.circuit.library import (
     RZZGate,
     UGate,
 )
-from .ionq_gates import GPIGate, GPI2Gate, MSGate, ZZGate
+from .ionq_gates import GPIGate, GPI2Gate, ZZGate, _ms_gate
 
 
 # 1q gates
@@ -93,6 +93,24 @@ def zz_gate_equivalence() -> None:
     SessionEquivalenceLibrary.add_equivalence(ZZGate(theta), circ)
 
 
+def rzz_gate_equivalence() -> None:
+    """RZZ(θ) -> ZZ(θ/2π), one native gate instead of a two-CX decomposition."""
+    q = QuantumRegister(2, "q")
+    theta = Parameter("theta_param")
+    circ = QuantumCircuit(q)
+    circ.append(ZZGate(theta / (2 * np.pi)), [0, 1])
+    SessionEquivalenceLibrary.add_equivalence(RZZGate(theta), circ)
+
+
+def ms_gate_equivalence() -> None:
+    """MS(φ0, φ1, θ) -> RZ and RXX, so deprecated MS circuits run on ZZ backends."""
+    phi0 = Parameter("phi0_param")
+    phi1 = Parameter("phi1_param")
+    theta = Parameter("theta_param")
+    gate = _ms_gate(phi0, phi1, theta)
+    SessionEquivalenceLibrary.add_equivalence(gate, gate.definition)
+
+
 # CX constructions (one for MS backends, one for Forte/ZZ)
 
 
@@ -101,7 +119,7 @@ def cx_gate_equivalence_via_ms() -> None:
     q = QuantumRegister(2, "q")
     circ = QuantumCircuit(q)
     circ.append(GPI2Gate(1 / 4), [0])
-    circ.append(MSGate(0, 0, 1 / 4), [0, 1])
+    circ.append(_ms_gate(0, 0, 1 / 4), [0, 1])
     circ.append(GPI2Gate(1 / 2), [0])
     circ.append(GPI2Gate(1 / 2), [1])
     circ.append(GPI2Gate(-1 / 4), [0])
@@ -128,6 +146,8 @@ def add_equivalences() -> None:
     gpi2_gate_equivalence()
     # 2q
     zz_gate_equivalence()
+    rzz_gate_equivalence()
+    ms_gate_equivalence()
     # CX (both backends)
     cx_gate_equivalence_via_ms()
     cx_gate_equivalence_via_zz()

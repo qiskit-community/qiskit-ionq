@@ -32,11 +32,22 @@ import warnings
 from unittest import mock
 from collections import Counter
 
+import numpy as np
 import pytest
 from qiskit import QuantumCircuit, transpile
+from qiskit.quantum_info import Operator
 from qiskit.transpiler import CouplingMap
 
-from qiskit_ionq import exceptions, ionq_backend, ionq_client, ionq_job
+from qiskit_ionq import (
+    MSGate,
+    TrappedIonOptimizerPlugin,
+    ZZGate,
+    add_equivalences,
+    exceptions,
+    ionq_backend,
+    ionq_client,
+    ionq_job,
+)
 from qiskit_ionq.helpers import get_user_agent
 
 from .. import conftest
@@ -569,10 +580,10 @@ def test_native_sim_target_noise(provider):
     """
     sim_backend = provider.get_backend("ionq_simulator", gateset="native")
 
-    # Default (ideal) has no real device -> historical ms default.
+    # Default (ideal) has no real device -> zz default.
     target_ops = [op.name for op in sim_backend.target.operations]
-    assert "ms" in target_ops
-    assert "zz" not in target_ops
+    assert "zz" in target_ops
+    assert "ms" not in target_ops
 
     sim_backend.set_options(noise_model="forte-1")
     target_ops = [op.name for op in sim_backend.target.operations]
@@ -609,6 +620,52 @@ def test_forte_rzz_transpiles_to_zz(provider):
 
     assert "zz" in ops
     assert "ms" not in ops
+
+
+@pytest.mark.parametrize("noise_model", ["ideal", "forte-1"])
+@pytest.mark.parametrize("theta", [0.25, 0.1, -0.1])
+def test_native_zz_survives_transpile(provider, noise_model, theta):
+    """ZZGate and RZZGate each become exactly one zz on ZZ targets."""
+    backend = provider.get_backend("ionq_simulator", gateset="native")
+    backend.set_options(noise_model=noise_model)
+
+    native = QuantumCircuit(backend.num_qubits)
+    native.append(ZZGate(theta), [0, 1])
+    standard = QuantumCircuit(backend.num_qubits)
+    standard.rzz(2 * np.pi * theta, 0, 1)
+
+    for circuit in (native, standard):
+        transpiled = transpile(circuit, backend=backend, optimization_level=1)
+        assert dict(transpiled.count_ops()) == {"zz": 1}
+        assert Operator.from_circuit(transpiled).equiv(Operator(circuit))
+
+
+@pytest.mark.parametrize("theta", [0.25, 0.1])
+def test_deprecated_ms_circuit_runs_on_zz_backend(provider, theta):
+    """A deprecated MSGate circuit still transpiles, to an equivalent ZZ circuit."""
+    backend = provider.get_backend("ionq_simulator", gateset="native")
+    circuit = QuantumCircuit(backend.num_qubits)
+    with pytest.warns(DeprecationWarning, match="MSGate is deprecated"):
+        circuit.append(MSGate(0.2, 0.3, theta), [0, 1])
+
+    transpiled = transpile(circuit, backend=backend, optimization_level=1)
+
+    ops = transpiled.count_ops()
+    assert ops["zz"] == 1
+    assert "ms" not in ops
+    assert Operator.from_circuit(transpiled).equiv(Operator(circuit))
+
+
+def test_no_ms_warning_from_internals(provider, recwarn):
+    """Users who never create an MSGate never see its warning, even on Aria."""
+    add_equivalences()
+    circuit = QuantumCircuit(2)
+    circuit.cx(0, 1)
+    for name in ("ionq_simulator", "ionq_qpu.aria-1", "ionq_qpu.forte-1"):
+        backend = provider.get_backend(name, gateset="native")
+        native = transpile(circuit, backend=backend, optimization_level=1)
+        TrappedIonOptimizerPlugin().pass_manager(optimization_level=1).run(native)
+    assert not [w for w in recwarn if "MSGate" in str(w.message)]
 
 
 @pytest.mark.parametrize(

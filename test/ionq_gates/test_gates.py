@@ -99,6 +99,7 @@ def test_gpi2_definition(phase):
     np.testing.assert_array_almost_equal(direct_mat, decomp_mat)
 
 
+@pytest.mark.filterwarnings("ignore:MSGate is deprecated:DeprecationWarning")
 @pytest.mark.parametrize(
     "params",
     [
@@ -118,6 +119,7 @@ def test_ms_inverse(params):
     np.testing.assert_array_almost_equal(mat.dot(mat.conj().T), np.identity(4))
 
 
+@pytest.mark.filterwarnings("ignore:MSGate is deprecated:DeprecationWarning")
 @pytest.mark.parametrize(
     "params",
     [(0, 0, 0.25), (0.1, 0.2, 0.25), (0.5, 0.5, 0.125)],
@@ -151,6 +153,7 @@ def test_zz_definition(angle):
     np.testing.assert_array_almost_equal(direct_mat, decomp_mat)
 
 
+@pytest.mark.filterwarnings("ignore:MSGate is deprecated:DeprecationWarning")
 def test_qasm3_export():
     """Tests that circuits with IonQ native gates can be exported and parsed as QASM3."""
     circuit = QuantumCircuit(2)
@@ -195,3 +198,9 @@ def test_qasm_export_transpiled():
     qasm3_str = qiskit.qasm3.dumps(transpiled)
     assert "gate gpi(" in qasm3_str or "gate gpi2(" in qasm3_str
     qasm3_loads(qasm3_str)  # Should round-trip without raising
+
+
+def test_ms_gate_is_deprecated():
+    """Creating an MSGate warns and names the replacement."""
+    with pytest.warns(DeprecationWarning, match="Use ZZGate instead"):
+        MSGate(0, 0)

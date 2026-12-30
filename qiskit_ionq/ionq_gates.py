@@ -27,6 +27,8 @@
 """Native gateset for IonQ hardware."""
 
 import math
+import warnings
+
 import numpy as np
 from qiskit.circuit import QuantumCircuit
 from qiskit.circuit.gate import Gate
@@ -123,6 +125,10 @@ class GPI2Gate(Gate):
 
 class MSGate(Gate):
     r"""Entangling 2-Qubit MS gate.
+
+    .. deprecated:: 1.3.0
+        The systems that ran MS natively are retired. Use :class:`ZZGate` instead.
+
     **Circuit symbol:**
     .. parsed-literal::
               _______
@@ -151,6 +157,12 @@ class MSGate(Gate):
         label: str | None = None,
     ):
         """Create new MS gate."""
+        warnings.warn(
+            "MSGate is deprecated and will be removed in a future release. "
+            "Use ZZGate instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         super().__init__(
             "ms",
             2,
@@ -187,6 +199,19 @@ class MSGate(Gate):
         if copy is True:
             return arr.copy()
         return arr
+
+
+def _ms_gate(
+    phi0: ParameterValueType,
+    phi1: ParameterValueType,
+    theta: ParameterValueType = 0.25,
+) -> MSGate:
+    """Build an MSGate for internal use, without the deprecation warning."""
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore", message="MSGate is deprecated", category=DeprecationWarning
+        )
+        return MSGate(phi0, phi1, theta)
 
 
 class ZZGate(Gate):

@@ -31,6 +31,8 @@ The other plugin classes are intended for testing various rewrite
 rules in isolation.
 """
 
+import warnings
+
 from qiskit.transpiler import PassManager, PassManagerConfig
 from qiskit.transpiler.preset_passmanagers.plugin import PassManagerStagePlugin
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
@@ -123,7 +125,19 @@ class TrappedIonOptimizerPluginCommuteGpi2ThroughMs(PassManagerStagePlugin):
     This class is not intended to be used in production, is meant
      to test the following transformation passes in isolation:
         - CommuteGPIsThroughMS
+
+    .. deprecated:: 1.3.0
+        MS is retired. Use :class:`TrappedIonOptimizerPlugin` instead.
     """
+
+    def __init__(self) -> None:
+        warnings.warn(
+            "TrappedIonOptimizerPluginCommuteGpi2ThroughMs is deprecated and will be "
+            "removed in a future release. Use TrappedIonOptimizerPlugin instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        super().__init__()
 
     def pass_manager(
         self,

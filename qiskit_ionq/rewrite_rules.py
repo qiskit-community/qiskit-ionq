@@ -35,7 +35,7 @@ from qiskit.quantum_info import Operator
 from qiskit.synthesis import OneQubitEulerDecomposer
 from qiskit.transpiler.basepasses import TransformationPass
 
-from .ionq_gates import GPIGate, GPI2Gate, MSGate, ZZGate
+from .ionq_gates import GPIGate, GPI2Gate, ZZGate, _ms_gate
 
 
 class CancelGPI2Adjoint(TransformationPass):
@@ -374,7 +374,9 @@ class FuseConsecutiveMS(TransformationPass):
                     sub = DAGCircuit()
                     for qreg in dag.qregs.values():
                         sub.add_qreg(qreg)
-                    sub.apply_operation_back(MSGate(phi0, phi1, theta), list(nxt.qargs))
+                    sub.apply_operation_back(
+                        _ms_gate(phi0, phi1, theta), list(nxt.qargs)
+                    )
                     dag.substitute_node_with_dag(nxt, sub, {q: q for q in nxt.qargs})
                     dag.remove_op_node(node)
 

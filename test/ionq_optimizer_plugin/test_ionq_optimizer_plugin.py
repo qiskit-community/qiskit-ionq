@@ -90,6 +90,12 @@ from qiskit_ionq import (
     TrappedIonOptimizerPluginCommuteGpi2ThroughMs,
 )
 
+# The MS rewrite rules stay covered until MSGate is removed.
+pytestmark = pytest.mark.filterwarnings(
+    "ignore:MSGate is deprecated:DeprecationWarning",
+    "ignore:TrappedIonOptimizerPluginCommuteGpi2ThroughMs is deprecated:DeprecationWarning",
+)
+
 # Mapping from gate names to gate classes
 gate_map = {
     # IonQ gates
@@ -453,7 +459,7 @@ def test_ionq_optimizer_plugin_simple_one_qubit_rules(gates, optimized_depth):
         append_gate(qc, gate_name, param, qubits)
 
     provider = IonQProvider()
-    backend = provider.get_backend("simulator", gateset="native")
+    backend = provider.get_backend("qpu.aria-1", gateset="native")
     transpiled_circuit_unoptimized = transpile(
         qc, backend=backend, optimization_level=3
     )
@@ -500,7 +506,7 @@ def test_ionq_optimizer_plugin_simple_one_qubit_rules(gates, optimized_depth):
         append_gate(qc, gate_name, param, qubits)
 
     provider = IonQProvider()
-    backend = provider.get_backend("simulator", gateset="native")
+    backend = provider.get_backend("qpu.aria-1", gateset="native")
     transpiled_circuit_unoptimized = transpile(
         qc, backend=backend, optimization_level=3
     )
@@ -785,7 +791,7 @@ def test_ionq_optimizer_plugin_compact_more_than_three_gates(gates, optimized_de
     provider = IonQProvider()
     contains_zz = any(g[0] == "ZZGate" for g in gates)
     backend = provider.get_backend(
-        "qpu.forte-1" if contains_zz else "simulator",
+        "qpu.forte-1" if contains_zz else "qpu.aria-1",
         gateset="native",
     )
     transpiled_circuit_unoptimized = transpile(
@@ -836,7 +842,7 @@ def test_ionq_optimizer_plugin_compact_more_than_three_gates(gates, optimized_de
     provider = IonQProvider()
     contains_zz = any(g[0] == "ZZGate" for g in gates)
     backend = provider.get_backend(
-        "qpu.forte-1" if contains_zz else "simulator",
+        "qpu.forte-1" if contains_zz else "qpu.aria-1",
         gateset="native",
     )
     transpiled_circuit_unoptimized = transpile(
@@ -1088,7 +1094,7 @@ def test_commute_gpis_through_ms(gates, optimized_depth):
         append_gate(qc, gate_name, param, qubits)
 
     provider = IonQProvider()
-    backend = provider.get_backend("simulator", gateset="native")
+    backend = provider.get_backend("qpu.aria-1", gateset="native")
     transpiled_circuit_unoptimized = transpile(
         qc, backend=backend, optimization_level=3
     )
@@ -1136,7 +1142,7 @@ def test_commute_gpis_through_ms(gates, optimized_depth):
         append_gate(qc, gate_name, param, qubits)
 
     provider = IonQProvider()
-    backend = provider.get_backend("simulator", gateset="native")
+    backend = provider.get_backend("qpu.aria-1", gateset="native")
     transpiled_circuit_unoptimized = transpile(
         qc, backend=backend, optimization_level=3
     )
@@ -1478,3 +1484,9 @@ def test_all_rewrite_rules(gates):
             ),
         )
         assert optimized_circuit != transpiled_circuit_unoptimized
+
+
+def test_commute_through_ms_plugin_is_deprecated():
+    """The MS-only plugin warns and names the replacement."""
+    with pytest.warns(DeprecationWarning, match="Use TrappedIonOptimizerPlugin"):
+        TrappedIonOptimizerPluginCommuteGpi2ThroughMs()
